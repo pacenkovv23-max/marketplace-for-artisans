@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скарбніца — Кірмашы і майстар-класы</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --krov: #8B1E2D;
+  --krov-bright: #C4303F;
+  --krov-deep: #5A0F1A;
+  --len: #F2E9D8;
+  --len-warm: #EADFC8;
+  --len-dark: #D9C9A8;
+  --saloma: #E5B33D;
+  --saloma-bright: #F5D060;
+  --pushcha: #1F3D2B;
+  --pushcha-light: #355C42;
+  --glina: #B5643A;
+  --glina-dark: #8A4525;
+  --ink: #1A1208;
+  --ash: #6B5D4A;
+  --shadow-deep: 0 30px 80px rgba(31, 61, 43, 0.25);
+  --shadow-soft: 0 12px 40px rgba(31, 61, 43, 0.12);
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-head: 'Unbounded', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--len);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(229, 179, 61, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(181, 100, 58, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(139, 30, 45, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 85%, rgba(31, 61, 43, 0.10) 0%, transparent 55%),
+    var(--len);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(139, 30, 45, 0.02) 20px 21px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, rgba(31, 61, 43, 0.02) 20px 21px);
+}
+
+.ornament-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='1.5'%3E%3Cpath d='M100 0 L200 100 L100 200 L0 100 Z'/%3E%3Cpath d='M100 30 L170 100 L100 170 L30 100 Z'/%3E%3Cpath d='M100 60 L140 100 L100 140 L60 100 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='100' cy='100' r='6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='200' cy='0' r='4'/%3E%3Ccircle cx='0' cy='200' r='4'/%3E%3Ccircle cx='200' cy='200' r='4'/%3E%3C/g%3E%3Cg fill='none' stroke='%231F3D2B' stroke-width='1'%3E%3Cpath d='M0 100 L30 70 M0 100 L30 130 M200 100 L170 70 M200 100 L170 130 M100 0 L70 30 M100 0 L130 30 M100 200 L70 170 M100 200 L130 170'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Курсор */
+.cursor-needle {
+  position: fixed;
+  width: 32px; height: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-needle svg { width: 100%; height: 100%; }
+.cursor-needle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--krov), transparent);
+  transform-origin: left center;
+  animation: thread-wave 2s ease-in-out infinite;
+}
+@keyframes thread-wave {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.85); }
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-needle, .cursor-dot { display: none; }
+}
+button, a, label, input, select, .tab-btn, .filter-btn,
+.card-btn, .fav-btn, .modal-btn, .chip {
+  cursor: pointer;
+}
+
+/* ХЕДЕР */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all 0.4s;
+  background: linear-gradient(to bottom, rgba(242, 233, 216, 0.95) 0%, rgba(242, 233, 216, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+.header.scrolled {
+  background: rgba(242, 233, 216, 0.98);
+  box-shadow: 0 4px 30px rgba(31, 61, 43, 0.08);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.logo-rune {
+  width: 44px; height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-rune svg { position: absolute; inset: 0; animation: rotate-slow 60s linear infinite reverse; }
+@keyframes rotate-slow { to { transform: rotate(360deg); } }
+.logo-rune .mark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--krov);
+  z-index: 1;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-top: 4px;
+}
+
+.nav-rushnik {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  padding: 6px 18px;
+  background: var(--len-warm);
+  border-radius: 100px;
+  border: 1.5px solid var(--krov);
+  box-shadow: inset 0 0 0 4px var(--len-warm), inset 0 0 0 5px var(--krov);
+}
+.nav-rushnik a {
+  position: relative;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pushcha);
+  transition: color 0.3s;
+  z-index: 1;
+}
+.nav-rushnik a::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: var(--krov);
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.nav-rushnik a:hover { color: var(--len); }
+.nav-rushnik a:hover::before { transform: scaleX(1); }
+.nav-rushnik a.active { color: var(--len); }
+.nav-rushnik a.active::before { transform: scaleX(1); }
+
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.cart-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.cart-btn:hover { background: var(--krov); transform: rotate(-8deg) scale(1.08); }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--len);
+}
+
+/* Кнопка «Увайсці» — как на других страницах */
+.btn-stitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  text-decoration: none;
+}
+.btn-stitch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-stitch:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-stitch:hover::before { border-color: var(--saloma); inset: 3px; }
+.btn-stitch.small {
+  padding: 10px 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* HERO */
+.hero {
+  padding: 140px 32px 60px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 40px; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(229, 179, 61, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-bottom: 22px;
+  padding: 8px 20px;
+  background: rgba(242, 233, 216, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--krov);
+  border-radius: 100px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--krov); }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+.hero h1 em { font-style: italic; color: var(--krov); font-weight: 400; }
+.hero-sub {
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  color: var(--glina-dark);
+  max-width: 640px;
+  margin: 0 auto 32px;
+  transform: rotate(-0.5deg);
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.hero-stats .st { text-align: center; position: relative; }
+.hero-stats .st:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -25px; top: 20%;
+  height: 60%; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--ash), transparent);
+}
+.hero-stats .num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  color: var(--krov);
+  line-height: 1;
+}
+.hero-stats .lbl {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 8px;
+}
+
+/* ПЕРЕКЛЮЧАТЕЛЬ РАЗДЕЛОВ */
+.section-switch {
+  max-width: 1280px;
+  margin: 0 auto 32px;
+  padding: 0 32px;
+}
+.switch-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 100px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.switch-btn i { font-size: 13px; }
+.switch-btn.active {
+  background: var(--krov);
+  color: var(--len);
+  box-shadow: 0 8px 20px rgba(139, 30, 45, 0.3);
+}
+.switch-btn.active i { color: var(--saloma); }
+
+/* LAYOUT: ФИЛЬТРЫ + КОНТЕНТ */
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* САЙДБАР ФИЛЬТРОВ */
+.filters {
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 100%);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 26px 22px;
+  position: sticky;
+  top: 100px;
+  overflow: hidden;
+}
+.filters::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.filters-inner { position: relative; z-index: 1; }
+.filters h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ash);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filters h3 i { color: var(--krov); font-size: 16px; }
+
+.filter-group {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--len-dark);
+}
+.filter-group:last-of-type { border-bottom: none; }
+.filter-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 10px;
+}
+.search-box { position: relative; }
+.search-box input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s;
+}
+.search-box input:focus { border-color: var(--krov); background: #fff; }
+.search-box i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--glina);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 6px 12px;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  background: var(--len);
+  border: 1.5px solid var(--len-dark);
+  border-radius: 100px;
+  transition: all 0.3s;
+}
+.chip:hover { border-color: var(--krov); color: var(--krov); }
+.chip.active { background: var(--krov); border-color: var(--krov); color: var(--len); }
+
+.price-range { margin-top: 8px; }
+.price-range input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: linear-gradient(90deg, var(--saloma), var(--krov));
+  border-radius: 100px;
+  outline: none;
+  margin: 14px 0;
+}
+.price-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px; height: 20px;
+  background: var(--krov);
+  border: 3px solid var(--saloma);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(139, 30, 45, 0.35);
+}
+.price-range input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px;
+  background: var(--krov);
+  border: 3px solid var(--saloma);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--pushcha);
+}
+
+.mini-cal {
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 12px;
+}
+.mini-cal .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  margin-bottom: 10px;
+}
+.mini-cal .head button {
+  background: transparent;
+  border: none;
+  color: var(--glina);
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.mini-cal .head button:hover { background: var(--len-warm); color: var(--krov); }
+.mini-cal .grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.mini-cal .dayname {
+  font-family: var(--font-head);
+  font-size: 8px;
+  text-align: center;
+  color: var(--ash);
+  padding: 4px 0;
+}
+.mini-cal .day {
+  font-family: var(--font-head);
+  font-size: 10px;
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 4px;
+  color: var(--pushcha);
+  transition: all 0.2s;
+  position: relative;
+}
+.mini-cal .day:hover { background: var(--len-warm); }
+.mini-cal .day.empty { visibility: hidden; }
+.mini-cal .day.has-event::after {
+  content: '';
+  position: absolute;
+  bottom: 1px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  background: var(--krov);
+  border-radius: 50%;
+}
+.mini-cal .day.selected { background: var(--krov); color: var(--len); }
+.mini-cal .day.selected::after { background: var(--saloma); }
+.mini-cal .day.today { outline: 1.5px solid var(--saloma); }
+
+.btn-reset {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1.5px dashed var(--krov);
+  color: var(--krov);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s;
+  margin-top: 8px;
+}
+.btn-reset:hover { background: var(--krov); color: var(--len); border-style: solid; }
+
+/* КОНТЕНТ */
+.content-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.results-count {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.results-count b { color: var(--krov); font-size: 13px; }
+.sort-select {
+  padding: 10px 16px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len-warm);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s;
+}
+.sort-select:focus { border-color: var(--krov); }
+
+/* ЯРМАРКИ */
+.fairs-list { display: flex; flex-direction: column; gap: 20px; }
+.fair-card {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 0;
+  position: relative;
+  transition: all 0.4s;
+}
+.fair-card:hover { transform: translateY(-4px); box-shadow: 12px 12px 0 var(--krov); }
+
+.fair-date {
+  background: linear-gradient(160deg, var(--krov) 0%, var(--krov-deep) 100%);
+  color: var(--len);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.fair-date::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(242, 233, 216, 0.4);
+  border-radius: 4px;
+}
+.fair-date .d {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.fair-date .m {
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--saloma);
+  margin-top: 6px;
+}
+.fair-date .y { font-size: 13px; color: var(--len-dark); margin-top: 4px; }
+.fair-date .badge-live {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  z-index: 2;
+}
+
+.fair-body { padding: 24px 26px; display: flex; flex-direction: column; }
+.fair-type {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.fair-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.fair-body .desc {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  flex: 1;
+}
+.fair-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--len-dark);
+}
+.fair-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ash);
+}
+.fair-meta i { color: var(--krov); }
+
+.fair-side {
+  padding: 24px 22px;
+  border-left: 1px dashed var(--len-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 180px;
+}
+.fair-side .price-tag { text-align: center; }
+.fair-side .price-tag .pt-lbl {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 4px;
+}
+.fair-side .price-tag .pt-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--krov);
+  line-height: 1;
+}
+.fair-side .price-tag .pt-val.free { color: var(--pushcha); }
+.spots { text-align: center; }
+.spots .bar {
+  height: 6px;
+  background: rgba(107, 93, 74, 0.15);
+  border-radius: 100px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+.spots .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saloma), var(--krov));
+  border-radius: 100px;
+}
+.spots .lbl {
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.card-btn {
+  padding: 12px 18px;
+  background: var(--krov);
+  color: var(--len);
+  border: none;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card-btn:hover { background: var(--krov-deep); transform: translateY(-2px); }
+.card-btn.ghost {
+  background: transparent;
+  color: var(--pushcha);
+  border: 1.5px solid var(--pushcha);
+}
+.card-btn.ghost:hover { background: var(--pushcha); color: var(--len); }
+.card-btn.disabled {
+  background: var(--len-dark);
+  color: var(--ash);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  z-index: 2;
+}
+.fav-btn:hover { transform: scale(1.1); border-color: var(--krov); color: var(--krov); }
+.fav-btn.on { background: var(--krov); color: var(--len); border-color: var(--krov); }
+
+/* МАСТЕР-КЛАССЫ */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.class-card {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s;
+}
+.class-card:hover { transform: translateY(-6px); box-shadow: 12px 12px 0 var(--krov); }
+
+.class-cover {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--len-dark);
+}
+.class-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.class-card:hover .class-cover img { transform: scale(1.08); }
+.class-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(31, 61, 43, 0.7));
+}
+.class-level-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--pushcha);
+  color: var(--saloma);
+  font-family: var(--font-head);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  z-index: 2;
+}
+.class-level-tag.beginner { background: var(--pushcha); color: var(--saloma); }
+.class-level-tag.middle { background: var(--glina); color: var(--len); }
+.class-level-tag.pro { background: var(--krov); color: var(--len); }
+.class-live-tag {
+  position: absolute;
+  bottom: 12px; right: 12px;
+  background: rgba(229, 179, 61, 0.95);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(4px);
+}
+.class-live-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 30, 45, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(139, 30, 45, 0); }
+}
+
+.class-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.class-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 10px;
+  min-height: 46px;
+}
+.teacher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--len-dark);
+  border-bottom: 1px dashed var(--len-dark);
+  margin-bottom: 12px;
+}
+.teacher .ava {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--saloma);
+  flex-shrink: 0;
+}
+.teacher .ava img { width: 100%; height: 100%; object-fit: cover; }
+.teacher .info { flex: 1; }
+.teacher .info .n { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.teacher .info .r { font-size: 11px; color: var(--ash); font-style: italic; }
+.teacher .rate { font-size: 11px; color: var(--saloma); display: inline-flex; align-items: center; gap: 4px; }
+
+.class-info {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.class-info span {
+  font-size: 12px;
+  color: var(--ash);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.class-info i { color: var(--glina); font-size: 11px; }
+
+.class-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--len-dark);
+}
+.class-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--krov);
+  line-height: 1;
+}
+.class-price small { font-size: 12px; color: var(--ash); }
+.class-price .old {
+  font-size: 13px;
+  color: var(--ash);
+  text-decoration: line-through;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.class-spots {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--glina);
+}
+.class-spots.low { color: var(--krov); }
+
+/* Онлайн-курсы */
+.online-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.online-card {
+  background: var(--pushcha);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  color: var(--len);
+  display: grid;
+  grid-template-columns: 1fr;
+  transition: all 0.4s;
+}
+.online-card:hover { transform: translateY(-6px); box-shadow: 12px 12px 0 var(--krov); }
+.online-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.6' opacity='0.12'%3E%3Cpath d='M40 0L80 40L40 80L0 40Z'/%3E%3Cpath d='M40 20L60 40L40 60L20 40Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.online-inner {
+  position: relative;
+  z-index: 1;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.online-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 179, 61, 0.15);
+  border: 1px solid var(--saloma);
+  color: var(--saloma);
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+.online-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.online-card h3 em { color: var(--saloma); font-style: italic; }
+.online-card .desc {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--len-dark);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.online-features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.online-features span {
+  font-size: 13px;
+  color: var(--len);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.online-features i { color: var(--saloma); font-size: 11px; width: 14px; }
+.online-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(242, 233, 216, 0.2);
+  margin-top: auto;
+}
+.online-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--saloma);
+  line-height: 1;
+}
+.online-price small { font-size: 13px; color: var(--len-dark); }
+.online-card .card-btn {
+  background: var(--saloma);
+  color: var(--pushcha);
+}
+.online-card .card-btn:hover { background: var(--saloma-bright); }
+
+/* Пусто */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--len-warm);
+  border: 2px dashed var(--pushcha);
+  border-radius: 8px;
+  grid-column: 1 / -1;
+}
+.empty i { font-size: 56px; color: var(--glina); margin-bottom: 18px; opacity: 0.5; }
+.empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.empty p { font-size: 15px; font-style: italic; color: var(--ash); }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(26, 18, 8, 0.55);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal-box {
+  width: 100%;
+  max-width: 460px;
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 100%);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 36px 30px 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.show .modal-box { transform: translateY(0) scale(1); }
+.modal-box::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.modal-inner { position: relative; z-index: 1; }
+
+.modal-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  z-index: 2;
+}
+.modal-close:hover { background: var(--krov); color: var(--len); border-color: var(--krov); transform: rotate(90deg); }
+
+.modal-eyebrow {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.modal-subtitle {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+.modal-event {
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.modal-event .me-date {
+  background: var(--krov);
+  color: var(--len);
+  border-radius: 6px;
+  padding: 10px 14px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.modal-event .me-date .d { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.modal-event .me-date .m { font-family: var(--font-head); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--saloma); margin-top: 3px; }
+.modal-event .me-info h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.modal-event .me-info p { font-size: 12px; color: var(--ash); font-style: italic; }
+
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s;
+}
+.form-input:focus { border-color: var(--krov); background: #fff; box-shadow: 0 0 0 4px rgba(139, 30, 45, 0.1); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-msg {
+  display: none;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 14px;
+  border: 1.5px solid transparent;
+}
+.form-msg.show { display: block; }
+.form-msg.error { background: rgba(139, 30, 45, 0.08); border-color: var(--krov); color: var(--krov-deep); }
+.form-msg.success { background: rgba(31, 61, 43, 0.1); border-color: var(--pushcha); color: var(--pushcha); }
+
+.btn-submit {
+  width: 100%;
+  padding: 15px 22px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  border-radius: 4px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-submit:hover { background: var(--krov-deep); transform: translateY(-2px); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 14px 26px;
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(31, 61, 43, 0.3);
+  z-index: 11000;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast i { color: var(--saloma); }
+
+/* АДАПТИВ */
+@media (max-width: 1100px) {
+  .nav-rushnik { display: none; }
+  .layout { grid-template-columns: 1fr; }
+  .filters { position: relative; top: 0; }
+  .fair-card { grid-template-columns: 160px 1fr; }
+  .fair-side { grid-column: 1 / -1; border-left: none; border-top: 1px dashed var(--len-dark); flex-direction: row; align-items: center; justify-content: space-between; }
+  .classes-grid { grid-template-columns: repeat(2, 1fr); }
+  .online-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .header-inner { padding: 0 16px; }
+  .hero { padding: 110px 16px 40px; }
+  .section-switch { padding: 0 16px; }
+  .switch-inner { grid-template-columns: 1fr; border-radius: 12px; }
+  .layout { padding: 0 16px 60px; }
+  .fair-card { grid-template-columns: 1fr; }
+  .fair-date { padding: 20px; flex-direction: row; gap: 12px; justify-content: flex-start; }
+  .fair-date .d { font-size: 2.5rem; }
+  .fair-date .m, .fair-date .y { margin-top: 0; }
+  .classes-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .modal-box { padding: 28px 20px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-overlay"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-needle" id="cursorNeedle">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M4 28 L24 8" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 8 L28 4" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="6" cy="26" r="3" fill="#8B1E2D"/>
+    <path d="M4 28 Q2 30 1 31" stroke="#8B1E2D" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="Главная.html" class="logo">
+      <div class="logo-rune">
+        <svg viewBox="0 0 48 48">
+          <g fill="none" stroke="#8B1E2D" stroke-width="1">
+            <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+            <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+            <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+          </g>
+        </svg>
+        <span class="mark">С</span>
+      </div>
+      <div class="logo-name">
+        Скарбніца
+        <small>Скарб майстроў</small>
+      </div>
+    </a>
+
+    <nav class="nav-rushnik">
+      <a href="Главная.html">Галоўная</a>
+      <a href="Каталог товаров.html">Каталог</a>
+      <a href="Главная.html#history">Гісторыя</a>
+      <a href="Ярмарка и мастерклассы.html" class="active">Кiрмашы i майстар-класы</a>
+    </nav>
+
+    <div class="header-cta">
+      <a href="Кабинет покупателя.html" class="cart-btn" aria-label="Кошык">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-count" id="favCount">3</span>
+      </a>
+
+      <button class="btn-stitch small" onclick="window.location.href='Регистрация .html'">
+        <i class="fas fa-sign-in-alt"></i>
+        Увайсці
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Кірмашы і майстар-класы</div>
+  <h1>Сустрэнемся <em>ўжывую</em></h1>
+  <p class="hero-sub">
+    Бліжэйшыя кірмашы, фестывалі, майстар-класы і анлайн-курсы<br>
+    ад лепшых майстроў Беларусі.
+  </p>
+
+  <div class="hero-stats">
+    <div class="st"><div class="num" id="statFairs">48</div><div class="lbl">Кірмашоў</div></div>
+    <div class="st"><div class="num" id="statClasses">126</div><div class="lbl">Майстар-класаў</div></div>
+    <div class="st"><div class="num" id="statMasters">84</div><div class="lbl">Майстроў</div></div>
+    <div class="st"><div class="num" id="statCities">12</div><div class="lbl">Гарадоў</div></div>
+  </div>
+</section>
+
+<!-- ПЕРЕКЛЮЧАТЕЛЬ -->
+<div class="section-switch">
+  <div class="switch-inner">
+    <button class="switch-btn active" data-section="fairs">
+      <i class="fas fa-store"></i> Ярмаркі
+    </button>
+    <button class="switch-btn" data-section="classes">
+      <i class="fas fa-hands"></i> Майстар-класы
+    </button>
+    <button class="switch-btn" data-section="online">
+      <i class="fas fa-laptop"></i> Анлайн-курсы
+    </button>
+  </div>
+</div>
+
+<!-- ОСНОВНОЙ БЛОК -->
+<div class="layout">
+
+  <!-- ФИЛЬТРЫ -->
+  <aside class="filters">
+    <div class="filters-inner">
+      <h3><i class="fas fa-sliders-h"></i> Фільтры</h3>
+
+      <div class="filter-group">
+        <label class="filter-label">Пошук</label>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Назва, горад, майстар...">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Горад</label>
+        <div class="chips" id="cityChips">
+          <button class="chip active" data-city="all">Усе</button>
+          <button class="chip" data-city="Мінск">Мінск</button>
+          <button class="chip" data-city="Гродна">Гродна</button>
+          <button class="chip" data-city="Брэст">Брэст</button>
+          <button class="chip" data-city="Віцебск">Віцебск</button>
+          <button class="chip" data-city="Гомель">Гомель</button>
+          <button class="chip" data-city="Магілёў">Магілёў</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Месяц</label>
+        <div class="chips" id="monthChips">
+          <button class="chip active" data-month="all">Усе</button>
+          <button class="chip" data-month="06">Чэрвень</button>
+          <button class="chip" data-month="07">Ліпень</button>
+          <button class="chip" data-month="08">Жнівень</button>
+          <button class="chip" data-month="09">Верасень</button>
+        </div>
+      </div>
+
+      <div class="filter-group" id="levelFilterGroup" style="display:none;">
+        <label class="filter-label">Узровень</label>
+        <div class="chips" id="levelChips">
+          <button class="chip active" data-level="all">Усе</button>
+          <button class="chip" data-level="beginner">Пачатковы</button>
+          <button class="chip" data-level="middle">Сярэдні</button>
+          <button class="chip" data-level="pro">Прасунуты</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Кошт</label>
+        <div class="price-range">
+          <input type="range" id="priceRange" min="0" max="200" value="200" step="5">
+          <div class="price-values">
+            <span>0 BYN</span>
+            <span id="priceValue">200 BYN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Каляндар</label>
+        <div class="mini-cal">
+          <div class="head">
+            <button id="calPrev"><i class="fas fa-chevron-left"></i></button>
+            <span id="calMonth">Чэрвень 2025</span>
+            <button id="calNext"><i class="fas fa-chevron-right"></i></button>
+          </div>
+          <div class="grid" id="calGrid"></div>
+        </div>
+      </div>
+
+      <button class="btn-reset" id="resetFilters">
+        <i class="fas fa-redo"></i> Скінуць фільтры
+      </button>
+    </div>
+  </aside>
+
+  <!-- КОНТЕНТ -->
+  <section class="content">
+    <div class="content-top">
+      <div class="results-count">Знойдзена: <b id="resultsNum">0</b> падзей</div>
+      <select class="sort-select" id="sortSelect">
+        <option value="date">Спачатку бліжэйшыя</option>
+        <option value="popular">Па папулярнасці</option>
+        <option value="price-asc">Кошт: ад таннага</option>
+        <option value="price-desc">Кошт: ад дорага</option>
+      </select>
+    </div>
+
+    <div class="tab-section" id="section-fairs">
+      <div class="fairs-list" id="fairsList"></div>
+    </div>
+
+    <div class="tab-section" id="section-classes" style="display:none;">
+      <div class="classes-grid" id="classesList"></div>
+    </div>
+
+    <div class="tab-section" id="section-online" style="display:none;">
+      <div class="online-grid" id="onlineList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- МОДАЛКА ЗАПИСИ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+    <div class="modal-inner">
+      <div class="modal-eyebrow">Запіс</div>
+      <h3 class="modal-title" id="modalTitle">Запісацца на падзею</h3>
+      <p class="modal-subtitle" id="modalSubtitle">Запоўніце форму — мы надішлем пацверджанне на пошту.</p>
+
+      <div class="modal-event" id="modalEvent">
+        <div class="me-date">
+          <div class="d" id="meDay">14</div>
+          <div class="m" id="meMonth">Чэр</div>
+        </div>
+        <div class="me-info">
+          <h4 id="meTitle">Падзея</h4>
+          <p id="meMeta">Мінск · 10:00</p>
+        </div>
+      </div>
+
+      <div class="form-msg" id="formMsg"></div>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Імя</label>
+            <input class="form-input" type="text" id="bookName" placeholder="Ваша імя" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Тэлефон</label>
+            <input class="form-input" type="tel" id="bookPhone" placeholder="+375 __ ___ __ __" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" id="bookEmail" placeholder="name@mail.by" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Колькасць месцаў</label>
+          <select class="form-input" id="bookSeats">
+            <option value="1">1 месца</option>
+            <option value="2">2 месцы</option>
+            <option value="3">3 месцы</option>
+            <option value="4">4 месцы</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-check"></i> Пацвердзіць запіс
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-check"></i> <span id="toastText">Гатова!</span></div>
+
+<script>
+// ===== КУРСОР =====
+const needle = document.getElementById('cursorNeedle');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, nx = 0, ny = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (dot) dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+});
+function animateNeedle() {
+  nx += (mx - nx) * 0.15;
+  ny += (my - ny) * 0.15;
+  if (needle) needle.style.transform = `translate(${nx - 16}px, ${ny - 16}px) rotate(-45deg)`;
+  requestAnimationFrame(animateNeedle);
+}
+animateNeedle();
+
+// ===== ХЕДЕР =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== ДАННЫЕ =====
+const MONTHS_SHORT = ['Стд','Лют','Сак','Кра','Май','Чэр','Ліп','Жні','Вер','Кас','Ліс','Сне'];
+const MONTHS_FULL = ['Студзень','Люты','Сакавік','Красавік','Май','Чэрвень','Ліпень','Жнівень','Верасень','Кастрычнік','Лістапад','Снежань'];
+const MONTHS_GEN = ['студзеня','лютага','сакавіка','красавіка','мая','чэрвеня','ліпеня','жніўня','верасня','кастрычніка','лістапада','снежня'];
+
+const FAIRS = [
+  { id: 'f1', type: 'Кірмаш', title: '«Скарбніца на Свіслачы»', desc: 'Вялікі летні кірмаш беларускіх майстроў. Больш за 80 удзельнікаў з усіх рэгіёнаў краіны. Кераміка, ткацтва, кавальства, вышыўка, саломка.', city: 'Мінск', place: 'Парк Горкага', date: '2025-06-14', time: '10:00 – 20:00', day: 14, month: 6, year: 2025, price: 0, priceType: 'Уваход вольны', total: 500, sold: 320, popular: 950, live: true },
+  { id: 'f2', type: 'Фестываль', title: '«Купальскі карагод рамёстваў»', desc: 'Этнаграфічны фестываль з кірмашом, майстар-класамі і купальскімі абрадамі. Галоўная падзея лета ў Гродне.', city: 'Гродна', place: 'Стары замак', date: '2025-06-28', time: '12:00 – 22:00', day: 28, month: 6, year: 2025, price: 15, priceType: 'Квіток', total: 800, sold: 540, popular: 1240, live: false },
+  { id: 'f3', type: 'Кірмаш', title: '«Славянскі базар майстроў»', desc: 'Штогадовы кірмаш у рамках «Славянскага базару». Кераміка, ткацтва, кавальства, вышыўка, лозапляценне.', city: 'Віцебск', place: 'Плошча Перамогі', date: '2025-07-03', time: '10:00 – 21:00', day: 3, month: 7, year: 2025, price: 10, priceType: 'Квіток', total: 600, sold: 280, popular: 870, live: false },
+  { id: 'f4', type: 'Кірмаш', title: '«Палескі скарб»', desc: 'Рэгіянальны кірмаш майстроў Палесся. Традыцыйная вышыўка, ткацтва, вырабы з дрэва і гліны.', city: 'Брэст', place: 'Набярэжная Мухаўца', date: '2025-07-19', time: '11:00 – 19:00', day: 19, month: 7, year: 2025, price: 0, priceType: 'Уваход вольны', total: 400, sold: 180, popular: 620, live: false },
+  { id: 'f5', type: 'Фестываль', title: '«Ганчарны шлях»', desc: 'Фестываль ганчарства ў Магілёве. Майстар-класы за ганчарным кругам, выставы, дэгустацыі.', city: 'Магілёў', place: 'Плошча Славы', date: '2025-08-09', time: '10:00 – 20:00', day: 9, month: 8, year: 2025, price: 20, priceType: 'Квіток', total: 350, sold: 140, popular: 510, live: false },
+  { id: 'f6', type: 'Кірмаш', title: '«Залатая салома»', desc: 'Кірмаш саломкапляцення ў Гомелі. Лялькі, скрынкі, пано, упрыгожанні з саломы.', city: 'Гомель', place: 'Палац Румянцавых', date: '2025-08-23', time: '11:00 – 18:00', day: 23, month: 8, year: 2025, price: 0, priceType: 'Уваход вольны', total: 300, sold: 95, popular: 380, live: false },
+  { id: 'f7', type: 'Кірмаш', title: '«Восеньскі рушнік»', desc: 'Восеньскі кірмаш вышыўкі і ткацтва. Прэзентацыя новых калекцый ад вядучых майстроў.', city: 'Мінск', place: 'Верхні горад', date: '2025-09-13', time: '10:00 – 19:00', day: 13, month: 9, year: 2025, price: 0, priceType: 'Уваход вольны', total: 450, sold: 60, popular: 290, live: false }
+];
+
+const CLASSES = [
+  { id: 'c1', title: 'Падсвечнік з эпаксіднай смалы', level: 'beginner', levelText: 'Пачатковы', teacher: 'Марыя Кавальчук', teacherAva: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80', exp: '15 гадоў', rating: 4.9, city: 'Гродна', date: '2025-06-18', day: 18, month: 6, year: 2025, time: '18:00 – 20:00', duration: '2 гадзіны', price: 45, oldPrice: 60, total: 15, sold: 12, popular: 340, live: true, cover: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80' },
+  { id: 'c2', title: 'Арнамент Палесся: вышыўка рушніка', level: 'middle', levelText: 'Сярэдні', teacher: 'Ганна Пашкевіч', teacherAva: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80', exp: '22 гады', rating: 5.0, city: 'Брэст', date: '2025-06-22', day: 22, month: 6, year: 2025, time: '11:00 – 14:00', duration: '3 гадзіны', price: 65, oldPrice: 0, total: 12, sold: 8, popular: 420, live: false, cover: 'https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=600&q=80' },
+  { id: 'c3', title: 'Ганчарства: першы збан', level: 'beginner', levelText: 'Пачатковы', teacher: 'Сяргей Верабей', teacherAva: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80', exp: '30 гадоў', rating: 4.8, city: 'Віцебск', date: '2025-06-26', day: 26, month: 6, year: 2025, time: '10:00 – 13:00', duration: '3 гадзіны', price: 55, oldPrice: 0, total: 10, sold: 9, popular: 380, live: true, cover: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80' },
+  { id: 'c4', title: 'Разьба па дрэве: лыжка з ліпы', level: 'beginner', levelText: 'Пачатковы', teacher: 'Іван Ляшкевіч', teacherAva: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80', exp: '12 гадоў', rating: 4.8, city: 'Мінск', date: '2025-07-05', day: 5, month: 7, year: 2025, time: '12:00 – 15:00', duration: '3 гадзіны', price: 50, oldPrice: 0, total: 12, sold: 5, popular: 260, live: false, cover: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&q=80' },
+  { id: 'c5', title: 'Ткацтва: пояс на станку', level: 'middle', levelText: 'Сярэдні', teacher: 'Алена Мароз', teacherAva: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=100&q=80', exp: '18 гадоў', rating: 4.9, city: 'Гомель', date: '2025-07-12', day: 12, month: 7, year: 2025, time: '10:00 – 14:00', duration: '4 гадзіны', price: 75, oldPrice: 0, total: 8, sold: 7, popular: 310, live: false, cover: 'https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=600&q=80' },
+  { id: 'c6', title: 'Кавальства: абярэг з металу', level: 'pro', levelText: 'Прасунуты', teacher: 'Пётр Саковіч', teacherAva: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80', exp: '20 гадоў', rating: 4.7, city: 'Магілёў', date: '2025-07-20', day: 20, month: 7, year: 2025, time: '10:00 – 15:00', duration: '5 гадзін', price: 120, oldPrice: 150, total: 6, sold: 4, popular: 190, live: false, cover: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&q=80' },
+  { id: 'c7', title: 'Саломкапляценне: лялька «Вяснянка»', level: 'beginner', levelText: 'Пачатковы', teacher: 'Марыя Кавальчук', teacherAva: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80', exp: '15 гадоў', rating: 4.9, city: 'Гродна', date: '2025-08-02', day: 2, month: 8, year: 2025, time: '11:00 – 14:00', duration: '3 гадзіны', price: 40, oldPrice: 0, total: 14, sold: 3, popular: 230, live: false, cover: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&q=80' },
+  { id: 'c8', title: 'Вышыўка: сурвэтка з арнаментам', level: 'beginner', levelText: 'Пачатковы', teacher: 'Ганна Пашкевіч', teacherAva: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80', exp: '22 гады', rating: 5.0, city: 'Брэст', date: '2025-09-07', day: 7, month: 9, year: 2025, time: '11:00 – 13:00', duration: '2 гадзіны', price: 35, oldPrice: 0, total: 16, sold: 2, popular: 170, live: false, cover: 'https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=600&q=80' }
+];
+
+const ONLINE = [
+  { id: 'o1', title: 'Поўны курс саломкапляцення', sub: 'ад асновы да складаных лялек', desc: '12 урокаў у запісе + 4 жывыя эфіры. Разбіраем усе тэхнікі: ад простых пляцёнак да аб\'ёмных фігур.', features: ['12 відэаўрокаў', '4 жывыя эфіры', 'Чат з майстрам', 'Сертыфікат'], price: 180, oldPrice: 240, popular: 620, badge: 'Хіт', badgeClass: 'hit' },
+  { id: 'o2', title: 'Ганчарства для пачаткоўцаў', sub: 'ад гліны да гатовага збана', desc: '8 урокаў. Асновы работы з глінай, ганчарны круг, абпал, дэкараванне.', features: ['8 відэаўрокаў', 'Матэрыялы ўключаны', 'Праверка работ', 'Сертыфікат'], price: 220, oldPrice: 0, popular: 480, badge: 'Новае', badgeClass: 'new' },
+  { id: 'o3', title: 'Вышыўка: традыцыйныя арнаменты', sub: 'Палессе, Падняпроўе, Панямонне', desc: '10 урокаў. Разбіраем рэгіянальныя асаблівасці вышыўкі, сімволіку арнаментаў, падбор нітак.', features: ['10 відэаўрокаў', 'Схемы арнаментаў', 'Чат з майстрам', 'Сертыфікат'], price: 190, oldPrice: 0, popular: 530, badge: 'Хіт', badgeClass: 'hit' },
+  { id: 'o4', title: 'Ткацтва на станку', sub: 'ад простых паясоў да рушнікоў', desc: '9 урокаў. Асновы ткацтва, падрыхтоўка станка, узоры, гатовыя вырабы.', features: ['9 відэаўрокаў', 'Схемы ўзораў', 'Жывыя эфіры', 'Сертыфікат'], price: 240, oldPrice: 300, popular: 380, badge: 'Зніжка', badgeClass: 'sale' }
+];
+
+const state = {
+  section: 'fairs',
+  city: 'all',
+  month: 'all',
+  level: 'all',
+  price: 200,
+  search: '',
+  sort: 'date',
+  selectedDate: null,
+  favorites: new Set()
+};
+
+// ===== ОТРИСОВКА ЯРМАРОК =====
+function renderFairs() {
+  const list = document.getElementById('fairsList');
+  const items = filterFairs();
+  document.getElementById('resultsNum').textContent = items.length;
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty"><i class="fas fa-store"></i><h3>Нічога не знойдзена</h3><p>Паспрабуйце змяніць фільтры</p></div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(f => {
+    const soldPct = Math.round((f.sold / f.total) * 100);
+    const fav = state.favorites.has(f.id) ? 'on' : '';
+    const priceHtml = f.price === 0
+      ? `<div class="pt-lbl">${f.priceType}</div><div class="pt-val free">Бясплатна</div>`
+      : `<div class="pt-lbl">${f.priceType}</div><div class="pt-val">${f.price} <small style="font-size:12px;color:var(--ash)">BYN</small></div>`;
+    const liveBadge = f.live ? `<div class="badge-live">● Сёння</div>` : '';
+
+    return `
+      <article class="fair-card">
+        <div class="fair-date">
+          ${liveBadge}
+          <div class="d">${f.day}</div>
+          <div class="m">${MONTHS_SHORT[f.month - 1]}</div>
+          <div class="y">${f.year}</div>
+        </div>
+        <div class="fair-body">
+          <div class="fair-type">${f.type} · ${f.city}</div>
+          <h3>${f.title}</h3>
+          <p class="desc">${f.desc}</p>
+          <div class="fair-meta">
+            <span><i class="fas fa-map-marker-alt"></i> ${f.place}</span>
+            <span><i class="fas fa-clock"></i> ${f.time}</span>
+            <span><i class="fas fa-users"></i> ${f.sold} удзельнікаў</span>
+          </div>
+        </div>
+        <div class="fair-side">
+          <div class="price-tag">${priceHtml}</div>
+          <div class="spots">
+            <div class="lbl">Месцаў: ${f.total - f.sold} з ${f.total}</div>
+            <div class="bar"><div class="fill" style="width: ${soldPct}%"></div></div>
+          </div>
+          <button class="card-btn ${f.sold >= f.total ? 'disabled' : ''}" data-book='${JSON.stringify({id:f.id, title:f.title, day:f.day, month:f.month, city:f.city, time:f.time})}'>
+            <i class="fas ${f.sold >= f.total ? 'fa-lock' : 'fa-ticket-alt'}"></i>
+            ${f.sold >= f.total ? 'Месцаў няма' : 'Запісацца'}
+          </button>
+        </div>
+        <button class="fav-btn ${fav}" data-fav="${f.id}" title="У абранае">
+          <i class="fas fa-heart"></i>
+        </button>
+      </article>
+    `;
+  }).join('');
+
+  bindCardEvents();
+}
+
+// ===== ОТРИСОВКА МАСТЕР-КЛАССОВ =====
+function renderClasses() {
+  const list = document.getElementById('classesList');
+  const items = filterClasses();
+  document.getElementById('resultsNum').textContent = items.length;
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty"><i class="fas fa-hands"></i><h3>Нічога не знойдзена</h3><p>Паспрабуйце змяніць фільтры</p></div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(c => {
+    const soldPct = Math.round((c.sold / c.total) * 100);
+    const spotsLeft = c.total - c.sold;
+    const fav = state.favorites.has(c.id) ? 'on' : '';
+    const oldPrice = c.oldPrice ? `<span class="old">${c.oldPrice} BYN</span>` : '';
+
+    return `
+      <article class="class-card">
+        <div class="class-cover">
+          <img src="${c.cover}" alt="${c.title}">
+          <span class="class-level-tag ${c.level}">${c.levelText}</span>
+          ${c.live ? `<span class="class-live-tag">● Жывы эфір</span>` : ''}
+        </div>
+        <div class="class-body">
+          <h3>${c.title}</h3>
+          <div class="teacher">
+            <div class="ava"><img src="${c.teacherAva}" alt="${c.teacher}"></div>
+            <div class="info">
+              <div class="n">${c.teacher}</div>
+              <div class="r">${c.exp} досведу</div>
+            </div>
+            <div class="rate"><i class="fas fa-star"></i> ${c.rating}</div>
+          </div>
+          <div class="class-info">
+            <span><i class="fas fa-calendar"></i> ${c.day} ${MONTHS_GEN[c.month - 1]}</span>
+            <span><i class="fas fa-clock"></i> ${c.duration}</span>
+            <span><i class="fas fa-map-marker-alt"></i> ${c.city}</span>
+          </div>
+          <div class="class-foot">
+            <div class="class-price">${c.price} <small>BYN</small>${oldPrice}</div>
+            <div class="class-spots ${spotsLeft <= 3 ? 'low' : ''}">
+              ${spotsLeft > 0 ? `Засталося ${spotsLeft} месц` : 'Месцаў няма'}
+            </div>
+          </div>
+          <button class="card-btn ${spotsLeft <= 0 ? 'disabled' : ''}" style="margin-top:12px;" data-book='${JSON.stringify({id:c.id, title:c.title, day:c.day, month:c.month, city:c.city, time:c.time})}'>
+            <i class="fas ${spotsLeft <= 0 ? 'fa-lock' : 'fa-graduation-cap'}"></i>
+            ${spotsLeft <= 0 ? 'Месцаў няма' : 'Запісацца на МК'}
+          </button>
+        </div>
+        <button class="fav-btn ${fav}" data-fav="${c.id}" title="У абранае">
+          <i class="fas fa-heart"></i>
+        </button>
+      </article>
+    `;
+  }).join('');
+
+  bindCardEvents();
+}
+
+// ===== ОТРИСОВКА ОНЛАЙН =====
+function renderOnline() {
+  const list = document.getElementById('onlineList');
+  document.getElementById('resultsNum').textContent = ONLINE.length;
+
+  list.innerHTML = ONLINE.map(o => {
+    const fav = state.favorites.has(o.id) ? 'on' : '';
+    const oldPrice = o.oldPrice ? `<span class="old" style="color:var(--len-dark);text-decoration:line-through;font-size:14px;margin-left:8px;font-weight:400;">${o.oldPrice} BYN</span>` : '';
+    const badgeClass = o.badgeClass === 'hit' ? 'style="background:var(--krov);color:var(--len);border-color:var(--krov)"' :
+                       o.badgeClass === 'new' ? 'style="background:var(--pushcha-light);color:var(--saloma);border-color:var(--saloma)"' :
+                       'style="background:var(--glina);color:var(--len);border-color:var(--glina)"';
+
+    return `
+      <article class="online-card">
+        <div class="online-inner">
+          <div class="online-badge" ${badgeClass}><i class="fas fa-star"></i> ${o.badge}</div>
+          <h3>${o.title} <em>${o.sub}</em></h3>
+          <p class="desc">${o.desc}</p>
+          <div class="online-features">
+            ${o.features.map(f => `<span><i class="fas fa-check"></i> ${f}</span>`).join('')}
+          </div>
+          <div class="online-foot">
+            <div class="online-price">${o.price} <small>BYN</small>${oldPrice}</div>
+            <button class="card-btn" data-book='${JSON.stringify({id:o.id, title:o.title, day:0, month:0, city:"Анлайн", time:"У любы час"})}'>
+              <i class="fas fa-play"></i> Запісацца
+            </button>
+          </div>
+        </div>
+        <button class="fav-btn ${fav}" data-fav="${o.id}" title="У абранае">
+          <i class="fas fa-heart"></i>
+        </button>
+      </article>
+    `;
+  }).join('');
+
+  bindCardEvents();
+}
+
+// ===== ФИЛЬТРАЦИЯ =====
+function filterFairs() {
+  let items = [...FAIRS];
+  if (state.city !== 'all') items = items.filter(f => f.city === state.city);
+  if (state.month !== 'all') items = items.filter(f => String(f.month).padStart(2, '0') === state.month);
+  if (state.price < 200) items = items.filter(f => f.price <= state.price);
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    items = items.filter(f => f.title.toLowerCase().includes(q) || f.city.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q));
+  }
+  if (state.selectedDate) items = items.filter(f => f.day === state.selectedDate);
+  items = sortItems(items);
+  return items;
+}
+
+function filterClasses() {
+  let items = [...CLASSES];
+  if (state.city !== 'all') items = items.filter(c => c.city === state.city);
+  if (state.month !== 'all') items = items.filter(c => String(c.month).padStart(2, '0') === state.month);
+  if (state.level !== 'all') items = items.filter(c => c.level === state.level);
+  if (state.price < 200) items = items.filter(c => c.price <= state.price);
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    items = items.filter(c => c.title.toLowerCase().includes(q) || c.city.toLowerCase().includes(q) || c.teacher.toLowerCase().includes(q));
+  }
+  if (state.selectedDate) items = items.filter(c => c.day === state.selectedDate);
+  items = sortItems(items);
+  return items;
+}
+
+function sortItems(items) {
+  if (state.sort === 'date') {
+    items.sort((a, b) => new Date(a.date) - new Date(b.date));
+  } else if (state.sort === 'popular') {
+    items.sort((a, b) => b.popular - a.popular);
+  } else if (state.sort === 'price-asc') {
+    items.sort((a, b) => a.price - b.price);
+  } else if (state.sort === 'price-desc') {
+    items.sort((a, b) => b.price - a.price);
+  }
+  return items;
+}
+
+// ===== ПРИВЯЗКА СОБЫТИЙ =====
+function bindCardEvents() {
+  document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = btn.dataset.fav;
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        btn.classList.remove('on');
+        showToast('Прыбрана з абранага');
+      } else {
+        state.favorites.add(id);
+        btn.classList.add('on');
+        showToast('Дададзена ў абранае');
+      }
+      document.getElementById('favCount').textContent = state.favorites.size;
+    });
+  });
+
+  document.querySelectorAll('.card-btn[data-book]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = JSON.parse(btn.dataset.book);
+      openBookingModal(data);
+    });
+  });
+}
+
+// ===== МОДАЛКА =====
+const modalOverlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const meDay = document.getElementById('meDay');
+const meMonth = document.getElementById('meMonth');
+const meTitle = document.getElementById('meTitle');
+const meMeta = document.getElementById('meMeta');
+const formMsg = document.getElementById('formMsg');
+
+let currentBooking = null;
+
+function openBookingModal(data) {
+  currentBooking = data;
+  meDay.textContent = data.day || '—';
+  meMonth.textContent = data.month ? MONTHS_SHORT[data.month - 1] : '';
+  meTitle.textContent = data.title;
+  meMeta.textContent = `${data.city} · ${data.time}`;
+  modalTitle.textContent = 'Запісацца на падзею';
+  formMsg.className = 'form-msg';
+  modalOverlay.classList.add('show');
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('show');
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', e => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ===== ФОРМА ЗАПИСИ =====
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim());
+}
+
+document.getElementById('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('bookName').value.trim();
+  const phone = document.getElementById('bookPhone').value.trim();
+  const email = document.getElementById('bookEmail').value;
+
+  if (name.length < 2) {
+    formMsg.textContent = 'Калі ласка, увядзіце імя.';
+    formMsg.className = 'form-msg show error';
+    return;
+  }
+  if (phone.length < 7) {
+    formMsg.textContent = 'Калі ласка, увядзіце тэлефон.';
+    formMsg.className = 'form-msg show error';
+    return;
+  }
+  if (!isValidEmail(email)) {
+    formMsg.textContent = 'Email уведзены няправільна. Прыклад: name@mail.by';
+    formMsg.className = 'form-msg show error';
+    return;
+  }
+
+  formMsg.textContent = 'Вы паспяхова запісаны! Пацверджанне адправім на пошту.';
+  formMsg.className = 'form-msg show success';
+
+  if (currentBooking) {
+    const fair = FAIRS.find(f => f.id === currentBooking.id);
+    const cls = CLASSES.find(c => c.id === currentBooking.id);
+    if (fair) { fair.sold = Math.min(fair.total, fair.sold + 1); renderFairs(); }
+    if (cls) { cls.sold = Math.min(cls.total, cls.sold + 1); renderClasses(); }
+  }
+
+  setTimeout(() => {
+    closeModal();
+    document.getElementById('bookingForm').reset();
+    formMsg.className = 'form-msg';
+    showToast('Вы запісаны!');
+  }, 1500);
+});
+
+// ===== TOAST =====
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+let toastTimer = null;
+function showToast(text) {
+  toastText.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// ===== ПЕРЕКЛЮЧАТЕЛЬ РАЗДЕЛОВ =====
+document.querySelectorAll('.switch-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.section = btn.dataset.section;
+
+    document.querySelectorAll('.tab-section').forEach(s => s.style.display = 'none');
+    document.getElementById('section-' + state.section).style.display = '';
+
+    document.getElementById('levelFilterGroup').style.display = state.section === 'classes' ? '' : 'none';
+
+    if (state.section === 'fairs') renderFairs();
+    else if (state.section === 'classes') renderClasses();
+    else renderOnline();
+  });
+});
+
+// ===== ЧИПЫ =====
+function bindChips(containerId, stateKey) {
+  const container = document.getElementById(containerId);
+  container.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      state[stateKey] = chip.dataset[stateKey];
+      redrawCurrent();
+    });
+  });
+}
+bindChips('cityChips', 'city');
+bindChips('monthChips', 'month');
+bindChips('levelChips', 'level');
+
+// ===== СЛАЙДЕР ЦЕНЫ =====
+const priceRange = document.getElementById('priceRange');
+const priceValue = document.getElementById('priceValue');
+priceRange.addEventListener('input', () => {
+  state.price = +priceRange.value;
+  priceValue.textContent = state.price >= 200 ? '200+ BYN' : state.price + ' BYN';
+  redrawCurrent();
+});
+
+// ===== ПОИСК =====
+let searchTimer = null;
+document.getElementById('searchInput').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.search = e.target.value.trim();
+    redrawCurrent();
+  }, 300);
+});
+
+// ===== СОРТИРОВКА =====
+document.getElementById('sortSelect').addEventListener('change', e => {
+  state.sort = e.target.value;
+  redrawCurrent();
+});
+
+// ===== СБРОС =====
+document.getElementById('resetFilters').addEventListener('click', () => {
+  state.city = 'all';
+  state.month = 'all';
+  state.level = 'all';
+  state.price = 200;
+  state.search = '';
+  state.selectedDate = null;
+
+  document.getElementById('searchInput').value = '';
+  priceRange.value = 200;
+  priceValue.textContent = '200 BYN';
+
+  document.querySelectorAll('#cityChips .chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#cityChips .chip[data-city="all"]').classList.add('active');
+  document.querySelectorAll('#monthChips .chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#monthChips .chip[data-month="all"]').classList.add('active');
+  document.querySelectorAll('#levelChips .chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('#levelChips .chip[data-level="all"]').classList.add('active');
+
+  document.querySelectorAll('.mini-cal .day').forEach(d => d.classList.remove('selected'));
+
+  redrawCurrent();
+  showToast('Фільтры скінуты');
+});
+
+// ===== КАЛЕНДАРЬ =====
+const calState = { year: 2025, month: 5, currentFilterMonth: null };
+const calMonthLabel = document.getElementById('calMonth');
+const calGrid = document.getElementById('calGrid');
+
+function renderCalendar() {
+  calMonthLabel.textContent = `${MONTHS_FULL[calState.month]} ${calState.year}`;
+  const dayNames = ['Пн','Аў','Ср','Ча','Пт','Су','Ня'];
+  let html = dayNames.map(d => `<div class="dayname">${d}</div>`).join('');
+
+  const firstDay = new Date(calState.year, calState.month, 1);
+  let startDay = firstDay.getDay() - 1;
+  if (startDay < 0) startDay = 6;
+
+  const daysInMonth = new Date(calState.year, calState.month + 1, 0).getDate();
+
+  for (let i = 0; i < startDay; i++) {
+    html += `<div class="day empty"></div>`;
+  }
+
+  const eventDays = new Set();
+  FAIRS.forEach(f => { if (f.year === calState.year && f.month === calState.month + 1) eventDays.add(f.day); });
+  CLASSES.forEach(c => { if (c.year === calState.year && c.month === calState.month + 1) eventDays.add(c.day); });
+
+  const today = new Date();
+  const isCurrentMonth = today.getFullYear() === calState.year && today.getMonth() === calState.month;
+  const todayDay = today.getDate();
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const classes = [];
+    if (eventDays.has(d)) classes.push('has-event');
+    if (isCurrentMonth && d === todayDay) classes.push('today');
+    if (state.selectedDate === d && calState.month === 5) classes.push('selected');
+    html += `<div class="day ${classes.join(' ')}" data-day="${d}">${d}</div>`;
+  }
+
+  calGrid.innerHTML = html;
+
+  calGrid.querySelectorAll('.day:not(.empty)').forEach(dayEl => {
+    dayEl.addEventListener('click', () => {
+      const day = +dayEl.dataset.day;
+      if (state.selectedDate === day && calState.month === 5) {
+        state.selectedDate = null;
+        calGrid.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+      } else {
+        state.selectedDate = day;
+        calGrid.querySelectorAll('.day').forEach(d => d.classList.remove('selected'));
+        dayEl.classList.add('selected');
+      }
+      redrawCurrent();
+    });
+  });
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  calState.month--;
+  if (calState.month < 0) { calState.month = 11; calState.year--; }
+  renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calState.month++;
+  if (calState.month > 11) { calState.month = 0; calState.year++; }
+  renderCalendar();
+});
+
+// ===== ОБЩАЯ ПЕРЕРИСОВКА =====
+function redrawCurrent() {
+  if (state.section === 'fairs') renderFairs();
+  else if (state.section === 'classes') renderClasses();
+  else renderOnline();
+}
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+renderCalendar();
+renderFairs();
+document.getElementById('favCount').textContent = '0';
+</script>
+</body>
+</html>

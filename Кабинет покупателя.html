@@ -1,0 +1,2936 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скарбніца — Асабісты кабінет</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --krov: #8B1E2D;
+  --krov-bright: #C4303F;
+  --krov-deep: #5A0F1A;
+  --len: #F2E9D8;
+  --len-warm: #EADFC8;
+  --len-dark: #D9C9A8;
+  --saloma: #E5B33D;
+  --saloma-bright: #F5D060;
+  --pushcha: #1F3D2B;
+  --pushcha-light: #355C42;
+  --glina: #B5643A;
+  --glina-dark: #8A4525;
+  --ink: #1A1208;
+  --ash: #6B5D4A;
+  --shadow-deep: 0 30px 80px rgba(31, 61, 43, 0.25);
+  --shadow-soft: 0 12px 40px rgba(31, 61, 43, 0.12);
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-head: 'Unbounded', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--len);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(229, 179, 61, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(181, 100, 58, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(139, 30, 45, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 85%, rgba(31, 61, 43, 0.10) 0%, transparent 55%),
+    var(--len);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(139, 30, 45, 0.02) 20px 21px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, rgba(31, 61, 43, 0.02) 20px 21px);
+}
+
+.ornament-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='1.5'%3E%3Cpath d='M100 0 L200 100 L100 200 L0 100 Z'/%3E%3Cpath d='M100 30 L170 100 L100 170 L30 100 Z'/%3E%3Cpath d='M100 60 L140 100 L100 140 L60 100 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='100' cy='100' r='6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='200' cy='0' r='4'/%3E%3Ccircle cx='0' cy='200' r='4'/%3E%3Ccircle cx='200' cy='200' r='4'/%3E%3C/g%3E%3Cg fill='none' stroke='%231F3D2B' stroke-width='1'%3E%3Cpath d='M0 100 L30 70 M0 100 L30 130 M200 100 L170 70 M200 100 L170 130 M100 0 L70 30 M100 0 L130 30 M100 200 L70 170 M100 200 L130 170'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Курсор */
+.cursor-needle {
+  position: fixed;
+  width: 32px; height: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-needle svg { width: 100%; height: 100%; }
+.cursor-needle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--krov), transparent);
+  transform-origin: left center;
+  animation: thread-wave 2s ease-in-out infinite;
+}
+@keyframes thread-wave {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.85); }
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-needle, .cursor-dot { display: none; }
+}
+button, a, label, .tab-btn, .btn-stitch, .cart-btn,
+.link-mini, .action-btn, .side-link, .modal-btn,
+.notif-chip, .promo-code, .order-action, .fav-btn {
+  cursor: pointer;
+}
+
+/* ХЕДЕР */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all 0.4s;
+  background: linear-gradient(to bottom, rgba(242, 233, 216, 0.95) 0%, rgba(242, 233, 216, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+.header.scrolled {
+  background: rgba(242, 233, 216, 0.98);
+  box-shadow: 0 4px 30px rgba(31, 61, 43, 0.08);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.logo-rune {
+  width: 44px; height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-rune svg { position: absolute; inset: 0; animation: rotate-slow 60s linear infinite reverse; }
+@keyframes rotate-slow { to { transform: rotate(360deg); } }
+.logo-rune .mark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--krov);
+  z-index: 1;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-top: 4px;
+}
+
+.nav-rushnik {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  padding: 6px 18px;
+  background: var(--len-warm);
+  border-radius: 100px;
+  border: 1.5px solid var(--krov);
+  box-shadow: inset 0 0 0 4px var(--len-warm), inset 0 0 0 5px var(--krov);
+}
+.nav-rushnik a {
+  position: relative;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pushcha);
+  transition: color 0.3s;
+  z-index: 1;
+}
+.nav-rushnik a::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: var(--krov);
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.nav-rushnik a:hover { color: var(--len); }
+.nav-rushnik a:hover::before { transform: scaleX(1); }
+
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.icon-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--len-warm);
+  color: var(--pushcha);
+  border: 1.5px solid var(--pushcha);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.icon-btn:hover { background: var(--pushcha); color: var(--saloma); transform: rotate(-8deg) scale(1.08); }
+.icon-btn .badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--krov);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--len);
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 5px;
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+}
+.user-chip .ava {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--saloma);
+  background: var(--krov);
+}
+.user-chip .ava img { width: 100%; height: 100%; object-fit: cover; }
+
+.btn-stitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  text-decoration: none;
+}
+.btn-stitch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-stitch:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-stitch:hover::before { border-color: var(--saloma); inset: 3px; }
+.btn-stitch.small { padding: 10px 22px; font-size: 10px; }
+.btn-stitch.ghost {
+  background: transparent;
+  color: var(--pushcha);
+  border: 2px solid var(--pushcha);
+  clip-path: none;
+  border-radius: 2px;
+}
+.btn-stitch.ghost::before { display: none; }
+.btn-stitch.ghost:hover { background: var(--pushcha); color: var(--len); }
+
+/* ОСНОВНОЙ БЛОК */
+.dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 130px 32px 80px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  position: relative;
+}
+
+/* САЙДБАР */
+.side {
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 100%);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 26px 20px;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  overflow: hidden;
+}
+.side::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.side-inner { position: relative; z-index: 1; }
+
+.side-user {
+  text-align: center;
+  padding-bottom: 22px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--ash);
+}
+.side-ava-wrap {
+  width: 100px; height: 100px;
+  margin: 0 auto 16px;
+  position: relative;
+}
+.side-ava {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--saloma);
+  box-shadow: 0 10px 30px rgba(139, 30, 45, 0.3);
+  position: relative;
+  z-index: 1;
+}
+.side-ava img { width: 100%; height: 100%; object-fit: cover; }
+.side-ava-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px dashed var(--krov);
+  animation: rotate-slow 30s linear infinite;
+}
+.side-ava-wrap::after {
+  content: '★';
+  position: absolute;
+  right: -2px; bottom: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--krov);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  border: 3px solid var(--len);
+  z-index: 2;
+}
+
+.side-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.side-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--glina);
+  background: rgba(229, 179, 61, 0.2);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-top: 8px;
+}
+.side-level i { color: var(--saloma); font-size: 10px; }
+
+.side-progress {
+  margin-top: 14px;
+  text-align: left;
+}
+.side-progress .lbl {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 6px;
+}
+.side-progress .track {
+  height: 6px;
+  background: rgba(107, 93, 74, 0.15);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.side-progress .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--saloma), var(--krov));
+  border-radius: 100px;
+  width: 65%;
+  transition: width 1s ease;
+}
+
+.side-menu { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1.5px solid transparent;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+.side-link i { width: 18px; font-size: 13px; color: var(--glina); transition: color 0.3s; }
+.side-link:hover { background: var(--len); border-color: var(--len-dark); }
+.side-link.active {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov);
+  box-shadow: 0 8px 20px rgba(139, 30, 45, 0.25);
+}
+.side-link.active i { color: var(--saloma); }
+.side-link .count-pill {
+  margin-left: auto;
+  min-width: 20px; height: 20px;
+  padding: 0 6px;
+  border-radius: 100px;
+  background: var(--krov);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+.side-link.active .count-pill { background: var(--saloma); color: var(--pushcha); }
+
+.side-logout {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--ash);
+}
+
+/* КОНТЕНТ */
+.content { min-width: 0; }
+
+.content-head {
+  margin-bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.content-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.content-head h1 em { font-style: italic; color: var(--krov); font-weight: 400; }
+.content-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.content-head .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--glina); }
+
+.tab-panel { display: none; animation: fade-in 0.4s ease both; }
+.tab-panel.active { display: block; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ПРИВЕТСТВИЕ */
+.hero-hello {
+  background: linear-gradient(135deg, var(--pushcha) 0%, var(--pushcha-light) 100%);
+  border-radius: 8px;
+  padding: 36px 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  color: var(--len);
+}
+.hero-hello::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.7' opacity='0.15'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z'/%3E%3Cpath d='M60 30L90 60L60 90L30 60Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+.hero-hello-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.hero-hello h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.hero-hello h2 em { font-style: italic; color: var(--saloma); }
+.hero-hello p {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--len-dark);
+  max-width: 500px;
+}
+.hero-hello .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(229, 179, 61, 0.15);
+  border: 1px solid var(--saloma);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--saloma);
+}
+.hero-hello .hero-badge i { font-size: 12px; }
+
+/* СТАТИСТИКА */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 22px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--krov), var(--saloma), var(--pushcha));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.stat-card:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--krov); }
+.stat-card:hover::before { opacity: 1; }
+.stat-card .ic {
+  width: 42px; height: 42px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transform: rotate(-45deg);
+  margin-bottom: 14px;
+}
+.stat-card .ic i { transform: rotate(45deg); }
+.stat-card .v {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--krov);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-card .l {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 6px;
+}
+.stat-card .delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-style: italic;
+  color: var(--pushcha-light);
+  margin-top: 6px;
+}
+.stat-card .delta i { font-size: 9px; }
+
+/* БЛИЖАЙШАЯ ДОСТАВКА */
+.next-delivery {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 24px 26px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 22px;
+  align-items: center;
+}
+.next-delivery::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--krov), var(--saloma));
+}
+.next-delivery .del-icon {
+  width: 62px; height: 62px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  transform: rotate(-45deg);
+}
+.next-delivery .del-icon i { transform: rotate(45deg); }
+.next-delivery .del-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.next-delivery .del-body .del-meta {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  margin-bottom: 10px;
+}
+.next-delivery .del-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.next-delivery .del-bar .track {
+  height: 6px;
+  background: rgba(107, 93, 74, 0.15);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+.next-delivery .del-bar .fill {
+  height: 100%;
+  width: 62%;
+  background: linear-gradient(90deg, var(--saloma), var(--krov));
+  border-radius: 100px;
+}
+.next-delivery .del-tag {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  background: var(--krov);
+  color: var(--len);
+  white-space: nowrap;
+}
+
+/* СЕКЦИЯ РЕКОМЕНДАЦИЙ */
+.recs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.recs-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.recs-head h3 em { font-style: italic; color: var(--krov); }
+.recs-head a {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--krov);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--krov);
+  padding-bottom: 2px;
+}
+.recs-head a:hover { color: var(--krov-deep); }
+
+.recs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.rec-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s;
+  position: relative;
+}
+.rec-card:hover { transform: translateY(-6px); box-shadow: 10px 10px 0 var(--krov); }
+.rec-img {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background: var(--len);
+}
+.rec-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.rec-card:hover .rec-img img { transform: scale(1.08); }
+.rec-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  z-index: 2;
+}
+.rec-tag.hit { background: var(--krov); color: var(--len); }
+.rec-body { padding: 14px 16px 18px; }
+.rec-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 10px;
+  min-height: 42px;
+}
+.rec-master {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ash);
+  margin-bottom: 10px;
+}
+.rec-master i { color: var(--glina); margin-right: 4px; }
+.rec-foot { display: flex; justify-content: space-between; align-items: center; }
+.rec-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--krov);
+}
+.rec-price small { font-size: 12px; color: var(--ash); }
+.rec-buy {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.rec-buy:hover { background: var(--saloma); color: var(--pushcha); transform: rotate(90deg); }
+
+/* ЛЕНТА АКТИВНОСТИ */
+.activity {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 26px 24px;
+}
+.activity h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ash);
+}
+.activity-list { display: flex; flex-direction: column; gap: 14px; }
+.activity-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--len-dark);
+  align-items: flex-start;
+}
+.activity-item:last-child { border-bottom: none; }
+.act-ic {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.act-ic.krov { background: rgba(139, 30, 45, 0.12); color: var(--krov); }
+.act-ic.saloma { background: rgba(229, 179, 61, 0.22); color: var(--glina-dark); }
+.act-ic.pushcha { background: rgba(31, 61, 43, 0.12); color: var(--pushcha); }
+.act-ic.glina { background: rgba(181, 100, 58, 0.15); color: var(--glina); }
+.act-body { flex: 1; }
+.act-body .t {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.act-body .t b { color: var(--krov); font-weight: 600; }
+.act-body .t a { color: var(--krov); text-decoration: underline; }
+.act-body .time {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 4px;
+}
+
+/* ФИЛЬТРЫ ЗАКАЗОВ */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filter-btn {
+  padding: 8px 18px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len-warm);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 100px;
+  transition: all 0.3s;
+}
+.filter-btn:hover { background: var(--len); }
+.filter-btn.active {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov);
+}
+.filter-btn .cnt {
+  display: inline-block;
+  margin-left: 6px;
+  opacity: 0.7;
+  font-size: 9px;
+}
+
+/* ЗАКАЗЫ */
+.orders-list { display: flex; flex-direction: column; gap: 14px; }
+.order-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 20px;
+  position: relative;
+  transition: all 0.4s;
+}
+.order-card:hover { transform: translateX(4px); box-shadow: -8px 8px 0 var(--krov); }
+.order-top {
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.order-img {
+  width: 78px; height: 78px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid var(--pushcha);
+  background: var(--len);
+}
+.order-img img { width: 100%; height: 100%; object-fit: cover; }
+.order-info .num {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 4px;
+}
+.order-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.order-info .meta {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ash);
+}
+.order-info .meta i { color: var(--krov); margin-right: 5px; }
+.order-right { text-align: right; }
+.order-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--krov);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.order-price small { font-size: 13px; color: var(--ash); }
+.order-status {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.order-status.delivered { background: rgba(31, 61, 43, 0.15); color: var(--pushcha); }
+.order-status.sent { background: rgba(229, 179, 61, 0.28); color: var(--glina-dark); }
+.order-status.processing { background: rgba(181, 100, 58, 0.18); color: var(--glina-dark); }
+.order-status.cancelled { background: rgba(139, 30, 45, 0.12); color: var(--krov); }
+
+.order-progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--len-dark);
+  border-bottom: 1px dashed var(--len-dark);
+}
+.progress-step {
+  text-align: center;
+  position: relative;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.progress-step .dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--len);
+  border: 2px solid var(--ash);
+  color: var(--ash);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 6px;
+  font-size: 10px;
+}
+.progress-step.done .dot { background: var(--pushcha); border-color: var(--pushcha); color: var(--saloma); }
+.progress-step.done { color: var(--pushcha); font-weight: 500; }
+.progress-step.current .dot {
+  background: var(--krov);
+  border-color: var(--krov);
+  color: var(--len);
+  box-shadow: 0 0 0 4px rgba(139, 30, 45, 0.18);
+}
+.progress-step.current { color: var(--krov); font-weight: 500; }
+
+.order-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.order-action {
+  padding: 9px 18px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 100px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.order-action:hover { background: var(--pushcha); color: var(--saloma); }
+.order-action.primary { background: var(--krov); color: var(--len); border-color: var(--krov); }
+.order-action.primary:hover { background: var(--krov-deep); }
+
+/* ИЗБРАННОЕ */
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.fav-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s;
+  position: relative;
+}
+.fav-card:hover { transform: translateY(-6px); box-shadow: 10px 10px 0 var(--krov); }
+.fav-img {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  background: var(--len);
+}
+.fav-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.fav-card:hover .fav-img img { transform: scale(1.08); }
+.fav-remove {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--len);
+  color: var(--krov);
+  border: 1.5px solid var(--krov);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: all 0.3s;
+  z-index: 2;
+}
+.fav-remove:hover { background: var(--krov); color: var(--len); transform: rotate(90deg); }
+.fav-body { padding: 14px 16px 18px; }
+.fav-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 10px;
+  min-height: 42px;
+}
+.fav-foot { display: flex; justify-content: space-between; align-items: center; }
+.fav-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--krov);
+}
+.fav-price small { font-size: 12px; color: var(--ash); }
+.fav-btn {
+  padding: 8px 16px;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.fav-btn:hover { background: var(--krov); }
+
+/* БОНУСЫ */
+.bonus-hero {
+  background: linear-gradient(135deg, var(--krov) 0%, var(--krov-deep) 100%);
+  border-radius: 8px;
+  padding: 36px 32px;
+  color: var(--len);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.bonus-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.6' opacity='0.15'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M50 25L75 50L50 75L25 50Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+.bonus-hero-inner { position: relative; z-index: 1; }
+.bonus-hero .lbl {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--saloma);
+  margin-bottom: 8px;
+}
+.bonus-hero .num {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.bonus-hero .num small {
+  font-size: 1.1rem;
+  color: var(--saloma);
+  margin-left: 6px;
+}
+.bonus-hero p {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--len-dark);
+  margin-top: 10px;
+}
+.bonus-hero .level-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(242, 233, 216, 0.1);
+  border: 1px solid var(--saloma);
+  border-radius: 6px;
+  padding: 20px 24px;
+  text-align: center;
+}
+.bonus-hero .level-card i {
+  color: var(--saloma);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.bonus-hero .level-card .lv {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--saloma);
+}
+.bonus-hero .level-card .lv-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.coupon {
+  background: var(--len-warm);
+  border: 2px dashed var(--krov);
+  border-radius: 6px;
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.coupon:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--krov); }
+.coupon::before, .coupon::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  background: var(--len);
+  border-radius: 50%;
+  border: 2px dashed var(--krov);
+  top: 50%;
+}
+.coupon::before { left: -12px; transform: translateY(-50%); }
+.coupon::after { right: -12px; transform: translateY(-50%); }
+.coupon .discount {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--krov);
+  line-height: 1;
+}
+.coupon .discount small { font-size: 1rem; color: var(--ash); margin-left: 4px; }
+.coupon .desc {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  margin: 10px 0 16px;
+  line-height: 1.5;
+}
+.coupon .code {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pushcha);
+  color: var(--saloma);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  letter-spacing: 3px;
+  transition: all 0.3s;
+}
+.coupon .code:hover { background: var(--krov); color: var(--len); }
+.coupon .exp {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 12px;
+}
+
+.bonus-history {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 26px 24px;
+}
+.bonus-history h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ash);
+}
+.bonus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--len-dark);
+  gap: 16px;
+}
+.bonus-row:last-child { border-bottom: none; }
+.bonus-row .info .t {
+  font-size: 15px;
+  color: var(--ink);
+}
+.bonus-row .info .d {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 4px;
+}
+.bonus-row .amt {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.bonus-row .amt.plus { color: var(--pushcha); }
+.bonus-row .amt.minus { color: var(--krov); }
+
+/* УВЕДОМЛЕНИЯ */
+.notif-list { display: flex; flex-direction: column; gap: 12px; }
+.notif-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 16px;
+  align-items: flex-start;
+  transition: all 0.3s;
+  position: relative;
+}
+.notif-card:hover { transform: translateX(4px); box-shadow: -6px 6px 0 var(--krov); }
+.notif-card.unread { border-left: 4px solid var(--krov); background: linear-gradient(to right, rgba(139, 30, 45, 0.04), var(--len-warm) 30%); }
+.notif-card.unread::before {
+  content: '';
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--krov);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 30, 45, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(139, 30, 45, 0); }
+}
+.notif-ic {
+  width: 48px; height: 48px;
+  border-radius: 50% 50% 50% 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  transform: rotate(-45deg);
+  border: 2px solid var(--len);
+  flex-shrink: 0;
+}
+.notif-ic i { transform: rotate(45deg); }
+.notif-ic.order { background: var(--pushcha); color: var(--saloma); }
+.notif-ic.sale { background: var(--saloma); color: var(--pushcha); }
+.notif-ic.message { background: var(--glina); color: var(--len); }
+.notif-ic.system { background: var(--krov); color: var(--len); }
+.notif-body .t {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.notif-body .txt {
+  font-size: 14px;
+  color: var(--ash);
+  line-height: 1.5;
+  font-style: italic;
+}
+.notif-body .time {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 8px;
+}
+.notif-card .actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.notif-card .actions button {
+  background: transparent;
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  transition: all 0.3s;
+}
+.notif-card .actions button:hover { background: var(--pushcha); color: var(--saloma); }
+
+/* АДРЕСА */
+.addresses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.addr-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 0;
+  position: relative;
+  transition: all 0.4s;
+  overflow: hidden;
+}
+.addr-card:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--krov); }
+.addr-map {
+  height: 130px;
+  background:
+    repeating-linear-gradient(45deg, var(--len-dark) 0 8px, var(--len-warm) 8px 16px);
+  position: relative;
+  border-bottom: 1.5px solid var(--pushcha);
+  overflow: hidden;
+}
+.addr-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, transparent 49%, rgba(31, 61, 43, 0.15) 49% 51%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, rgba(31, 61, 43, 0.15) 49% 51%, transparent 51%);
+  background-size: 40px 40px;
+}
+.addr-map .pin {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -100%);
+  color: var(--krov);
+  font-size: 30px;
+  filter: drop-shadow(0 4px 8px rgba(139, 30, 45, 0.4));
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, -100%); }
+  50% { transform: translate(-50%, -110%); }
+}
+.addr-body { padding: 20px 22px; }
+.addr-body .lbl {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.addr-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.addr-body p {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.addr-body .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.addr-body .tag {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(31, 61, 43, 0.12);
+  color: var(--pushcha);
+}
+.addr-body .tag.default { background: var(--krov); color: var(--len); }
+.addr-body .addr-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--len-dark);
+}
+.addr-body .addr-actions button {
+  background: transparent;
+  border: none;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+.addr-body .addr-actions button:hover { color: var(--krov-deep); text-decoration: underline; }
+
+.addr-add {
+  background: transparent;
+  border: 2px dashed var(--pushcha);
+  border-radius: 6px;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  min-height: 260px;
+}
+.addr-add i { font-size: 26px; color: var(--krov); }
+.addr-add:hover { background: var(--len-warm); border-style: solid; border-color: var(--krov); }
+
+/* ОТЗЫВЫ */
+.reviews-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+.review-item {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 22px 24px;
+  position: relative;
+}
+.review-item::before {
+  content: '"';
+  position: absolute;
+  top: 4px; right: 18px;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--krov);
+  opacity: 0.1;
+  line-height: 1;
+}
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.review-top h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.review-top .prod-name {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--glina);
+}
+.review-stars {
+  color: var(--saloma);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+.review-text {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.review-date {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.review-form {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 28px 26px;
+}
+.review-form h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ash);
+}
+.stars-input {
+  display: flex;
+  gap: 6px;
+  font-size: 28px;
+  color: var(--len-dark);
+  margin-bottom: 20px;
+}
+.stars-input i { transition: all 0.2s; }
+.stars-input i.active { color: var(--saloma); transform: scale(1.1); }
+
+/* НАЛАДЫ */
+.settings-card {
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 28px 26px;
+  margin-bottom: 20px;
+}
+.settings-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--ash);
+}
+
+.photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px dashed var(--len-dark);
+  flex-wrap: wrap;
+}
+.photo-preview {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--saloma);
+  box-shadow: 0 10px 30px rgba(139, 30, 45, 0.25);
+  flex-shrink: 0;
+  position: relative;
+}
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-actions { flex: 1; min-width: 200px; }
+.photo-actions p {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.photo-actions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--pushcha);
+  color: var(--len);
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.photo-actions label:hover { background: var(--krov); }
+.photo-actions input[type="file"] { display: none; }
+
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s;
+  cursor: text;
+}
+.form-input:focus {
+  border-color: var(--krov);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 30, 45, 0.10);
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--len-dark);
+  gap: 16px;
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-row .tt {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.toggle-row .td {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ash);
+}
+.switch {
+  position: relative;
+  width: 52px; height: 28px;
+  flex-shrink: 0;
+}
+.switch input { display: none; }
+.switch .slider {
+  position: absolute;
+  inset: 0;
+  background: var(--len-dark);
+  border-radius: 100px;
+  transition: all 0.3s;
+}
+.switch .slider::before {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  background: var(--len);
+  border-radius: 50%;
+  transition: all 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.switch input:checked + .slider { background: var(--pushcha); }
+.switch input:checked + .slider::before { transform: translateX(24px); background: var(--saloma); }
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(26, 18, 8, 0.55);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.modal-overlay.show { opacity: 1; visibility: visible; }
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 100%);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.modal-overlay.show .modal-box { transform: translateY(0) scale(1); }
+.modal-box::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.modal-icon {
+  width: 70px; height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transform: rotate(-45deg);
+  border: 3px solid var(--saloma);
+  box-shadow: 0 10px 24px rgba(31, 61, 43, 0.25);
+  position: relative;
+  z-index: 1;
+}
+.modal-icon i { transform: rotate(45deg); }
+.modal-icon.error { background: var(--krov); color: var(--len); border-color: var(--krov-deep); }
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+.modal-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.6;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
+}
+.modal-actions { display: flex; gap: 10px; justify-content: center; position: relative; z-index: 1; flex-wrap: wrap; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 14px 26px;
+  border-radius: 100px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(31, 61, 43, 0.3);
+  z-index: 11000;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast i { color: var(--saloma); }
+
+/* ПУСТО */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--len-warm);
+  border: 2px dashed var(--pushcha);
+  border-radius: 6px;
+}
+.empty i { font-size: 46px; color: var(--glina); margin-bottom: 18px; opacity: 0.6; }
+.empty h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+.empty p { font-size: 15px; font-style: italic; color: var(--ash); margin-bottom: 22px; }
+
+/* АДАПТИВ */
+@media (max-width: 1024px) {
+  .dashboard { grid-template-columns: 1fr; padding: 110px 20px 60px; gap: 20px; }
+  .side { position: relative; top: 0; }
+  .side-menu { flex-direction: row; flex-wrap: wrap; }
+  .side-menu li { flex: 1 1 auto; }
+  .side-link { justify-content: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .recs-grid, .fav-grid { grid-template-columns: repeat(2, 1fr); }
+  .addresses-grid, .coupons-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .next-delivery { grid-template-columns: 1fr; text-align: center; }
+  .next-delivery .del-icon { margin: 0 auto; }
+  .bonus-hero { grid-template-columns: 1fr; text-align: center; }
+}
+@media (max-width: 1100px) { .nav-rushnik { display: none; } }
+@media (max-width: 640px) {
+  .header-inner { padding: 0 16px; }
+  .stats, .recs-grid, .fav-grid { grid-template-columns: 1fr; }
+  .order-top { grid-template-columns: 1fr; }
+  .order-right { text-align: left; }
+  .content-head { flex-direction: column; align-items: flex-start; }
+  .order-progress { grid-template-columns: 1fr 1fr; }
+  .notif-card { grid-template-columns: 48px 1fr; }
+  .notif-card .actions { grid-column: 1 / -1; flex-direction: row; }
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-overlay"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-needle" id="cursorNeedle">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M4 28 L24 8" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 8 L28 4" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="6" cy="26" r="3" fill="#8B1E2D"/>
+    <path d="M4 28 Q2 30 1 31" stroke="#8B1E2D" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="Главная.html" class="logo">
+      <div class="logo-rune">
+        <svg viewBox="0 0 48 48">
+          <g fill="none" stroke="#8B1E2D" stroke-width="1">
+            <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+            <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+            <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+          </g>
+        </svg>
+        <span class="mark">С</span>
+      </div>
+      <div class="logo-name">
+        Скарбніца
+        <small>Скарб майстроў</small>
+      </div>
+    </a>
+
+    <nav class="nav-rushnik">
+      <a href="Главная.html">Галоўная</a>
+      <a href="Каталог товаров.html">Каталог</a>
+      <a href="Главная.html#history">Гісторыя</a>
+      <a href ="Ярмарка и мастерклассы.html">Кiрмашы i майстар-класы</a>
+    </nav>
+
+    <div class="header-cta">
+      <button class="icon-btn" id="openNotifs" aria-label="Апавяшчэнні">
+        <i class="fas fa-bell"></i>
+        <span class="badge" id="notifBadge">3</span>
+      </button>
+      <button class="icon-btn" aria-label="Кошык">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="badge">3</span>
+      </button>
+      <div class="user-chip">
+        <div class="ava"><img id="chipAvaImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Аватар"></div>
+        <span id="chipName">Ганна</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ЛИЧНЫЙ КАБИНЕТ -->
+<main class="dashboard">
+
+  <!-- САЙДБАР -->
+  <aside class="side">
+    <div class="side-inner">
+      <div class="side-user">
+        <div class="side-ava-wrap">
+          <div class="side-ava">
+            <img id="sideAvaImg" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Аватар">
+          </div>
+        </div>
+        <div class="side-name" id="sideName">Ганна Кавалевіч</div>
+        <div class="side-level"><i class="fas fa-crown"></i> Срэбны ўзровень</div>
+        <div class="side-progress">
+          <div class="lbl"><span>Да золата</span><span>350 / 500</span></div>
+          <div class="track"><div class="fill" id="levelFill" style="width: 70%"></div></div>
+        </div>
+      </div>
+
+      <ul class="side-menu">
+        <li><button class="side-link active" data-tab="overview"><i class="fas fa-home"></i> Агляд</button></li>
+        <li><button class="side-link" data-tab="orders"><i class="fas fa-box"></i> Мае заказы <span class="count-pill">3</span></button></li>
+        <li><button class="side-link" data-tab="favorites"><i class="fas fa-heart"></i> Абранае <span class="count-pill">3</span></button></li>
+        <li><button class="side-link" data-tab="bonuses"><i class="fas fa-gift"></i> Бонусы і купоны</button></li>
+        <li><button class="side-link" data-tab="notifications"><i class="fas fa-bell"></i> Паведамленні <span class="count-pill">3</span></button></li>
+        <li><button class="side-link" data-tab="addresses"><i class="fas fa-map-marker-alt"></i> Адрасы</button></li>
+        <li><button class="side-link" data-tab="reviews"><i class="fas fa-star"></i> Мае водгукі</button></li>
+        <li><button class="side-link" data-tab="settings"><i class="fas fa-cog"></i> Налады</button></li>
+      </ul>
+
+      <div class="side-logout">
+        <button class="side-link" id="logoutBtn" style="color: var(--krov);">
+          <i class="fas fa-sign-out-alt" style="color: var(--krov);"></i> Выйсці
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- КОНТЕНТ -->
+  <section class="content">
+
+    <!-- ОБЗОР -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="hero-hello">
+        <div class="hero-hello-inner">
+          <div>
+            <h2 id="helloTitle">Добры дзень, <em id="welcomeName">Ганна</em>!</h2>
+            <p>Рады бачыць вас зноў. У вас 3 новыя паведамленні і 2 заказы ў дарозе.</p>
+          </div>
+          <div class="hero-badge"><i class="fas fa-star"></i> +50 бонусаў за ўваход</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="ic"><i class="fas fa-box"></i></div>
+          <div class="v">12</div>
+          <div class="l">Усяго заказаў</div>
+          <div class="delta"><i class="fas fa-arrow-up"></i> +2 за месяц</div>
+        </div>
+        <div class="stat-card">
+          <div class="ic"><i class="fas fa-heart"></i></div>
+          <div class="v">28</div>
+          <div class="l">У абраным</div>
+          <div class="delta"><i class="fas fa-arrow-up"></i> +5 за тыдзень</div>
+        </div>
+        <div class="stat-card">
+          <div class="ic"><i class="fas fa-gift"></i></div>
+          <div class="v">350</div>
+          <div class="l">Бонусаў</div>
+          <div class="delta"><i class="fas fa-arrow-up"></i> +50 сёння</div>
+        </div>
+        <div class="stat-card">
+          <div class="ic"><i class="fas fa-star"></i></div>
+          <div class="v">4.9</div>
+          <div class="l">Мой рэйтынг</div>
+          <div class="delta"><i class="fas fa-check"></i> 8 водгукаў</div>
+        </div>
+      </div>
+
+      <div class="next-delivery">
+        <div class="del-icon"><i class="fas fa-truck"></i></div>
+        <div class="del-body">
+          <h4>Збан «Палескі» з гліны</h4>
+          <div class="del-meta"><i class="fas fa-user"></i> Сяргей Верабей · Замова №2791</div>
+          <div class="del-bar">
+            <span>Адпраўлена</span>
+            <div class="track"><div class="fill"></div></div>
+            <span>Кур'ер</span>
+          </div>
+        </div>
+        <div class="del-tag"><i class="fas fa-clock"></i> Заўтра да 18:00</div>
+      </div>
+
+      <div class="recs-head">
+        <h3>Рэкамендуем <em>вам</em></h3>
+        <a href="Каталог товаров.html">Увесь каталог →</a>
+      </div>
+
+      <div class="recs-grid">
+        <div class="rec-card">
+          <div class="rec-img">
+            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=500&q=80" alt="Лялька">
+            <span class="rec-tag hit">Хіт</span>
+          </div>
+          <div class="rec-body">
+            <h4>Саломкавая лялька «Вяснянка»</h4>
+            <div class="rec-master"><i class="fas fa-user"></i> Марыя Кавальчук</div>
+            <div class="rec-foot">
+              <div class="rec-price">75 <small>BYN</small></div>
+              <button class="rec-buy"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-img">
+            <img src="https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=500&q=80" alt="Рушнік">
+            <span class="rec-tag">Новае</span>
+          </div>
+          <div class="rec-body">
+            <h4>Рушнік з арнаментам «Зорка»</h4>
+            <div class="rec-master"><i class="fas fa-user"></i> Ганна Пашкевіч</div>
+            <div class="rec-foot">
+              <div class="rec-price">120 <small>BYN</small></div>
+              <button class="rec-buy"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-img">
+            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&q=80" alt="Нататнік">
+            <span class="rec-tag hit">Хіт</span>
+          </div>
+          <div class="rec-body">
+            <h4>Нататнік з натуральнай скуры</h4>
+            <div class="rec-master"><i class="fas fa-user"></i> Іван Ляшкевіч</div>
+            <div class="rec-foot">
+              <div class="rec-price">45 <small>BYN</small></div>
+              <button class="rec-buy"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity">
+        <h3>Апошнія дзеянні</h3>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-ic pushcha"><i class="fas fa-box"></i></div>
+            <div class="act-body">
+              <div class="t">Заказ <b>№2847</b> дастаўлены. Пакіньце <a href="#">водгук</a>.</div>
+              <div class="time">2 дні таму</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-ic saloma"><i class="fas fa-gift"></i></div>
+            <div class="act-body">
+              <div class="t">Начислена <b>+50 бонусаў</b> за пакупку рушніка.</div>
+              <div class="time">5 дзён таму</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-ic glina"><i class="fas fa-comment"></i></div>
+            <div class="act-body">
+              <div class="t">Майстар <b>Ганна П.</b> адказала на ваш водгук.</div>
+              <div class="time">тыдзень таму</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="act-ic krov"><i class="fas fa-heart"></i></div>
+            <div class="act-body">
+              <div class="t">Вы дадалі <b>3 вырабы</b> ў абранае.</div>
+              <div class="time">2 тыдні таму</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАКАЗЫ -->
+    <div class="tab-panel" id="tab-orders">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Гісторыя</div>
+          <h1>Мае <em>заказы</em></h1>
+        </div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active">Усе <span class="cnt">12</span></button>
+        <button class="filter-btn">У дарозе <span class="cnt">2</span></button>
+        <button class="filter-btn">Дастаўлена <span class="cnt">8</span></button>
+        <button class="filter-btn">Апрацоўваецца <span class="cnt">1</span></button>
+        <button class="filter-btn">Адменена <span class="cnt">1</span></button>
+      </div>
+
+      <div class="orders-list">
+        <div class="order-card">
+          <div class="order-top">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=200&q=80" alt="Збан">
+            </div>
+            <div class="order-info">
+              <div class="num">Замова №2791 · 03.06.2025</div>
+              <h3>Збан «Палескі» з гліны</h3>
+              <div class="meta"><i class="fas fa-user"></i> Сяргей Верабей · Віцебск</div>
+            </div>
+            <div class="order-right">
+              <div class="order-price">95 <small>BYN</small></div>
+              <div class="order-status sent">У дарозе</div>
+            </div>
+          </div>
+          <div class="order-progress">
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Аплачана</div>
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Сабрана</div>
+            <div class="progress-step current"><div class="dot"><i class="fas fa-truck"></i></div>У дарозе</div>
+            <div class="progress-step"><div class="dot"><i class="fas fa-home"></i></div>Дастаўлена</div>
+          </div>
+          <div class="order-actions">
+            <button class="order-action primary"><i class="fas fa-truck"></i> Адсачыць</button>
+            <button class="order-action"><i class="fas fa-file-alt"></i> Чэк</button>
+            <button class="order-action"><i class="fas fa-comment"></i> Напісаць майстру</button>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-top">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=200&q=80" alt="Рушнік">
+            </div>
+            <div class="order-info">
+              <div class="num">Замова №2847 · 12.06.2025</div>
+              <h3>Рушнік з арнаментам «Зорка»</h3>
+              <div class="meta"><i class="fas fa-user"></i> Ганна Пашкевіч · Брэст</div>
+            </div>
+            <div class="order-right">
+              <div class="order-price">120 <small>BYN</small></div>
+              <div class="order-status delivered">Дастаўлена</div>
+            </div>
+          </div>
+          <div class="order-progress">
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Аплачана</div>
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Сабрана</div>
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>У дарозе</div>
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Дастаўлена</div>
+          </div>
+          <div class="order-actions">
+            <button class="order-action"><i class="fas fa-redo"></i> Замовіць зноў</button>
+            <button class="order-action"><i class="fas fa-star"></i> Пакінуць водгук</button>
+            <button class="order-action"><i class="fas fa-file-alt"></i> Чэк</button>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-top">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=200&q=80" alt="Нататнік">
+            </div>
+            <div class="order-info">
+              <div class="num">Замова №2704 · 21.05.2025</div>
+              <h3>Нататнік з натуральнай скуры</h3>
+              <div class="meta"><i class="fas fa-user"></i> Іван Ляшкевіч · Мінск</div>
+            </div>
+            <div class="order-right">
+              <div class="order-price">45 <small>BYN</small></div>
+              <div class="order-status processing">Апрацоўваецца</div>
+            </div>
+          </div>
+          <div class="order-progress">
+            <div class="progress-step done"><div class="dot"><i class="fas fa-check"></i></div>Аплачана</div>
+            <div class="progress-step current"><div class="dot"><i class="fas fa-hammer"></i></div>Сабрана</div>
+            <div class="progress-step"><div class="dot"><i class="fas fa-truck"></i></div>У дарозе</div>
+            <div class="progress-step"><div class="dot"><i class="fas fa-home"></i></div>Дастаўлена</div>
+          </div>
+          <div class="order-actions">
+            <button class="order-action"><i class="fas fa-times"></i> Адмяніць</button>
+            <button class="order-action"><i class="fas fa-comment"></i> Напісаць майстру</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ИЗБРАННОЕ -->
+    <div class="tab-panel" id="tab-favorites">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Спіс жаданняў</div>
+          <h1>Маё <em>абранае</em></h1>
+        </div>
+      </div>
+
+      <div class="fav-grid">
+        <div class="fav-card">
+          <div class="fav-img">
+            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=500&q=80" alt="Лялька">
+            <button class="fav-remove" title="Прыбраць"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="fav-body">
+            <h3>Саломкавая лялька «Вяснянка»</h3>
+            <div class="fav-foot">
+              <div class="fav-price">75 <small>BYN</small></div>
+              <button class="fav-btn">У кошык</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fav-card">
+          <div class="fav-img">
+            <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=500&q=80" alt="Збан">
+            <button class="fav-remove" title="Прыбраць"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="fav-body">
+            <h3>Збан «Палескі» з гліны</h3>
+            <div class="fav-foot">
+              <div class="fav-price">95 <small>BYN</small></div>
+              <button class="fav-btn">У кошык</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fav-card">
+          <div class="fav-img">
+            <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&q=80" alt="Нататнік">
+            <button class="fav-remove" title="Прыбраць"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="fav-body">
+            <h3>Нататнік з натуральнай скуры</h3>
+            <div class="fav-foot">
+              <div class="fav-price">45 <small>BYN</small></div>
+              <button class="fav-btn">У кошык</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- БОНУСЫ -->
+    <div class="tab-panel" id="tab-bonuses">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Лаяльнасць</div>
+          <h1>Бонусы і <em>купоны</em></h1>
+        </div>
+      </div>
+
+      <div class="bonus-hero">
+        <div class="bonus-hero-inner">
+          <div class="lbl">Ваш баланс</div>
+          <div class="num">350 <small>бонусаў</small></div>
+          <p>1 бонус = 1 BYN зніжкі. Можна аплаціць да 30% заказу.</p>
+        </div>
+        <div class="level-card">
+          <i class="fas fa-crown"></i>
+          <div class="lv">Узровень</div>
+          <div class="lv-name">Срэбны</div>
+        </div>
+      </div>
+
+      <div class="recs-head">
+        <h3>Актыўныя <em>купоны</em></h3>
+      </div>
+
+      <div class="coupons-grid">
+        <div class="coupon">
+          <div class="discount">-15 <small>%</small></div>
+          <div class="desc">На любы заказ ад 100 BYN. Дзейнічае для ўсіх катэгорый.</div>
+          <div class="code" data-code="SKARB15"><i class="fas fa-copy"></i> SKARB15</div>
+          <div class="exp">Да 30.06.2025</div>
+        </div>
+
+        <div class="coupon">
+          <div class="discount">-20 <small>BYN</small></div>
+          <div class="desc">Зніжка на першую куплю ў новым майстры.</div>
+          <div class="code" data-code="MAJSTER20"><i class="fas fa-copy"></i> MAJSTER20</div>
+          <div class="exp">Да 15.07.2025</div>
+        </div>
+
+        <div class="coupon">
+          <div class="discount">Бяспл <small>дастаўка</small></div>
+          <div class="desc">Бясплатная дастаўка кур'ерам па Беларусі.</div>
+          <div class="code" data-code="FREESHIP"><i class="fas fa-copy"></i> FREESHIP</div>
+          <div class="exp">Да 01.08.2025</div>
+        </div>
+
+        <div class="coupon">
+          <div class="discount">-10 <small>%</small></div>
+          <div class="desc">На вышыўку і ткацтва. У гонар свята Купалля.</div>
+          <div class="code" data-code="KUPALLE10"><i class="fas fa-copy"></i> KUPALLE10</div>
+          <div class="exp">Да 07.07.2025</div>
+        </div>
+      </div>
+
+      <div class="bonus-history">
+        <h3>Гісторыя налічэнняў</h3>
+        <div class="bonus-row">
+          <div class="info">
+            <div class="t">За ўваход у кабінет</div>
+            <div class="d">14 чэрвеня 2025</div>
+          </div>
+          <div class="amt plus">+50</div>
+        </div>
+        <div class="bonus-row">
+          <div class="info">
+            <div class="t">За заказ №2847 (Рушнік)</div>
+            <div class="d">12 чэрвеня 2025</div>
+          </div>
+          <div class="amt plus">+120</div>
+        </div>
+        <div class="bonus-row">
+          <div class="info">
+            <div class="t">Аплата бонусамі за заказ №2791</div>
+            <div class="d">03 чэрвеня 2025</div>
+          </div>
+          <div class="amt minus">-80</div>
+        </div>
+        <div class="bonus-row">
+          <div class="info">
+            <div class="t">За водгук на тавар</div>
+            <div class="d">28 мая 2025</div>
+          </div>
+          <div class="amt plus">+30</div>
+        </div>
+        <div class="bonus-row">
+          <div class="info">
+            <div class="t">За заказ №2704 (Нататнік)</div>
+            <div class="d">21 мая 2025</div>
+          </div>
+          <div class="amt plus">+45</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЯ -->
+    <div class="tab-panel" id="tab-notifications">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Стужка</div>
+          <h1>Мае <em>паведамленні</em></h1>
+        </div>
+      </div>
+
+      <div class="notif-list">
+        <div class="notif-card unread">
+          <div class="notif-ic order"><i class="fas fa-truck"></i></div>
+          <div class="notif-body">
+            <div class="t">Заказ №2791 у дарозе</div>
+            <div class="txt">Кур'ер выехаў. Чакайце дастаўку заўтра да 18:00.</div>
+            <div class="time">20 хвілін таму</div>
+          </div>
+          <div class="actions">
+            <button>Прачытана</button>
+          </div>
+        </div>
+
+        <div class="notif-card unread">
+          <div class="notif-ic sale"><i class="fas fa-percent"></i></div>
+          <div class="notif-body">
+            <div class="t">Новы купон для вас</div>
+            <div class="txt">Выкарыстайце SKARB15 — зніжка 15% на любы заказ.</div>
+            <div class="time">2 гадзіны таму</div>
+          </div>
+          <div class="actions">
+            <button>Прачытана</button>
+          </div>
+        </div>
+
+        <div class="notif-card unread">
+          <div class="notif-ic message"><i class="fas fa-comment"></i></div>
+          <div class="notif-body">
+            <div class="t">Паведамленне ад Ганны П.</div>
+            <div class="txt">«Дзякуй за водгук! Рада, што рушнік спадабаўся. Заходзьце яшчэ!»</div>
+            <div class="time">учора</div>
+          </div>
+          <div class="actions">
+            <button>Прачытана</button>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-ic system"><i class="fas fa-star"></i></div>
+          <div class="notif-body">
+            <div class="t">Вы атрымалі +50 бонусаў</div>
+            <div class="txt">За штодзённы ўваход. Заходзьце часцей — назапашвайце больш!</div>
+            <div class="time">14 чэрвеня</div>
+          </div>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-ic order"><i class="fas fa-check"></i></div>
+          <div class="notif-body">
+            <div class="t">Заказ №2847 дастаўлены</div>
+            <div class="txt">Не забудзьце пакінуць водгук — гэта +30 бонусаў.</div>
+            <div class="time">12 чэрвеня</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- АДРЕСА -->
+    <div class="tab-panel" id="tab-addresses">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Дастаўка</div>
+          <h1>Мае <em>адрасы</em></h1>
+        </div>
+      </div>
+
+      <div class="addresses-grid">
+        <div class="addr-card">
+          <div class="addr-map">
+            <i class="fas fa-map-marker-alt pin"></i>
+          </div>
+          <div class="addr-body">
+            <div class="lbl">Асноўны адрас</div>
+            <h3>Дом</h3>
+            <p>г. Мінск, вул. Няміга, 24, кв. 15<br>220000</p>
+            <div class="tags">
+              <span class="tag default">Па змаўчанні</span>
+              <span class="tag">Кур'ерам</span>
+            </div>
+            <div class="addr-actions">
+              <button><i class="fas fa-edit"></i> Змяніць</button>
+              <button><i class="fas fa-trash"></i> Выдаліць</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="addr-card">
+          <div class="addr-map">
+            <i class="fas fa-map-marker-alt pin"></i>
+          </div>
+          <div class="addr-body">
+            <div class="lbl">Дадатковы адрас</div>
+            <h3>Праца</h3>
+            <p>г. Мінск, пр. Пераможцаў, 10, офіс 305<br>220004</p>
+            <div class="tags">
+              <span class="tag">Кур'ерам</span>
+            </div>
+            <div class="addr-actions">
+              <button><i class="fas fa-check"></i> Зрабіць асноўным</button>
+              <button><i class="fas fa-edit"></i> Змяніць</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="addr-add" id="addAddrBtn">
+          <i class="fas fa-plus"></i>
+          Дадаць новы адрас
+        </button>
+      </div>
+    </div>
+
+    <!-- ОТЗЫВЫ -->
+    <div class="tab-panel" id="tab-reviews">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Слова пакупніка</div>
+          <h1>Мае <em>водгукі</em></h1>
+        </div>
+      </div>
+
+      <div class="reviews-list">
+        <div class="review-item">
+          <div class="review-top">
+            <div>
+              <h4>Рушнік з арнаментам «Зорка»</h4>
+              <div class="prod-name">Ганна Пашкевіч · Брэст</div>
+            </div>
+            <div class="review-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="review-text">Якасць цудоўная! Арнамент традыцыйны, ніткі натуральныя. Адчуваецца, што зроблена з душой. Дзякую, Ганна!</p>
+          <div class="review-date">12 чэрвеня 2025</div>
+        </div>
+
+        <div class="review-item">
+          <div class="review-top">
+            <div>
+              <h4>Саломкавая лялька «Вяснянка»</h4>
+              <div class="prod-name">Марыя Кавальчук · Гродна</div>
+            </div>
+            <div class="review-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+          <p class="review-text">Лялька як жывая! Трымаю на працоўным стале — натхняе. Адносна дастаўкі — крыху замарудзілася, але выраб варты чакання.</p>
+          <div class="review-date">03 чэрвеня 2025</div>
+        </div>
+      </div>
+
+      <div class="review-form">
+        <h3>Пакінуць новы водгук</h3>
+        <div class="form-group">
+          <label class="form-label">Абярыце тавар</label>
+          <select class="form-input">
+            <option>Збан «Палескі» з гліны</option>
+            <option>Нататнік з натуральнай скуры</option>
+            <option>Падвеска з гіпаалергеннага сплаву</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ацэнка</label>
+          <div class="stars-input" id="starsInput">
+            <i class="far fa-star" data-val="1"></i>
+            <i class="far fa-star" data-val="2"></i>
+            <i class="far fa-star" data-val="3"></i>
+            <i class="far fa-star" data-val="4"></i>
+            <i class="far fa-star" data-val="5"></i>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ваш водгук</label>
+          <textarea class="form-input" rows="4" placeholder="Падзяліцеся ўражаннямі..."></textarea>
+        </div>
+        <button class="btn-stitch" id="sendReview">
+          <i class="fas fa-paper-plane"></i> Адправіць водгук
+        </button>
+      </div>
+    </div>
+
+    <!-- НАЛАДЫ -->
+    <div class="tab-panel" id="tab-settings">
+      <div class="content-head">
+        <div>
+          <div class="eyebrow">Профіль</div>
+          <h1>Мае <em>налады</em></h1>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>Фота профілю</h3>
+        <div class="photo-upload">
+          <div class="photo-preview">
+            <img id="settingsAva" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="Аватар">
+          </div>
+          <div class="photo-actions">
+            <p>Загрузіце фота ў фармаце JPG або PNG. Рэкамендуем не менш за 200×200 пікселяў.</p>
+            <label for="photoInput">
+              <i class="fas fa-camera"></i> Загрузіць фота
+            </label>
+            <input type="file" id="photoInput" accept="image/*">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>Асабістая інфармацыя</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Імя</label>
+            <input class="form-input" type="text" id="setName" value="Ганна">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Прозвішча</label>
+            <input class="form-input" type="text" id="setSurname" value="Кавалевіч">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="setEmail" value="anna@mail.by">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Тэлефон</label>
+            <input class="form-input" type="tel" id="setPhone" value="+375 29 288 60 72">
+          </div>
+        </div>
+        <button class="btn-stitch" id="saveProfile">
+          <i class="fas fa-save"></i> Захаваць змены
+        </button>
+      </div>
+
+      <div class="settings-card">
+        <h3>Паведамленні</h3>
+        <div class="toggle-row">
+          <div>
+            <div class="tt">Email-навіны</div>
+            <div class="td">Атрымліваць навіны пра новыя вырабы і зніжкі</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="tt">SMS аб заказах</div>
+            <div class="td">Паведамленні аб статусе дастаўкі</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="tt">Push-апавяшчэнні</div>
+            <div class="td">Імгненныя апавяшчэнні ў браўзеры</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>Бяспека</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Бягучы пароль</label>
+            <input class="form-input" type="password" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Новы пароль</label>
+            <input class="form-input" type="password" placeholder="••••••••">
+          </div>
+        </div>
+        <button class="btn-stitch ghost" id="changePass">
+          <i class="fas fa-key"></i> Змяніць пароль
+        </button>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-icon" id="modalIcon">
+      <i class="fas fa-check"></i>
+    </div>
+    <h3 class="modal-title" id="modalTitle">Гатова!</h3>
+    <p class="modal-text" id="modalText">Змены захаваны.</p>
+    <div class="modal-actions" id="modalActions">
+      <button class="btn-stitch modal-btn" id="modalClose" type="button">Добра</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check"></i> <span id="toastText">Скапіравана!</span></div>
+
+<script>
+// ===== КУРСОР =====
+const needle = document.getElementById('cursorNeedle');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, nx = 0, ny = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (dot) dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+});
+function animateNeedle() {
+  nx += (mx - nx) * 0.15;
+  ny += (my - ny) * 0.15;
+  if (needle) needle.style.transform = `translate(${nx - 16}px, ${ny - 16}px) rotate(-45deg)`;
+  requestAnimationFrame(animateNeedle);
+}
+animateNeedle();
+
+// ===== ХЕДЕР =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== ЧТЕНИЕ ПАРАМЕТРОВ =====
+const params = new URLSearchParams(location.search);
+const userName = params.get('name') || 'Ганна';
+document.getElementById('chipName').textContent = userName;
+document.getElementById('welcomeName').textContent = userName;
+document.getElementById('sideName').textContent = userName;
+document.getElementById('setName').value = userName;
+
+// ===== ПРИВЕТСТВИЕ ПО ВРЕМЕНИ =====
+const hour = new Date().getHours();
+let greet = 'Добры дзень';
+if (hour < 6) greet = 'Добрай ночы';
+else if (hour < 12) greet = 'Добрай раніцы';
+else if (hour < 18) greet = 'Добры дзень';
+else greet = 'Добры вечар';
+document.getElementById('helloTitle').innerHTML = greet + ', <em id="welcomeName">' + userName + '</em>!';
+
+// ===== МОДАЛКА =====
+const modalOverlay = document.getElementById('modalOverlay');
+const modalIcon    = document.getElementById('modalIcon');
+const modalTitle   = document.getElementById('modalTitle');
+const modalText    = document.getElementById('modalText');
+const modalActions = document.getElementById('modalActions');
+
+function showModal({ title, text, type = 'success', confirm = null, confirmText = 'Так', cancelText = 'Скасаваць' }) {
+  modalTitle.textContent = title;
+  modalText.textContent  = text;
+  modalIcon.className = 'modal-icon' + (type === 'error' ? ' error' : '');
+  modalIcon.innerHTML = type === 'error'
+    ? '<i class="fas fa-exclamation"></i>'
+    : '<i class="fas fa-check"></i>';
+
+  if (confirm) {
+    modalActions.innerHTML = `
+      <button class="btn-stitch ghost modal-btn" id="modalCancel" type="button">${cancelText}</button>
+      <button class="btn-stitch modal-btn" id="modalConfirm" type="button">${confirmText}</button>
+    `;
+    document.getElementById('modalCancel').addEventListener('click', closeModal);
+    document.getElementById('modalConfirm').addEventListener('click', () => {
+      closeModal();
+      confirm();
+    });
+  } else {
+    modalActions.innerHTML = `<button class="btn-stitch modal-btn" id="modalClose" type="button">Добра</button>`;
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+  }
+  modalOverlay.classList.add('show');
+}
+function closeModal() { modalOverlay.classList.remove('show'); }
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ===== TOAST =====
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+let toastTimer = null;
+function showToast(text) {
+  toastText.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// ===== ТАБЫ =====
+document.querySelectorAll('.side-link[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.side-link').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ===== ФИЛЬТРЫ ЗАКАЗОВ =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('Фільтр: ' + btn.textContent.trim());
+  });
+});
+
+// ===== ИЗБРАННОЕ =====
+document.querySelectorAll('.fav-remove').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.fav-card');
+    card.style.transition = 'opacity 0.4s, transform 0.4s';
+    card.style.opacity = '0';
+    card.style.transform = 'scale(0.9)';
+    setTimeout(() => card.remove(), 400);
+    showToast('Выраб прыбраны з абранага');
+  });
+});
+
+document.querySelectorAll('.fav-btn').forEach(btn => {
+  btn.addEventListener('click', () => showToast('Дададзена ў кошык'));
+});
+document.querySelectorAll('.rec-buy').forEach(btn => {
+  btn.addEventListener('click', () => showToast('Дададзена ў кошык'));
+});
+
+// ===== КОПИРОВАНИЕ КУПОНА =====
+document.querySelectorAll('.coupon .code').forEach(code => {
+  code.addEventListener('click', () => {
+    const text = code.dataset.code || code.textContent.trim();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => showToast('Скапіравана: ' + text));
+    } else {
+      showToast('Код: ' + text);
+    }
+  });
+});
+
+// ===== ЗВЁЗДЫ В ФОРМЕ ОТЗЫВА =====
+document.querySelectorAll('#starsInput i').forEach(star => {
+  star.addEventListener('mouseenter', () => {
+    const val = +star.dataset.val;
+    document.querySelectorAll('#starsInput i').forEach(s => {
+      const sv = +s.dataset.val;
+      if (sv <= val) s.classList.replace('far', 'fas');
+      else s.classList.replace('fas', 'far');
+    });
+  });
+  star.addEventListener('click', () => {
+    document.querySelectorAll('#starsInput i').forEach(s => {
+      if (+s.dataset.val <= +star.dataset.val) s.classList.add('active');
+      else s.classList.remove('active');
+    });
+  });
+});
+document.getElementById('starsInput').addEventListener('mouseleave', () => {
+  document.querySelectorAll('#starsInput i').forEach(s => {
+    if (s.classList.contains('active')) s.classList.replace('far', 'fas');
+    else s.classList.replace('fas', 'far');
+  });
+});
+
+// ===== ЗАГРУЗКА ФОТО =====
+document.getElementById('photoInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('settingsAva').src = ev.target.result;
+    document.getElementById('sideAvaImg').src = ev.target.result;
+    document.getElementById('chipAvaImg').src = ev.target.result;
+    showToast('Фота абноўлена');
+  };
+  reader.readAsDataURL(file);
+});
+
+// ===== СОХРАНЕНИЕ ПРОФИЛЯ =====
+document.getElementById('saveProfile').addEventListener('click', () => {
+  const name = document.getElementById('setName').value.trim();
+  const mail = document.getElementById('setEmail').value.trim();
+  if (name.length < 2) {
+    showModal({ title: 'Памылка', text: 'Калі ласка, увядзіце імя (мінімум 2 сімвалы).', type: 'error' });
+    return;
+  }
+  if (mail && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(mail)) {
+    showModal({ title: 'Памылка', text: 'Email уведзены няправільна. Прыклад: name@mail.by', type: 'error' });
+    return;
+  }
+  document.getElementById('chipName').textContent = name;
+  document.getElementById('sideName').textContent = name;
+  document.getElementById('welcomeName').textContent = name;
+  showModal({ title: 'Захавана!', text: 'Вашы змены паспяхова захаваны.', type: 'success' });
+});
+
+// ===== СМЕНА ПАРОЛЯ =====
+document.getElementById('changePass').addEventListener('click', () => {
+  showModal({ title: 'Хутка!', text: 'Змена пароля з\'явіцца ў наступным абнаўленні.', type: 'success' });
+});
+
+// ===== ОТПРАВКА ОТЗЫВА =====
+document.getElementById('sendReview').addEventListener('click', () => {
+  showModal({ title: 'Дзякуй!', text: 'Ваш водгук адпраўлены на мадэрацыю. За яго вы атрымаеце +30 бонусаў.', type: 'success' });
+});
+
+// ===== ДОБАВИТЬ АДРЕС =====
+document.getElementById('addAddrBtn').addEventListener('click', () => {
+  showModal({ title: 'Хутка!', text: 'Форма дадання новага адраса з\'явіцца ў наступным абнаўленні.', type: 'success' });
+});
+
+// ===== УВЕДОМЛЕНИЯ В ШАПКЕ =====
+document.getElementById('openNotifs').addEventListener('click', () => {
+  document.querySelectorAll('.side-link').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelector('.side-link[data-tab="notifications"]').classList.add('active');
+  document.getElementById('tab-notifications').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Прочитать уведомление
+document.querySelectorAll('.notif-card .actions button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.notif-card');
+    card.classList.remove('unread');
+    btn.parentElement.innerHTML = '';
+    const badge = document.getElementById('notifBadge');
+    let cnt = parseInt(badge.textContent) - 1;
+    if (cnt < 0) cnt = 0;
+    badge.textContent = cnt;
+    if (cnt === 0) badge.style.display = 'none';
+  });
+});
+
+// ===== ВЫХОД =====
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  showModal({
+    title: 'Выйсці?',
+    text: 'Вы ўпэўнены, што хочаце выйсці з асабістага кабінета?',
+    type: 'success',
+    confirm: () => { window.location.href = 'Главная.html'; },
+    confirmText: 'Выйсці',
+    cancelText: 'Застацца'
+  });
+});
+</script>
+</body>
+</html>

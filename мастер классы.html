@@ -1,0 +1,3234 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Майстар-класы — Скарбніца</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --krov: #8B1E2D;
+  --krov-bright: #C4303F;
+  --krov-deep: #5A0F1A;
+  --len: #F2E9D8;
+  --len-warm: #EADFC8;
+  --len-dark: #D9C9A8;
+  --saloma: #E5B33D;
+  --saloma-bright: #F5D060;
+  --pushcha: #1F3D2B;
+  --pushcha-light: #355C42;
+  --glina: #B5643A;
+  --glina-dark: #8A4525;
+  --ink: #1A1208;
+  --ash: #6B5D4A;
+  --shadow-deep: 0 30px 80px rgba(31, 61, 43, 0.25);
+  --shadow-soft: 0 12px 40px rgba(31, 61, 43, 0.12);
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-head: 'Unbounded', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--len);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(229, 179, 61, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(181, 100, 58, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(139, 30, 45, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 85%, rgba(31, 61, 43, 0.10) 0%, transparent 55%),
+    var(--len);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(139, 30, 45, 0.02) 20px 21px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, rgba(31, 61, 43, 0.02) 20px 21px);
+}
+.ornament-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='1.5'%3E%3Cpath d='M100 0 L200 100 L100 200 L0 100 Z'/%3E%3Cpath d='M100 30 L170 100 L100 170 L30 100 Z'/%3E%3Cpath d='M100 60 L140 100 L100 140 L60 100 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='100' cy='100' r='6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='200' cy='0' r='4'/%3E%3Ccircle cx='0' cy='200' r='4'/%3E%3Ccircle cx='200' cy='200' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ===== КУРСОР ===== */
+.cursor-needle {
+  position: fixed;
+  width: 32px; height: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-needle svg { width: 100%; height: 100%; }
+.cursor-needle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--krov), transparent);
+  transform-origin: left center;
+  animation: thread-wave 2s ease-in-out infinite;
+}
+@keyframes thread-wave {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.85); }
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-needle, .cursor-dot { display: none; }
+}
+
+/* ===== ХЕДЕР ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all 0.4s;
+  background: linear-gradient(to bottom, rgba(242, 233, 216, 0.95) 0%, rgba(242, 233, 216, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+.header.scrolled {
+  background: rgba(242, 233, 216, 0.98);
+  box-shadow: 0 4px 30px rgba(31, 61, 43, 0.08);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.logo-rune {
+  width: 44px; height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-rune svg { position: absolute; inset: 0; animation: rotate-slow 60s linear infinite reverse; }
+@keyframes rotate-slow { to { transform: rotate(360deg); } }
+.logo-rune .mark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--krov);
+  z-index: 1;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-top: 4px;
+}
+
+.nav-rushnik {
+  display: flex;
+  align-items: center;
+  padding: 6px 18px;
+  background: var(--len-warm);
+  border-radius: 100px;
+  border: 1.5px solid var(--krov);
+  box-shadow: inset 0 0 0 4px var(--len-warm), inset 0 0 0 5px var(--krov);
+}
+.nav-rushnik a {
+  position: relative;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pushcha);
+  transition: color 0.3s;
+  z-index: 1;
+}
+.nav-rushnik a::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: var(--krov);
+  border-radius: 50px;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.nav-rushnik a:hover, .nav-rushnik a.active { color: var(--len); }
+.nav-rushnik a:hover::before, .nav-rushnik a.active::before { transform: scaleX(1); }
+
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.cart-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.cart-btn:hover { background: var(--krov); transform: rotate(-8deg) scale(1.08); }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--len);
+}
+
+.btn-stitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  cursor: none;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  text-decoration: none;
+}
+.btn-stitch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-stitch:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-stitch:hover::before { border-color: var(--saloma); inset: 3px; }
+.btn-stitch.small { padding: 10px 22px; font-size: 10px; }
+.btn-stitch.saloma { background: var(--saloma); color: var(--pushcha); }
+.btn-stitch.saloma::before { border-color: rgba(31, 61, 43, 0.4); }
+.btn-stitch.saloma:hover { background: var(--saloma-bright); box-shadow: 0 16px 32px rgba(229, 179, 61, 0.4); }
+.btn-stitch.ghost {
+  background: transparent;
+  color: var(--pushcha);
+  border: 2px solid var(--pushcha);
+  clip-path: none;
+  border-radius: 2px;
+}
+.btn-stitch.ghost::before { display: none; }
+.btn-stitch.ghost:hover { background: var(--pushcha); color: var(--len); }
+.btn-stitch.ghost-light {
+  background: transparent;
+  color: var(--len);
+  border: 2px solid var(--len);
+  clip-path: none;
+  border-radius: 2px;
+}
+.btn-stitch.ghost-light::before { display: none; }
+.btn-stitch.ghost-light:hover { background: var(--len); color: var(--pushcha); }
+
+/* ===== ХЛЕБНЫЕ КРОШКИ ===== */
+.breadcrumbs {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 110px 32px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.breadcrumbs a { color: var(--ash); text-decoration: none; transition: color 0.3s; }
+.breadcrumbs a:hover { color: var(--krov); }
+.breadcrumbs i { font-size: 8px; color: var(--glina); }
+.breadcrumbs .current { color: var(--krov); font-weight: 600; }
+
+/* ===== HERO ===== */
+.classes-hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 32px 60px;
+  position: relative;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+}
+.hero-text { position: relative; z-index: 2; }
+.hero-text .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 24px;
+}
+.hero-text .eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.hero-text h1 em {
+  color: var(--krov);
+  font-style: italic;
+  font-weight: 400;
+  position: relative;
+  display: inline-block;
+}
+.hero-text h1 em::after {
+  content: '';
+  position: absolute;
+  left: -3%; right: -3%; bottom: 6%;
+  height: 20%;
+  background: var(--saloma);
+  opacity: 0.5;
+  z-index: -1;
+  transform: skew(-2deg);
+}
+.hero-text .lead {
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  color: var(--glina-dark);
+  line-height: 1.4;
+  margin-bottom: 32px;
+  max-width: 560px;
+  transform: rotate(-0.5deg);
+}
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.hero-stat { position: relative; }
+.hero-stat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -18px; top: 15%;
+  height: 70%; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--ash), transparent);
+}
+.hero-stat .n {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--krov);
+  line-height: 1;
+}
+.hero-stat .l {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 8px;
+}
+
+/* Живая карточка эфира */
+.live-card {
+  position: relative;
+  background: linear-gradient(150deg, var(--pushcha) 0%, var(--pushcha-light) 100%);
+  border-radius: 12px;
+  padding: 30px 28px;
+  border: 2px solid var(--pushcha);
+  overflow: hidden;
+  box-shadow: 16px 16px 0 var(--krov);
+  transition: transform 0.5s;
+}
+.live-card:hover { transform: translate(-4px, -4px); }
+.live-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.8' opacity='0.15'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M50 25L75 50L50 75L25 50Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--krov);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 100px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+.live-badge .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--len);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.live-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--len);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+.live-card .teacher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.teacher-ava {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--saloma);
+  color: var(--pushcha);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.teacher-name {
+  color: var(--len);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.teacher-role {
+  color: var(--len-dark);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Обратный отсчёт */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.countdown-item {
+  background: rgba(242, 233, 216, 0.1);
+  border: 1px solid rgba(242, 233, 216, 0.2);
+  border-radius: 6px;
+  padding: 12px 6px;
+  text-align: center;
+}
+.countdown-item .num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--saloma);
+  line-height: 1;
+}
+.countdown-item .lbl {
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--len-dark);
+  margin-top: 6px;
+}
+
+.live-card .meta {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(242, 233, 216, 0.2);
+  position: relative;
+  z-index: 1;
+}
+.live-card .meta span {
+  color: var(--len-dark);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-card .meta i { color: var(--saloma); }
+
+.live-card .btn-stitch {
+  width: 100%;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== ФОРМАТЫ ===== */
+.formats-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 32px 70px;
+}
+.formats-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.formats-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.formats-head .eyebrow::before,
+.formats-head .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.formats-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.formats-head h2 em { color: var(--krov); font-style: italic; }
+
+.formats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.format-card {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 34px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: none;
+}
+.format-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.format-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 12px 12px 0 var(--krov);
+}
+.format-num {
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--krov);
+  opacity: 0.15;
+  line-height: 1;
+}
+.format-icon {
+  width: 64px; height: 64px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  margin-bottom: 22px;
+  transform: rotate(-45deg);
+  position: relative;
+  z-index: 1;
+}
+.format-icon i { transform: rotate(45deg); }
+.format-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+.format-card p {
+  font-size: 14px;
+  color: var(--ash);
+  font-style: italic;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+.format-list {
+  list-style: none;
+  position: relative;
+  z-index: 1;
+}
+.format-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.format-list i {
+  color: var(--krov);
+  font-size: 13px;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* ===== ФИЛЬТРЫ-ТАБЫ ===== */
+.tabs-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 30px;
+}
+.tabs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 26px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.tabs-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tabs-head h2 em { color: var(--krov); font-style: italic; }
+.tabs-head .sort-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tabs-head .sort-select label {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.tabs-head .sort-select select {
+  padding: 10px 34px 10px 16px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len-warm);
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: none;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238B1E2D' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 100px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.tabs-bar::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--krov);
+  border-radius: 100px;
+  pointer-events: none;
+  opacity: 0.25;
+}
+.tab-btn {
+  position: relative;
+  padding: 10px 22px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  cursor: none;
+  border-radius: 100px;
+  transition: all 0.3s;
+  z-index: 1;
+}
+.tab-btn:hover { color: var(--krov); }
+.tab-btn.active {
+  background: var(--krov);
+  color: var(--len);
+}
+.tab-btn .count {
+  font-size: 9px;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+/* ===== СЕТКА МАСТЕР-КЛАССОВ ===== */
+.classes-grid-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 70px;
+}
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.class-card {
+  background: var(--len-warm);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid var(--pushcha);
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: none;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.class-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.25;
+  z-index: 3;
+}
+.class-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 12px 12px 0 var(--krov);
+}
+
+.class-cover {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: var(--pushcha);
+}
+.class-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: saturate(0.95) contrast(1.05);
+}
+.class-card:hover .class-cover img { transform: scale(1.08); }
+.class-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(31, 61, 43, 0.7));
+}
+
+.class-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--krov);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.class-badge.live { background: var(--krov); }
+.class-badge.live::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--len);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+.class-badge.record { background: var(--pushcha); color: var(--saloma); }
+.class-badge.new { background: var(--saloma); color: var(--pushcha); }
+.class-badge.free { background: var(--glina); color: var(--len); }
+
+.class-duration {
+  position: absolute;
+  bottom: 14px; right: 14px;
+  background: rgba(31, 61, 43, 0.9);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+}
+
+.class-body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+.class-cat {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 10px;
+}
+.class-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 12px;
+  min-height: 48px;
+}
+.class-teacher {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--len-dark);
+  border-bottom: 1px dashed var(--len-dark);
+  margin-bottom: 16px;
+}
+.class-teacher .ava {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--glina);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.class-teacher .info { flex: 1; min-width: 0; }
+.class-teacher .n {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.class-teacher .r {
+  font-size: 11px;
+  color: var(--ash);
+  font-style: italic;
+}
+.class-teacher .rate {
+  font-size: 12px;
+  color: var(--saloma);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.class-info-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.class-info-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ash);
+}
+.class-info-row i { color: var(--krov); }
+
+.class-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  gap: 10px;
+}
+.class-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--krov);
+  line-height: 1;
+}
+.class-price small { font-size: 12px; color: var(--ash); font-weight: 400; }
+.class-price .old {
+  display: block;
+  font-size: 12px;
+  color: var(--ash);
+  text-decoration: line-through;
+  text-decoration-color: var(--krov);
+  margin-bottom: 2px;
+}
+.class-price.free-price { color: var(--pushcha); }
+.class-btn {
+  padding: 11px 22px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  cursor: none;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.class-btn:hover { background: var(--krov); transform: translateY(-2px); }
+
+/* ===== РАСПИСАНИЕ ===== */
+.schedule-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 70px;
+}
+.schedule-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.schedule-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.schedule-head .eyebrow::before,
+.schedule-head .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.schedule-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.schedule-head h2 em { color: var(--krov); font-style: italic; }
+
+.schedule-wrapper {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.schedule-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.3;
+  z-index: 2;
+}
+.schedule-scroll {
+  overflow-x: auto;
+  position: relative;
+  z-index: 1;
+}
+.schedule-table {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(180px, 1fr));
+  min-width: 1260px;
+}
+.schedule-day {
+  border-right: 1px dashed var(--len-dark);
+  padding: 20px 16px;
+}
+.schedule-day:last-child { border-right: none; }
+.schedule-day-head {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pushcha);
+}
+.schedule-day-head .day-name {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 4px;
+}
+.schedule-day-head .day-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+.schedule-day.today .schedule-day-head .day-num { color: var(--krov); }
+.schedule-day.today .schedule-day-head { position: relative; }
+.schedule-day.today .schedule-day-head::after {
+  content: 'Сёння';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--krov);
+  color: var(--len);
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.schedule-event {
+  background: var(--len);
+  border-left: 3px solid var(--krov);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: none;
+  transition: all 0.3s;
+}
+.schedule-event:hover {
+  background: var(--len-warm);
+  transform: translateX(4px);
+  box-shadow: 4px 4px 0 var(--krov);
+}
+.schedule-event.ceramics { border-left-color: var(--glina); }
+.schedule-event.embroidery { border-left-color: var(--krov); }
+.schedule-event.straw { border-left-color: var(--saloma); }
+.schedule-event.wood { border-left-color: var(--pushcha); }
+.schedule-event.tkactva { border-left-color: var(--krov-bright); }
+
+.schedule-event .time {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--krov);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.schedule-event h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.schedule-event .teacher-sm {
+  font-size: 11px;
+  color: var(--ash);
+  font-style: italic;
+}
+
+/* ===== КАК ЭТО РАБОТАЕТ ===== */
+.how-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 70px;
+}
+.how-head {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.how-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.how-head .eyebrow::before,
+.how-head .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.how-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.how-head h2 em { color: var(--krov); font-style: italic; }
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  border-top: 2px dashed var(--krov);
+  opacity: 0.4;
+  z-index: 0;
+}
+.how-step {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  cursor: none;
+}
+.how-num {
+  width: 80px; height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--krov);
+  transform: rotate(-45deg);
+  transition: all 0.4s;
+  position: relative;
+}
+.how-num::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50% 50% 50% 0;
+  border: 1px dashed var(--krov);
+  opacity: 0.4;
+}
+.how-num span { transform: rotate(45deg); }
+.how-step:hover .how-num {
+  background: var(--krov);
+  color: var(--len);
+  transform: rotate(0deg) scale(1.05);
+}
+.how-step:hover .how-num span { transform: rotate(0deg); }
+.how-step h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.15;
+}
+.how-step p {
+  font-size: 14px;
+  color: var(--ash);
+  font-style: italic;
+  line-height: 1.6;
+  padding: 0 10px;
+}
+
+/* ===== ОТЗЫВЫ О МК ===== */
+.mk-reviews {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 70px;
+}
+.mk-reviews-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.mk-reviews-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.mk-reviews-head .eyebrow::before,
+.mk-reviews-head .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.mk-reviews-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.mk-reviews-head h2 em { color: var(--krov); font-style: italic; }
+
+.mk-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.mk-review {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: none;
+  position: relative;
+}
+.mk-review::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.25;
+  z-index: 3;
+}
+.mk-review:hover {
+  transform: translateY(-8px);
+  box-shadow: 10px 10px 0 var(--krov);
+}
+.mk-review-photo {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--pushcha);
+  position: relative;
+}
+.mk-review-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.mk-review:hover .mk-review-photo img { transform: scale(1.08); }
+.mk-review-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(31, 61, 43, 0.5));
+}
+.mk-review-result {
+  position: absolute;
+  bottom: 12px; left: 12px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  z-index: 4;
+}
+.mk-review-body {
+  padding: 20px 22px 22px;
+  position: relative;
+  z-index: 2;
+}
+.mk-review-stars {
+  color: var(--saloma);
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.mk-review-text {
+  font-size: 14px;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.mk-review-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--len-dark);
+}
+.mk-review-author .ava {
+  width: 36px; height: 36px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+.mk-review-author .ava span { transform: rotate(45deg); }
+.mk-review-author .name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.mk-review-author .mk-name {
+  font-size: 11px;
+  color: var(--ash);
+  font-style: italic;
+}
+
+/* ===== FAQ ===== */
+.faq-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 32px 70px;
+}
+.faq-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.faq-head .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+}
+.faq-head .eyebrow::before,
+.faq-head .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--glina); }
+.faq-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1;
+}
+.faq-head h2 em { color: var(--krov); font-style: italic; }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-item {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: none;
+}
+.faq-item.open { box-shadow: 6px 6px 0 var(--krov); }
+.faq-q {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+.faq-q h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.faq-q .toggle {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.faq-item.open .faq-q .toggle {
+  background: var(--krov);
+  transform: rotate(45deg);
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+.faq-item.open .faq-a { max-height: 400px; }
+.faq-a-inner {
+  padding: 20px 24px 22px;
+  border-top: 1px dashed var(--len-dark);
+}
+.faq-a p {
+  font-size: 15px;
+  color: var(--ash);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  max-width: 1280px;
+  margin: 0 auto 70px;
+  padding: 0 32px;
+}
+.cta-inner {
+  background: linear-gradient(135deg, var(--krov) 0%, var(--krov-deep) 100%);
+  border-radius: 8px;
+  padding: 60px 48px;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.cta-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.7' opacity='0.15'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z'/%3E%3Cpath d='M50 25L75 50L50 75L25 50Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D' opacity='0.12'%3E%3Ccircle cx='50' cy='50' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  pointer-events: none;
+}
+.cta-text { position: relative; z-index: 1; }
+.cta-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--len);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.cta-text h2 em { color: var(--saloma); font-style: italic; }
+.cta-text p {
+  color: var(--len-dark);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 520px;
+}
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cta-ornament {
+  width: 220px; height: 220px;
+  animation: rotate-slow 80s linear infinite;
+  opacity: 0.7;
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 80px 32px 40px;
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cg fill='%23E5B33D'%3E%3Cpath d='M10 4 L15 0 L20 4 L15 8 Z'/%3E%3Cpath d='M30 4 L35 0 L40 4 L35 8 Z'/%3E%3Cpath d='M0 4 L5 0 L10 4 L5 8 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 40px 8px;
+  background-repeat: repeat-x;
+}
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 50px;
+  border-bottom: 1px dashed rgba(242, 233, 216, 0.2);
+}
+.footer-brand .logo-name { color: var(--len); }
+.footer-brand .logo-name small { color: var(--saloma); }
+.footer-brand p {
+  font-size: 15px;
+  color: var(--len-dark);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 24px 0 28px;
+  max-width: 380px;
+}
+.footer-social { display: flex; gap: 12px; }
+.footer-social a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--len-dark);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 15px;
+}
+.footer-social a:hover {
+  background: var(--saloma);
+  color: var(--pushcha);
+  border-color: var(--saloma);
+  transform: translateY(-4px) rotate(-8deg);
+}
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--saloma);
+  margin-bottom: 22px;
+}
+.footer-col h4::after {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--saloma);
+  margin-top: 10px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col a {
+  color: var(--len-dark);
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-col a::before {
+  content: '→';
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s;
+  color: var(--saloma);
+}
+.footer-col a:hover { color: var(--saloma); }
+.footer-col a:hover::before { opacity: 1; transform: translateX(0); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--len-dark);
+}
+.footer-bottom .hand { font-family: var(--font-hand); font-size: 20px; color: var(--saloma); }
+
+/* ===== МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 8, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 9997;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  max-width: 520px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 20px 20px 0 var(--krov);
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 1;
+}
+.modal-head {
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 22px 26px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.modal-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E5B33D' stroke-width='0.7' opacity='0.15'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Cpath d='M30 15L45 30L30 45L15 30Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--len);
+  position: relative;
+  z-index: 1;
+  line-height: 1.15;
+}
+.modal-head .eyebrow-sm {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--saloma);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+.modal-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(242, 233, 216, 0.15);
+  border: 1px solid rgba(242, 233, 216, 0.3);
+  color: var(--len);
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.modal-close:hover {
+  background: var(--krov);
+  border-color: var(--krov);
+  transform: rotate(90deg);
+}
+.modal-body {
+  padding: 30px 32px 34px;
+  position: relative;
+  z-index: 2;
+}
+
+.modal-mk-info {
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+}
+.modal-mk-info::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.25;
+}
+.modal-mk-icon {
+  width: 44px; height: 44px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--krov);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.modal-mk-icon i { transform: rotate(45deg); }
+.modal-mk-text {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.modal-mk-text .mk-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.modal-mk-text .mk-meta {
+  font-size: 12px;
+  color: var(--ash);
+  font-style: italic;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.modal-mk-text .mk-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.modal-mk-text .mk-meta i { color: var(--krov); font-size: 11px; }
+.modal-mk-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--krov);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.modal-mk-price small { font-size: 11px; color: var(--ash); }
+
+.modal-form .field {
+  margin-bottom: 18px;
+}
+.modal-form label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.modal-form label .req {
+  color: var(--krov);
+  margin-left: 3px;
+}
+.modal-form input[type="email"],
+.modal-form input[type="text"] {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  transition: all 0.3s;
+}
+.modal-form input::placeholder {
+  color: var(--ash);
+  font-style: italic;
+  opacity: 0.7;
+}
+.modal-form input:focus {
+  border-color: var(--krov);
+  box-shadow: 0 0 0 3px rgba(139, 30, 45, 0.1);
+}
+.modal-form input.error {
+  border-color: var(--krov);
+  background: rgba(139, 30, 45, 0.05);
+}
+.modal-form .field-error {
+  font-size: 12px;
+  color: var(--krov);
+  margin-top: 6px;
+  font-style: italic;
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+.modal-form .field-error.show { display: flex; }
+.modal-form .field-error i { font-size: 11px; }
+
+.modal-form .checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 22px 0;
+  cursor: none;
+}
+.modal-form .checkbox-field input {
+  display: none;
+}
+.modal-form .checkbox-field .cbox {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--pushcha);
+  border-radius: 2px;
+  background: var(--len);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.3s;
+  position: relative;
+}
+.modal-form .checkbox-field .cbox::after {
+  content: '';
+  width: 9px; height: 9px;
+  background: var(--krov);
+  border-radius: 1px;
+  transform: scale(0);
+  transition: transform 0.2s;
+}
+.modal-form .checkbox-field input:checked + .cbox { border-color: var(--krov); }
+.modal-form .checkbox-field input:checked + .cbox::after { transform: scale(1); }
+.modal-form .checkbox-field .ctext {
+  font-size: 13px;
+  color: var(--ash);
+  line-height: 1.5;
+}
+.modal-form .checkbox-field .ctext a {
+  color: var(--krov);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+}
+
+.modal-form .submit-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 16px 30px;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+.modal-form .submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.modal-form .form-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ash);
+  font-style: italic;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.modal-form .form-note i { color: var(--saloma); }
+
+.modal-success {
+  display: none;
+  text-align: center;
+  padding: 20px 0;
+}
+.modal-success.show { display: block; }
+.success-icon {
+  width: 80px; height: 80px;
+  margin: 0 auto 22px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  transform: rotate(-45deg);
+  position: relative;
+}
+.success-icon i { transform: rotate(45deg); }
+.success-icon::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50% 50% 50% 0;
+  border: 1.5px dashed var(--krov);
+  opacity: 0.5;
+}
+.modal-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+.modal-success p {
+  font-size: 15px;
+  color: var(--ash);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 26px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.modal-success .success-email {
+  color: var(--krov);
+  font-weight: 600;
+  font-style: normal;
+}
+.modal-success .btn-stitch {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .classes-grid { grid-template-columns: repeat(2, 1fr); }
+  .formats-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: repeat(2, 1fr); }
+  .how-steps::before { display: none; }
+  .mk-reviews-grid { grid-template-columns: 1fr; }
+  .cta-inner { grid-template-columns: 1fr; padding: 40px 32px; }
+  .cta-visual { display: none; }
+  .nav-rushnik { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .classes-grid { grid-template-columns: 1fr; }
+  .how-steps { grid-template-columns: 1fr; }
+  .header-inner, .breadcrumbs, .classes-hero, .formats-section, .tabs-section, .classes-grid-section, .schedule-section, .how-section, .mk-reviews, .faq-section, .cta-section { padding-left: 16px; padding-right: 16px; }
+  .breadcrumbs { padding-top: 100px; }
+  .hero-stats { gap: 20px; }
+  .hero-stat:not(:last-child)::after { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .cta-inner { padding: 32px 20px; }
+  .cta-actions { flex-direction: column; }
+  .cta-actions .btn-stitch { justify-content: center; }
+  .tabs-bar { border-radius: 12px; }
+  .tabs-bar::before { border-radius: 8px; }
+  .tab-btn { flex: 1; min-width: 100px; text-align: center; }
+  .modal { max-height: 95vh; }
+  .modal-body { padding: 24px 20px 28px; }
+  .modal-head { padding: 18px 20px; }
+  .modal-mk-info { flex-wrap: wrap; }
+  .modal-mk-price { width: 100%; text-align: right; margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-overlay"></div>
+
+<!-- Курсор -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-needle" id="cursorNeedle">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M4 28 L24 8" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 8 L28 4" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="6" cy="26" r="3" fill="#8B1E2D"/>
+    <path d="M4 28 Q2 30 1 31" stroke="#8B1E2D" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-rune">
+        <svg viewBox="0 0 48 48">
+          <g fill="none" stroke="#8B1E2D" stroke-width="1">
+            <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+            <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+            <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+          </g>
+        </svg>
+        <span class="mark">С</span>
+      </div>
+      <div class="logo-name">
+        Скарбніца
+        <small>Скарб майстроў</small>
+      </div>
+    </a>
+
+    <nav class="nav-rushnik">
+      <a href ="Главная.html">Галоўная</a>
+      <a href="Каталог товаров.html">Каталог</a>
+      <a href="Главная.html#history">Гісторыя</a>
+      <a href ="Ярмарка и мастерклассы.html">Кiрмашы i майстар-класы</a>
+  
+    </nav>
+
+    <div class="header-cta">
+      <button class="cart-btn" aria-label="Кошык">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-count">3</span>
+      </button>
+      <button class="btn-stitch small">Увайсці</button>
+    </div>
+  </div>
+</header>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="breadcrumbs">
+  <a href="index.html">Галоўная</a>
+  <i class="fas fa-chevron-right"></i>
+  <a href="classes.html">Майстар-класы</a>
+  <i class="fas fa-chevron-right"></i>
+  <span class="current">Усе заняткі</span>
+</div>
+
+<!-- HERO -->
+<section class="classes-hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">Анлайн і ўжывую</div>
+      <h1>Вучыся <em>ствараць</em><br>сваімі рукамі</h1>
+      <p class="lead">Жывыя эфіры, запісы заняткаў і асабістыя сустрэчы з лепшымі майстрамі Беларусі. Ад першых крокаў да ўласных калекцый.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="n">247</div>
+          <div class="l">Майстроў-выкладчыкаў</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">184</div>
+          <div class="l">Заняткаў</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">12 400</div>
+          <div class="l">Выпускнікоў</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-card">
+      <span class="live-badge"><span class="dot"></span> Бліжэйшы жывы эфір</span>
+      <h3>Саломкавыя лялькі-абярэгі</h3>
+      <div class="teacher">
+        <div class="teacher-ava">МК</div>
+        <div>
+          <div class="teacher-name">Марыя Кавальчук</div>
+          <div class="teacher-role">15 гадоў досведу · Гродна</div>
+        </div>
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="countdown-item">
+          <div class="num" id="cd-days">02</div>
+          <div class="lbl">Дзён</div>
+        </div>
+        <div class="countdown-item">
+          <div class="num" id="cd-hours">08</div>
+          <div class="lbl">Гадзін</div>
+        </div>
+        <div class="countdown-item">
+          <div class="num" id="cd-min">42</div>
+          <div class="lbl">Хвілін</div>
+        </div>
+        <div class="countdown-item">
+          <div class="num" id="cd-sec">17</div>
+          <div class="lbl">Секунд</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span><i class="fas fa-clock"></i> 2,5 гадзіны</span>
+        <span><i class="fas fa-signal"></i> Пачатковы</span>
+        <span><i class="fas fa-users"></i> 28 месцаў</span>
+      </div>
+
+      <button class="btn-stitch saloma"
+              data-mk="Саломкавыя лялькі-абярэгі (жывы эфір)"
+              data-mk-date="15 чэрвеня"
+              data-mk-time="2,5 гадз"
+              data-mk-price="45 BYN">
+        <i class="fas fa-bolt"></i>
+        Запісацца на эфір
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМАТЫ -->
+<section class="formats-section">
+  <div class="formats-head">
+    <div class="eyebrow">Фарматы</div>
+    <h2>Абяры <em>свой</em> спосаб навучання</h2>
+  </div>
+
+  <div class="formats-grid">
+    <div class="format-card">
+      <div class="format-num">01</div>
+      <div class="format-icon"><i class="fas fa-video"></i></div>
+      <h3>Жывыя эфіры</h3>
+      <p>Заняткі ў рэальным часе, дзе вы можаце задаваць пытанні майстру і атрымліваць зваротную сувязь.</p>
+      <ul class="format-list">
+        <li><i class="fas fa-check"></i> Зносіны з майстрам у прамым эфіры</li>
+        <li><i class="fas fa-check"></i> Магчымасць задаць любое пытанне</li>
+        <li><i class="fas fa-check"></i> Запіс застаецца ў вас назаўсёды</li>
+        <li><i class="fas fa-check"></i> Малыя групы — да 30 чалавек</li>
+      </ul>
+    </div>
+
+    <div class="format-card">
+      <div class="format-num">02</div>
+      <div class="format-icon"><i class="fas fa-play-circle"></i></div>
+      <h3>Запісы заняткаў</h3>
+      <p>Глядзіце ў зручны час у зручным тэмпе. Больш за 100 гатовых курсаў ад лепшых майстроў краіны.</p>
+      <ul class="format-list">
+        <li><i class="fas fa-check"></i> Доступ 24/7 на любым прыладзе</li>
+        <li><i class="fas fa-check"></i> Падрабязныя відэа ўрокі па кроках</li>
+        <li><i class="fas fa-check"></i> Дадатковыя матэрыялы і PDF</li>
+        <li><i class="fas fa-check"></i> Пажыццёвы доступ</li>
+      </ul>
+    </div>
+
+    <div class="format-card">
+      <div class="format-num">03</div>
+      <div class="format-icon"><i class="fas fa-user-friends"></i></div>
+      <h3>Асабістыя заняткі</h3>
+      <p>Індывідуальныя ўрокі з майстрам ужывую або анлайн. Максімальная ўвага — менавіта вам.</p>
+      <ul class="format-list">
+        <li><i class="fas fa-check"></i> Праграма пад вашыя мэты</li>
+        <li><i class="fas fa-check"></i> Гнуткі графік занятькаў</li>
+        <li><i class="fas fa-check"></i> Усе матэрыялы ўключаны</li>
+        <li><i class="fas fa-check"></i> Пастаянная сувязь з майстрам</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ТАБЫ + СЕТКА -->
+<section class="tabs-section">
+  <div class="tabs-head">
+    <h2>Бліжэйшыя <em>заняткі</em></h2>
+    <div class="sort-select">
+      <label>Сартаваць:</label>
+      <select>
+        <option>Па даце</option>
+        <option>Па папулярнасці</option>
+        <option>Па цане (танней)</option>
+        <option>Па цане (даражэй)</option>
+        <option>Па ўзроўні</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="tabs-bar">
+    <button class="tab-btn active">Усе <span class="count">184</span></button>
+    <button class="tab-btn">Саломкапляценне <span class="count">24</span></button>
+    <button class="tab-btn">Вышыўка <span class="count">32</span></button>
+    <button class="tab-btn">Кераміка <span class="count">28</span></button>
+    <button class="tab-btn">Разьба па дрэве <span class="count">21</span></button>
+    <button class="tab-btn">Ткацтва <span class="count">18</span></button>
+    <button class="tab-btn">Кавальства <span class="count">14</span></button>
+    <button class="tab-btn">Ювелірная справа <span class="count">19</span></button>
+    <button class="tab-btn">Скураная справа <span class="count">12</span></button>
+    <button class="tab-btn">Для дзяцей <span class="count">16</span></button>
+  </div>
+
+  <div class="classes-grid">
+
+    <!-- 1 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&q=80" alt="Саломкавыя лялькі">
+        <span class="class-badge live">LIVE</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 2,5 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Саломкапляценне · Пачатковы</div>
+        <h3>Саломкавыя лялькі-абярэгі</h3>
+        <div class="class-teacher">
+          <div class="ava">МК</div>
+          <div class="info">
+            <div class="n">Марыя Кавальчук</div>
+            <div class="r">15 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.9</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 15 чэрвеня</span>
+          <span><i class="fas fa-video"></i> Анлайн</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">45 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Саломкавыя лялькі-абярэгі"
+                  data-mk-date="15 чэрвеня"
+                  data-mk-time="2,5 гадз"
+                  data-mk-price="45 BYN">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=600&q=80" alt="Вышыўка рушніка">
+        <span class="class-badge record">ЗАПІС</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 3 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Вышыўка · Сярэдні</div>
+        <h3>Арнамент Палесся: вышыўка рушніка</h3>
+        <div class="class-teacher">
+          <div class="ava">ГП</div>
+          <div class="info">
+            <div class="n">Ганна Пашкевіч</div>
+            <div class="r">22 гады досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 5.0</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-play"></i> 3,5 гадз відэа</span>
+          <span><i class="fas fa-infinity"></i> Назаўсёды</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">65 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Арнамент Палесся: вышыўка рушніка"
+                  data-mk-date="У любы час"
+                  data-mk-time="3,5 гадз відэа"
+                  data-mk-price="65 BYN">Набыць</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80" alt="Ганчарства">
+        <span class="class-badge live">LIVE</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 2,5 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Кераміка · Пачатковы</div>
+        <h3>Ганчарства: першы збан</h3>
+        <div class="class-teacher">
+          <div class="ava">СВ</div>
+          <div class="info">
+            <div class="n">Сяргей Верабей</div>
+            <div class="r">30 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.8</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 18 чэрвеня</span>
+          <span><i class="fas fa-video"></i> Анлайн</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">55 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Ганчарства: першы збан"
+                  data-mk-date="18 чэрвеня"
+                  data-mk-time="2,5 гадз"
+                  data-mk-price="55 BYN">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&q=80" alt="Разьба па дрэве">
+        <span class="class-badge new">НОВАЕ</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 4 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Разьба па дрэве · Пачатковы</div>
+        <h3>Драўляная лыжка сваімі рукамі</h3>
+        <div class="class-teacher">
+          <div class="ava">ІЛ</div>
+          <div class="info">
+            <div class="n">Іван Ляшкевіч</div>
+            <div class="r">12 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.8</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 20 чэрвеня</span>
+          <span><i class="fas fa-map-marker-alt"></i> Мінск</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">
+            <span class="old">80 BYN</span>
+            65 <small>BYN</small>
+          </div>
+          <button class="class-btn"
+                  data-mk="Драўляная лыжка сваімі рукамі"
+                  data-mk-date="20 чэрвеня"
+                  data-mk-time="4 гадз"
+                  data-mk-price="65 BYN">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600&q=80" alt="Ткацтва">
+        <span class="class-badge record">ЗАПІС</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 2 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Ткацтва · Пачатковы</div>
+        <h3>Тканы пояс на рамцы</h3>
+        <div class="class-teacher">
+          <div class="ava">АМ</div>
+          <div class="info">
+            <div class="n">Алена Мароз</div>
+            <div class="r">18 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.9</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-play"></i> 2 гадз відэа</span>
+          <span><i class="fas fa-infinity"></i> Назаўсёды</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">40 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Тканы пояс на рамцы"
+                  data-mk-date="У любы час"
+                  data-mk-time="2 гадз відэа"
+                  data-mk-price="40 BYN">Набыць</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?w=600&q=80" alt="Кавальства">
+        <span class="class-badge live">LIVE</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 3 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Кавальства · Сярэдні</div>
+        <h3>Каваны абярэг «Падкова»</h3>
+        <div class="class-teacher">
+          <div class="ava">ПС</div>
+          <div class="info">
+            <div class="n">Пётр Саковіч</div>
+            <div class="r">20 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.7</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 22 чэрвеня</span>
+          <span><i class="fas fa-map-marker-alt"></i> Магілёў</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">120 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Каваны абярэг «Падкова»"
+                  data-mk-date="22 чэрвеня"
+                  data-mk-time="3 гадз"
+                  data-mk-price="120 BYN">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Ювелірная справа">
+        <span class="class-badge new">НОВАЕ</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 4 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Ювелірная справа · Пачатковы</div>
+        <h3>Сярэбраная брошка з эмаллю</h3>
+        <div class="class-teacher">
+          <div class="ava">АК</div>
+          <div class="info">
+            <div class="n">Алег Краўцоў</div>
+            <div class="r">14 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.9</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 25 чэрвеня</span>
+          <span><i class="fas fa-map-marker-alt"></i> Гродна</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">145 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Сярэбраная брошка з эмаллю"
+                  data-mk-date="25 чэрвеня"
+                  data-mk-time="4 гадз"
+                  data-mk-price="145 BYN">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=600&q=80" alt="Скураная справа">
+        <span class="class-badge record">ЗАПІС</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 3,5 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Скураная справа · Пачатковы</div>
+        <h3>Скураны нататнік ручной работы</h3>
+        <div class="class-teacher">
+          <div class="ava">МС</div>
+          <div class="info">
+            <div class="n">Міхась Сцяпанаў</div>
+            <div class="r">16 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.8</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-play"></i> 3,5 гадз відэа</span>
+          <span><i class="fas fa-infinity"></i> Назаўсёды</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price">70 <small>BYN</small></div>
+          <button class="class-btn"
+                  data-mk="Скураны нататнік ручной работы"
+                  data-mk-date="У любы час"
+                  data-mk-time="3,5 гадз відэа"
+                  data-mk-price="70 BYN">Набыць</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="class-card">
+      <div class="class-cover">
+        <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&q=80" alt="Для дзяцей">
+        <span class="class-badge free">БЯСПЛАТНА</span>
+        <span class="class-duration"><i class="fas fa-clock"></i> 1,5 гадз</span>
+      </div>
+      <div class="class-body">
+        <div class="class-cat">Для дзяцей · Пачатковы</div>
+        <h3>Першыя крокі ў саломцы (6+)</h3>
+        <div class="class-teacher">
+          <div class="ava">ІБ</div>
+          <div class="info">
+            <div class="n">Ірына Багдановіч</div>
+            <div class="r">13 гадоў досведу</div>
+          </div>
+          <span class="rate"><i class="fas fa-star"></i> 4.9</span>
+        </div>
+        <div class="class-info-row">
+          <span><i class="fas fa-calendar"></i> 16 чэрвеня</span>
+          <span><i class="fas fa-video"></i> Анлайн</span>
+        </div>
+        <div class="class-foot">
+          <div class="class-price free-price">Бясплатна</div>
+          <button class="class-btn"
+                  data-mk="Першыя крокі ў саломцы (6+)"
+                  data-mk-date="16 чэрвеня"
+                  data-mk-time="1,5 гадз"
+                  data-mk-price="Бясплатна">Запісацца</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- РАСПИСАНИЕ -->
+<section class="schedule-section">
+  <div class="schedule-head">
+    <div class="eyebrow">Расклад</div>
+    <h2>Размеркаванне <em>эфираў</em> на тыдзень</h2>
+  </div>
+
+  <div class="schedule-wrapper">
+    <div class="schedule-scroll">
+      <div class="schedule-table">
+
+        <div class="schedule-day today">
+          <div class="schedule-day-head">
+            <div class="day-name">Панядзелак</div>
+            <div class="day-num">14</div>
+          </div>
+          <div class="schedule-event straw">
+            <div class="time">18:00</div>
+            <h4>Саломкавыя лялькі</h4>
+            <div class="teacher-sm">Марыя Кавальчук</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Аўторак</div>
+            <div class="day-num">15</div>
+          </div>
+          <div class="schedule-event embroidery">
+            <div class="time">19:00</div>
+            <h4>Арнамент Палесся</h4>
+            <div class="teacher-sm">Ганна Пашкевіч</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Серада</div>
+            <div class="day-num">16</div>
+          </div>
+          <div class="schedule-event ceramics">
+            <div class="time">18:30</div>
+            <h4>Ганчарства для пачаткоўцаў</h4>
+            <div class="teacher-sm">Сяргей Верабей</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Чацвер</div>
+            <div class="day-num">17</div>
+          </div>
+          <div class="schedule-event wood">
+            <div class="time">17:00</div>
+            <h4>Драўляная цацка «Конік»</h4>
+            <div class="teacher-sm">Іван Ляшкевіч</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Пятніца</div>
+            <div class="day-num">18</div>
+          </div>
+          <div class="schedule-event tkactva">
+            <div class="time">19:00</div>
+            <h4>Тканы пояс на рамцы</h4>
+            <div class="teacher-sm">Алена Мароз</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Субота</div>
+            <div class="day-num">19</div>
+          </div>
+          <div class="schedule-event wood">
+            <div class="time">11:00</div>
+            <h4>Скураны нататнік</h4>
+            <div class="teacher-sm">Міхась Сцяпанаў</div>
+          </div>
+          <div class="schedule-event ceramics">
+            <div class="time">15:00</div>
+            <h4>Сямейны ганчарны</h4>
+            <div class="teacher-sm">Сяргей Верабей</div>
+          </div>
+        </div>
+
+        <div class="schedule-day">
+          <div class="schedule-day-head">
+            <div class="day-name">Нядзеля</div>
+            <div class="day-num">20</div>
+          </div>
+          <div class="schedule-event straw">
+            <div class="time">12:00</div>
+            <h4>Саломка для дзяцей (6+)</h4>
+            <div class="teacher-sm">Ірына Багдановіч</div>
+          </div>
+          <div class="schedule-event tkactva">
+            <div class="time">17:00</div>
+            <h4>Вышыўка для пачаткоўцаў</h4>
+            <div class="teacher-sm">Наталля Кучынская</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАК ЭТО РАБОТАЕТ -->
+<section class="how-section">
+  <div class="how-head">
+    <div class="eyebrow">Працэс</div>
+    <h2>Як <em>гэта</em> працуе</h2>
+  </div>
+
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-num"><span>1</span></div>
+      <h4>Абяры занятак</h4>
+      <p>Знайдзі майстар-клас па сваім гусце, узроўні і фармаце</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num"><span>2</span></div>
+      <h4>Зарэгіструйся</h4>
+      <p>Увядзі email і атрымай доступ да матэрыялаў і сувязі з майстрам</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num"><span>3</span></div>
+      <h4>Вучыся</h4>
+      <p>Глядзі эфір ці запіс, задавай пытанні, практыкуйся ў сваім тэмпе</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num"><span>4</span></div>
+      <h4>Ствары сваё</h4>
+      <p>Скончы занятак з гатовым вырабам і новымі навыкамі</p>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="mk-reviews">
+  <div class="mk-reviews-head">
+    <div class="eyebrow">Водгукі</div>
+    <h2>Што <em>кажуць</em> выпускнікі</h2>
+  </div>
+
+  <div class="mk-reviews-grid">
+    <div class="mk-review">
+      <div class="mk-review-photo">
+        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=600&q=80" alt="Работа выпускницы">
+        <span class="mk-review-result">Мая праца</span>
+      </div>
+      <div class="mk-review-body">
+        <div class="mk-review-stars">★★★★★</div>
+        <p class="mk-review-text">Прайшла МК па саломцы ў Марыі. Так спадабалася, што запісалася яшчэ на два! Выкладчыца тлумачыць зразумела, паказвае кожны крок. Атрымалася лялька, якой я вельмі задаволена.</p>
+        <div class="mk-review-author">
+          <div class="ava"><span>АК</span></div>
+          <div>
+            <div class="name">Алена Кавалевіч</div>
+            <div class="mk-name">МК «Саломкавыя лялькі-абярэгі»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mk-review">
+      <div class="mk-review-photo">
+        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80" alt="Работа выпускника">
+        <span class="mk-review-result">Мая праца</span>
+      </div>
+      <div class="mk-review-body">
+        <div class="mk-review-stars">★★★★★</div>
+        <p class="mk-review-text">Запісаўся на курс па ганчарству. Спадабалася, што ёсць і тэорыя, і шмат практыкі. Сяргей — цудоўны выкладчык, тлумачыць усе нюансы работы з глінай. Першы збан атрымаўся!</p>
+        <div class="mk-review-author">
+          <div class="ava"><span>ДС</span></div>
+          <div>
+            <div class="name">Дзмітрый С.</div>
+            <div class="mk-name">МК «Ганчарства: першы збан»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mk-review">
+      <div class="mk-review-photo">
+        <img src="https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600&q=80" alt="Работа выпускницы">
+        <span class="mk-review-result">Мая праца</span>
+      </div>
+      <div class="mk-review-body">
+        <div class="mk-review-stars">★★★★★</div>
+        <p class="mk-review-text">Курс па ткацтве — гэта нешта неверагоднае! Алена не толькі вучыць тэхніцы, але і расказвае пра сэнс арнаментаў. Цяпер маю свой пояс, які нашчу на святы.</p>
+        <div class="mk-review-author">
+          <div class="ava"><span>ІМ</span></div>
+          <div>
+            <div class="name">Ірына М.</div>
+            <div class="mk-name">МК «Тканы пояс на рамцы»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-head">
+    <div class="eyebrow">Пытанні</div>
+    <h2>Частыя <em>пытанні</em></h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item open">
+      <div class="faq-q">
+        <h4>Як праходзяць жывыя эфіры?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Жывыя эфіры праходзяць у спецыяльнай відэаплатформе. Пасля рэгістрацыі вы атрымаеце спасылку на ўваход. У час эфіру можна задаваць пытанні майстру праз чат, а таксама паказваць свае работы для зваротнай сувязі. Пасля заканчэння эфіру запіс застаецца ў вас назаўсёды.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <h4>Што рабіць, калі я не паспеў на эфір?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Не хвалюйцеся! Усе жывыя эфіры запісваюцца, і пасля завяршэння вы атрымаеце спасылку на поўны запіс. Яго можна глядзець у любы час, колькі заўгодна разоў. Таксама да кожнага занятку дадаюцца дадатковыя матэрыялы і PDF-інструкцыі.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <h4>Ці патрэбныя мне ўласныя матэрыялы?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Для большасці анлайн-заняткаў спатрэбіцца базавы набор матэрыялаў, які можна набыць самастойна. Перад кожным МК мы дасылаем падрабязны спіс таго, што спатрэбіцца. Для некаторых курсаў можна замовіць гатовы набор матэрыялаў ад майстра — гэта пазначана ў апісанні.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <h4>Ці можна вярнуць грошы за майстар-клас?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Так, калі вы адмянілі ўдзел не пазней чым за 24 гадзіны да пачатку — мы вернем поўную суму. Калі вы ўжо атрымалі доступ да запісу ці наведалі занятак, вяртанне немагчымае. Усе нюансы апісаныя ў публічнай аферце.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <h4>Ці ёсць зніжкі для групаў?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Так! Пры рэгістрацыі 3 і больш чалавек з адной групы мы даем зніжку 15%. Для карпаратыўных заказаў і школ ёсць асобныя ўмовы. Напішыце нам на пошту, і мы падбяром аптымальны варыянт.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">
+        <h4>Як стаць выкладчыкам на Скарбніцы?</h4>
+        <span class="toggle"><i class="fas fa-plus"></i></span>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">
+          <p>Мы заўсёды рады новым майстрам! Калі ў вас ёсць досвед у якім-небудзь рамястве і жаданне дзяліцца ім, запоўніце форму на старонцы «Стаць майстрам». Мы разгледзім вашу заяўку і звяжамся з вамі на працягу 3 працоўных дзён.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h2>Не ведаеш, <em>з чаго пачаць?</em></h2>
+      <p>Мы дапаможам абраць майстар-клас пад твае інтарэсы і ўзровень. Напішы нам — і мы складзем індывідуальную праграму навучання.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn-stitch saloma">
+          <i class="fas fa-comments"></i>
+          Атрымаць параду
+        </a>
+        <a href="catalog.html" class="btn-stitch ghost-light">
+          <i class="fas fa-gem"></i>
+          Глядзець вырабы
+        </a>
+      </div>
+    </div>
+    <div class="cta-visual">
+      <svg class="cta-ornament" viewBox="0 0 200 200" fill="none">
+        <g fill="none" stroke="#E5B33D" stroke-width="1.5">
+          <path d="M100 0 L200 100 L100 200 L0 100 Z"/>
+          <path d="M100 30 L170 100 L100 170 L30 100 Z"/>
+          <path d="M100 60 L140 100 L100 140 L60 100 Z"/>
+        </g>
+        <g fill="#E5B33D" opacity="0.8">
+          <circle cx="100" cy="100" r="8"/>
+        </g>
+        <g fill="none" stroke="#F2E9D8" stroke-width="1.2" opacity="0.6">
+          <path d="M0 100 L30 70 M0 100 L30 130 M200 100 L170 70 M200 100 L170 130 M100 0 L70 30 M100 0 L130 30 M100 200 L70 170 M100 200 L130 170"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="color: var(--len);">
+        <div class="logo-rune">
+          <svg viewBox="0 0 48 48">
+            <g fill="none" stroke="#E5B33D" stroke-width="1">
+              <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+              <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+              <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+            </g>
+          </svg>
+          <span class="mark" style="color: var(--saloma);">С</span>
+        </div>
+        <div class="logo-name">
+          Скарбніца
+          <small>Скарб майстроў</small>
+        </div>
+      </div>
+      <p>Маркетплейс, які зберагае і прасоўвае беларускія традыцыі ручной працы. Кожны выраб — гэта часцінка нашай спадчыны.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-vk"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Пакупнікам</h4>
+      <ul>
+        <li><a href="catalog.html">Каталог вырабаў</a></li>
+        <li><a href="#">Дастаўка і аплата</a></li>
+        <li><a href="#">Вяртанне тавару</a></li>
+        <li><a href="masters.html">Майстры</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навучанне</h4>
+      <ul>
+        <li><a href="classes.html">Усе МК</a></li>
+        <li><a href="#">Жывыя эфіры</a></li>
+        <li><a href="#">Запісы заняткаў</a></li>
+        <li><a href="#">Для дзяцей</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Кантакты</h4>
+      <ul>
+        <li><a href="#">info@skarbnica.by</a></li>
+        <li><a href="#">+375 29 288 60 72</a></li>
+        <li><a href="#">Гродна, Беларусь</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Скарбніца · Маркетплейс беларускіх майстроў</p>
+    <p class="hand">З любоўю да Беларусі ✶</p>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow-sm">Запіс на майстар-клас</span>
+        <h3 id="modalTitle">Саломкавыя лялькі-абярэгі</h3>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Закрыць">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Форма -->
+      <div class="modal-form" id="modalFormWrap">
+        <div class="modal-mk-info">
+          <div class="modal-mk-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="modal-mk-text">
+            <div class="mk-title" id="modalMkTitle">Саломкавыя лялькі-абярэгі</div>
+            <div class="mk-meta">
+              <span><i class="fas fa-calendar"></i> <span id="modalMkDate">15 чэрвеня</span></span>
+              <span><i class="fas fa-clock"></i> <span id="modalMkTime">2,5 гадз</span></span>
+            </div>
+          </div>
+          <div class="modal-mk-price" id="modalMkPrice">45 <small>BYN</small></div>
+        </div>
+
+        <form id="regForm" novalidate>
+          <div class="field">
+            <label for="regName">Ваша імя <span class="req">*</span></label>
+            <input type="text" id="regName" name="name" placeholder="Як да вас звяртацца?" required>
+            <div class="field-error" id="nameError"><i class="fas fa-exclamation-circle"></i> Калі ласка, увядзіце імя</div>
+          </div>
+
+          <div class="field">
+            <label for="regEmail">Email <span class="req">*</span></label>
+            <input type="email" id="regEmail" name="email" placeholder="your@email.by" required>
+            <div class="field-error" id="emailError"><i class="fas fa-exclamation-circle"></i> Калі ласка, увядзіце карэктны email</div>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="regAgree" required>
+            <span class="cbox"></span>
+            <span class="ctext">Я згодны з <a href="#">умовамі апрацоўкі дадзеных</a> і <a href="#">публічнай афертай</a></span>
+          </label>
+          <div class="field-error" id="agreeError" style="margin-top:-14px;margin-bottom:14px;"><i class="fas fa-exclamation-circle"></i> Неабходна згода</div>
+
+          <button type="submit" class="btn-stitch submit-btn">
+            <i class="fas fa-paper-plane"></i>
+            Запісацца
+          </button>
+
+          <div class="form-note">
+            <i class="fas fa-lock"></i>
+            <span>Мы не перадаём ваш email трэцім асобам</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Успех -->
+      <div class="modal-success" id="modalSuccess">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h3>Вы запісаны!</h3>
+        <p>Мы даслалі ліст з пацверджаннем і спасылкай на эфір на <span class="success-email" id="successEmail">your@email.by</span>. Праверце пошту і папку «Спам».</p>
+        <button class="btn-stitch saloma" id="successClose">
+          <i class="fas fa-check"></i>
+          Добра, дзякуй!
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== КУРСОР =====
+const needle = document.getElementById('cursorNeedle');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, nx = 0, ny = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+});
+function animateNeedle() {
+  nx += (mx - nx) * 0.15;
+  ny += (my - ny) * 0.15;
+  needle.style.transform = `translate(${nx - 16}px, ${ny - 16}px) rotate(-45deg)`;
+  requestAnimationFrame(animateNeedle);
+}
+animateNeedle();
+
+// ===== ХЕДЕР =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== ОБРАТНЫЙ ОТСЧЁТ =====
+const targetDate = new Date();
+targetDate.setDate(targetDate.getDate() + 2);
+targetDate.setHours(targetDate.getHours() + 8);
+targetDate.setMinutes(targetDate.getMinutes() + 42);
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = targetDate.getTime() - now;
+
+  if (distance < 0) {
+    document.getElementById('cd-days').textContent = '00';
+    document.getElementById('cd-hours').textContent = '00';
+    document.getElementById('cd-min').textContent = '00';
+    document.getElementById('cd-sec').textContent = '00';
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('cd-min').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('cd-sec').textContent = String(seconds).padStart(2, '0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ===== ТАБЫ =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ===== FAQ АККОРДЕОН =====
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ =====
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.class-card, .format-card, .how-step, .mk-review, .faq-item').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(40px)';
+  el.style.transition = `opacity 0.7s ease ${(i % 9) * 0.05}s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) ${(i % 9) * 0.05}s`;
+  io.observe(el);
+});
+
+// ===== МОДАЛЬНОЕ ОКНО РЕГИСТРАЦИИ =====
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+const modalTitle = document.getElementById('modalTitle');
+const modalMkTitle = document.getElementById('modalMkTitle');
+const modalMkDate = document.getElementById('modalMkDate');
+const modalMkTime = document.getElementById('modalMkTime');
+const modalMkPrice = document.getElementById('modalMkPrice');
+const modalFormWrap = document.getElementById('modalFormWrap');
+const modalSuccess = document.getElementById('modalSuccess');
+const successEmail = document.getElementById('successEmail');
+const successClose = document.getElementById('successClose');
+const regForm = document.getElementById('regForm');
+
+// Открытие модалки
+document.querySelectorAll('[data-mk]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const title = btn.dataset.mk;
+    const date = btn.dataset.mkDate || '';
+    const time = btn.dataset.mkTime || '';
+    const price = btn.dataset.mkPrice || '';
+
+    modalTitle.textContent = title;
+    modalMkTitle.textContent = title;
+    modalMkDate.textContent = date;
+    modalMkTime.textContent = time;
+    modalMkPrice.innerHTML = price;
+
+    // Сброс формы
+    regForm.reset();
+    modalFormWrap.style.display = 'block';
+    modalSuccess.classList.remove('show');
+    document.querySelectorAll('.field-error').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('.modal-form input').forEach(el => el.classList.remove('error'));
+
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+// Закрытие
+function closeModal() {
+  modalOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+successClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+});
+
+// Валидация и отправка формы
+regForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const nameInput = document.getElementById('regName');
+  const emailInput = document.getElementById('regEmail');
+  const agreeInput = document.getElementById('regAgree');
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const agreeError = document.getElementById('agreeError');
+
+  let valid = true;
+
+  // Имя
+  nameError.classList.remove('show');
+  nameInput.classList.remove('error');
+  if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+    nameError.classList.add('show');
+    nameInput.classList.add('error');
+    valid = false;
+  }
+
+  // Email
+  emailError.classList.remove('show');
+  emailInput.classList.remove('error');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(emailInput.value.trim())) {
+    emailError.classList.add('show');
+    emailInput.classList.add('error');
+    valid = false;
+  }
+
+  // Согласие
+  agreeError.classList.remove('show');
+  if (!agreeInput.checked) {
+    agreeError.classList.add('show');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Имитация отправки
+  const submitBtn = regForm.querySelector('.submit-btn');
+  const originalHtml = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Адпраўляем...';
+  submitBtn.disabled = true;
+
+  setTimeout(() => {
+    successEmail.textContent = emailInput.value.trim();
+    modalFormWrap.style.display = 'none';
+    modalSuccess.classList.add('show');
+    submitBtn.innerHTML = originalHtml;
+    submitBtn.disabled = false;
+  }, 800);
+});
+
+// Убираем ошибку при вводе
+document.getElementById('regName').addEventListener('input', function() {
+  this.classList.remove('error');
+  document.getElementById('nameError').classList.remove('show');
+});
+document.getElementById('regEmail').addEventListener('input', function() {
+  this.classList.remove('error');
+  document.getElementById('emailError').classList.remove('show');
+});
+document.getElementById('regAgree').addEventListener('change', function() {
+  if (this.checked) document.getElementById('agreeError').classList.remove('show');
+});
+</script>
+</body>
+</html>

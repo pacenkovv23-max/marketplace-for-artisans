@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог вырабаў — Скарбніца</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --krov: #8B1E2D;
+  --krov-bright: #C4303F;
+  --krov-deep: #5A0F1A;
+  --len: #F2E9D8;
+  --len-warm: #EADFC8;
+  --len-dark: #D9C9A8;
+  --saloma: #E5B33D;
+  --saloma-bright: #F5D060;
+  --pushcha: #1F3D2B;
+  --pushcha-light: #355C42;
+  --glina: #B5643A;
+  --glina-dark: #8A4525;
+  --ink: #1A1208;
+  --ash: #6B5D4A;
+  --shadow-deep: 0 30px 80px rgba(31, 61, 43, 0.25);
+  --shadow-soft: 0 12px 40px rgba(31, 61, 43, 0.12);
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-head: 'Unbounded', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--len);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(229, 179, 61, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(181, 100, 58, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(139, 30, 45, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 85%, rgba(31, 61, 43, 0.10) 0%, transparent 55%),
+    var(--len);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(139, 30, 45, 0.02) 20px 21px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, rgba(31, 61, 43, 0.02) 20px 21px);
+}
+.ornament-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='1.5'%3E%3Cpath d='M100 0 L200 100 L100 200 L0 100 Z'/%3E%3Cpath d='M100 30 L170 100 L100 170 L30 100 Z'/%3E%3Cpath d='M100 60 L140 100 L100 140 L60 100 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='100' cy='100' r='6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='200' cy='0' r='4'/%3E%3Ccircle cx='0' cy='200' r='4'/%3E%3Ccircle cx='200' cy='200' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* КУРСОР */
+.cursor-needle {
+  position: fixed;
+  width: 32px; height: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-needle svg { width: 100%; height: 100%; }
+.cursor-needle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--krov), transparent);
+  transform-origin: left center;
+  animation: thread-wave 2s ease-in-out infinite;
+}
+@keyframes thread-wave {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.85); }
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-needle, .cursor-dot { display: none; }
+}
+
+/* ОРНАМЕНТ-РАЗДЕЛИТЕЛЬ */
+.ornament-divider {
+  height: 60px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='%238B1E2D'%3E%3Cpath d='M10 30 L20 20 L30 30 L20 40 Z'/%3E%3Cpath d='M30 30 L40 20 L50 30 L40 40 Z'/%3E%3Cpath d='M50 30 L60 20 L70 30 L60 40 Z'/%3E%3Cpath d='M70 30 L80 20 L90 30 L80 40 Z'/%3E%3Cpath d='M90 30 L100 20 L110 30 L100 40 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='20' cy='30' r='3'/%3E%3Ccircle cx='40' cy='30' r='3'/%3E%3Ccircle cx='60' cy='30' r='3'/%3E%3Ccircle cx='80' cy='30' r='3'/%3E%3Ccircle cx='100' cy='30' r='3'/%3E%3C/g%3E%3Cg stroke='%231F3D2B' stroke-width='1.5' fill='none'%3E%3Cpath d='M0 10 L120 10'/%3E%3Cpath d='M0 50 L120 50'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 120px 60px;
+  opacity: 0.85;
+}
+.ornament-divider.thin {
+  height: 30px;
+  background-size: 60px 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='%231F3D2B'%3E%3Cpath d='M5 15 L12 8 L19 15 L12 22 Z'/%3E%3Cpath d='M25 15 L32 8 L39 15 L32 22 Z'/%3E%3Cpath d='M45 15 L52 8 L59 15 L52 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ХЕДЕР */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all 0.4s;
+  background: linear-gradient(to bottom, rgba(242, 233, 216, 0.95) 0%, rgba(242, 233, 216, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+.header.scrolled {
+  background: rgba(242, 233, 216, 0.98);
+  box-shadow: 0 4px 30px rgba(31, 61, 43, 0.08);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.logo-rune {
+  width: 44px; height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-rune svg { position: absolute; inset: 0; animation: rotate-slow 60s linear infinite reverse; }
+@keyframes rotate-slow { to { transform: rotate(360deg); } }
+.logo-rune .mark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--krov);
+  z-index: 1;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-top: 4px;
+}
+
+.nav-rushnik {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 6px 18px;
+  background: var(--len-warm);
+  border-radius: 100px;
+  border: 1.5px solid var(--krov);
+  box-shadow: inset 0 0 0 4px var(--len-warm), inset 0 0 0 5px var(--krov);
+}
+.nav-rushnik a {
+  position: relative;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pushcha);
+  transition: color 0.3s;
+  z-index: 1;
+}
+.nav-rushnik a::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: var(--krov);
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.nav-rushnik a:hover, .nav-rushnik a.active { color: var(--len); }
+.nav-rushnik a:hover::before, .nav-rushnik a.active::before { transform: scaleX(1); }
+
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.cart-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.cart-btn:hover { background: var(--krov); transform: rotate(-8deg) scale(1.08); }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--len);
+}
+
+.btn-stitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  cursor: none;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  text-decoration: none;
+}
+.btn-stitch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-stitch:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-stitch:hover::before { border-color: var(--saloma); inset: 3px; }
+.btn-stitch.small { padding: 10px 22px; font-size: 10px; }
+
+/* ХЛЕБНЫЕ КРОШКИ */
+.breadcrumbs {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 110px 32px 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.breadcrumbs a { color: var(--ash); text-decoration: none; transition: color 0.3s; }
+.breadcrumbs a:hover { color: var(--krov); }
+.breadcrumbs i { font-size: 8px; color: var(--glina); }
+.breadcrumbs .current { color: var(--krov); font-weight: 600; }
+
+/* ОСНОВНАЯ РАСКЛАДКА */
+.catalog-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 32px 70px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+/* САЙДБАР ФИЛЬТРОВ */
+.filters {
+  position: sticky;
+  top: 100px;
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 0;
+  overflow: hidden;
+}
+.filters::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.filters-head {
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.filters-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.filters-head .reset {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--saloma);
+  background: transparent;
+  border: 1px solid var(--saloma);
+  padding: 4px 10px;
+  border-radius: 100px;
+  cursor: none;
+  transition: all 0.3s;
+}
+.filters-head .reset:hover { background: var(--saloma); color: var(--pushcha); }
+
+.filter-group {
+  padding: 18px 22px;
+  border-bottom: 1px dashed var(--len-dark);
+  position: relative;
+  z-index: 1;
+}
+.filter-group:last-child { border-bottom: none; }
+.filter-group h4 {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: none;
+}
+.filter-group h4 i {
+  font-size: 10px;
+  color: var(--krov);
+  transition: transform 0.3s;
+}
+.filter-group.collapsed h4 { margin-bottom: 0; }
+.filter-group.collapsed h4 i { transform: rotate(-90deg); }
+.filter-group.collapsed .filter-body { display: none; }
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  cursor: none;
+  transition: color 0.3s;
+  font-size: 14px;
+  color: var(--ink);
+}
+.check-item:hover { color: var(--krov); }
+.check-item input { display: none; }
+.check-item .box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--pushcha);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--len);
+  transition: all 0.3s;
+  position: relative;
+}
+.check-item .box::after {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--krov);
+  border-radius: 1px;
+  transform: scale(0);
+  transition: transform 0.2s;
+}
+.check-item input:checked + .box { border-color: var(--krov); background: var(--len-warm); }
+.check-item input:checked + .box::after { transform: scale(1); }
+.check-item .count {
+  margin-left: auto;
+  font-family: var(--font-head);
+  font-size: 10px;
+  color: var(--ash);
+}
+
+/* Ползунок цены */
+.price-slider { padding: 6px 0 12px; }
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-head);
+  font-size: 11px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.price-values span {
+  padding: 4px 10px;
+  background: var(--len);
+  border: 1px solid var(--pushcha);
+  border-radius: 2px;
+}
+.slider-track {
+  height: 4px;
+  background: var(--len-dark);
+  border-radius: 2px;
+  position: relative;
+  margin: 12px 0;
+}
+.slider-fill {
+  position: absolute;
+  height: 100%;
+  background: var(--krov);
+  border-radius: 2px;
+  left: 15%;
+  right: 25%;
+}
+.slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--saloma);
+  border: 2px solid var(--krov);
+  transform: translate(-50%, -50%);
+  cursor: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.slider-thumb.t1 { left: 15%; }
+.slider-thumb.t2 { left: 75%; }
+
+.rating-filter { display: flex; flex-direction: column; gap: 6px; }
+.rating-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: none;
+  font-size: 13px;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+.rating-option:hover { color: var(--krov); }
+.rating-option .stars { color: var(--saloma); font-size: 11px; letter-spacing: 1px; }
+.rating-option .num { font-family: var(--font-head); font-size: 10px; color: var(--ash); }
+
+/* ОСНОВНАЯ ЧАСТЬ */
+.catalog-main { min-width: 0; }
+
+.catalog-toolbar {
+  background: var(--len-warm);
+  border: 2px solid var(--pushcha);
+  border-radius: 6px;
+  padding: 16px 22px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.catalog-toolbar::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+.toolbar-left { position: relative; z-index: 1; }
+.toolbar-left .count {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink);
+}
+.toolbar-left .count b { color: var(--krov); font-weight: 600; }
+.toolbar-right {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.sort-select { display: flex; align-items: center; gap: 8px; }
+.sort-select label {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.sort-select select {
+  padding: 8px 32px 8px 14px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--ink);
+  border-radius: 2px;
+  cursor: none;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238B1E2D' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.view-toggle {
+  display: flex;
+  border: 1.5px solid var(--pushcha);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.view-toggle button {
+  width: 36px; height: 36px;
+  border: none;
+  background: var(--len);
+  color: var(--pushcha);
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+.view-toggle button.active { background: var(--krov); color: var(--len); }
+.view-toggle button:first-child { border-right: 1.5px solid var(--pushcha); }
+
+/* СЕТКА ТОВАРОВ */
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.prod-card {
+  background: var(--len-warm);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: none;
+  border: 2px solid var(--pushcha);
+  display: flex;
+  flex-direction: column;
+}
+.prod-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--krov);
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0.25;
+  z-index: 3;
+}
+.prod-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 12px 12px 0 var(--krov);
+  background: var(--len);
+}
+
+.prod-img {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--len-dark);
+  z-index: 1;
+}
+.prod-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  filter: saturate(0.95) contrast(1.05);
+}
+.prod-card:hover .prod-img img { transform: scale(1.1) rotate(-2deg); }
+.prod-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(31, 61, 43, 0.35));
+  pointer-events: none;
+}
+
+.prod-tag {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  z-index: 4;
+}
+.prod-tag.hit { background: var(--krov); color: var(--len); }
+.prod-tag.new { background: var(--pushcha); color: var(--saloma); }
+.prod-tag.sale { background: var(--glina); color: var(--len); }
+
+.prod-fav {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  cursor: none;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s;
+  z-index: 4;
+  font-size: 13px;
+}
+.prod-fav:hover, .prod-fav.on {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov);
+  transform: scale(1.1);
+}
+
+.prod-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+.prod-cat {
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.prod-body h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 12px;
+  min-height: 44px;
+}
+.prod-master {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--len-dark);
+  border-bottom: 1px dashed var(--len-dark);
+  margin-bottom: 12px;
+}
+.master-ava {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--glina);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.master-info { flex: 1; min-width: 0; }
+.master-info .n { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+.master-info .c { font-size: 11px; color: var(--ash); font-style: italic; }
+
+.prod-rate {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--saloma);
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.prod-rate span { color: var(--ash); margin-left: 6px; font-size: 11px; }
+
+.prod-desc {
+  font-size: 13px;
+  color: var(--ash);
+  font-style: italic;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prod-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  gap: 10px;
+}
+.price-block { display: flex; flex-direction: column; gap: 2px; }
+.price-old {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ash);
+  text-decoration: line-through;
+  text-decoration-color: var(--krov);
+}
+.price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--krov);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.price small { font-size: 12px; color: var(--ash); font-weight: 400; margin-left: 2px; }
+
+.prod-actions { display: flex; gap: 8px; }
+.btn-cart {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+.btn-cart:hover { background: var(--saloma); color: var(--pushcha); transform: rotate(90deg) scale(1.1); }
+.btn-more {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  cursor: none;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+.btn-more:hover { background: var(--krov); color: var(--len); border-color: var(--krov); }
+
+/* ВИД СПИСКОМ */
+.prod-grid.list-view { grid-template-columns: 1fr; }
+.prod-grid.list-view .prod-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+}
+.prod-grid.list-view .prod-img { aspect-ratio: 1; height: 100%; }
+.prod-grid.list-view .prod-body h3 { min-height: auto; }
+.prod-grid.list-view .prod-desc { -webkit-line-clamp: 3; }
+
+/* ПАГИНАЦИЯ */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 50px;
+  padding: 24px;
+  position: relative;
+}
+.pagination::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80px; height: 2px;
+  background: var(--krov);
+  opacity: 0.4;
+}
+.page-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  color: var(--pushcha);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: none;
+  display: grid;
+  place-items: center;
+  transition: all 0.3s;
+}
+.page-btn:hover {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov);
+  transform: translateY(-3px);
+}
+.page-btn.active {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov);
+  box-shadow: 4px 4px 0 var(--saloma);
+}
+.page-btn.nav i { font-size: 12px; }
+.page-dots { color: var(--ash); font-family: var(--font-display); font-size: 18px; padding: 0 6px; }
+
+/* ПУСТОЕ СОСТОЯНИЕ */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 70px 20px;
+  font-family: var(--font-display);
+  color: var(--ash);
+}
+.empty-state i {
+  font-size: 48px;
+  color: var(--glina);
+  display: block;
+  margin-bottom: 18px;
+  opacity: 0.6;
+}
+.empty-state h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 8px;
+  font-style: normal;
+}
+.empty-state p { font-style: italic; font-size: 15px; }
+
+/* ФУТЕР */
+footer {
+  background: var(--pushcha);
+  color: var(--len);
+  padding: 80px 32px 40px;
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cg fill='%23E5B33D'%3E%3Cpath d='M10 4 L15 0 L20 4 L15 8 Z'/%3E%3Cpath d='M30 4 L35 0 L40 4 L35 8 Z'/%3E%3Cpath d='M0 4 L5 0 L10 4 L5 8 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 40px 8px;
+  background-repeat: repeat-x;
+}
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 50px;
+  border-bottom: 1px dashed rgba(242, 233, 216, 0.2);
+}
+.footer-brand .logo-name { color: var(--len); }
+.footer-brand .logo-name small { color: var(--saloma); }
+.footer-brand p {
+  font-size: 15px;
+  color: var(--len-dark);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 24px 0 28px;
+  max-width: 380px;
+}
+.footer-social { display: flex; gap: 12px; }
+.footer-social a {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--len-dark);
+  color: var(--len);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 15px;
+}
+.footer-social a:hover {
+  background: var(--saloma);
+  color: var(--pushcha);
+  border-color: var(--saloma);
+  transform: translateY(-4px) rotate(-8deg);
+}
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--saloma);
+  margin-bottom: 22px;
+}
+.footer-col h4::after {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--saloma);
+  margin-top: 10px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col a {
+  color: var(--len-dark);
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-col a::before {
+  content: '→';
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s;
+  color: var(--saloma);
+}
+.footer-col a:hover { color: var(--saloma); }
+.footer-col a:hover::before { opacity: 1; transform: translateX(0); }
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--len-dark);
+}
+.footer-bottom .hand { font-family: var(--font-hand); font-size: 20px; color: var(--saloma); }
+
+/* АДАПТИВ */
+@media (max-width: 1100px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .prod-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-rushnik { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .prod-grid { grid-template-columns: 1fr; }
+  .header-inner, .breadcrumbs, .catalog-layout { padding-left: 16px; padding-right: 16px; }
+  .breadcrumbs { padding-top: 100px; }
+  .catalog-toolbar { padding: 14px 16px; }
+  .toolbar-right { width: 100%; justify-content: space-between; }
+  .prod-grid.list-view .prod-card { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-overlay"></div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-needle" id="cursorNeedle">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M4 28 L24 8" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 8 L28 4" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="6" cy="26" r="3" fill="#8B1E2D"/>
+    <path d="M4 28 Q2 30 1 31" stroke="#8B1E2D" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="Главная.html" class="logo">
+      <div class="logo-rune">
+        <svg viewBox="0 0 48 48">
+          <g fill="none" stroke="#8B1E2D" stroke-width="1">
+            <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+            <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+            <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+          </g>
+        </svg>
+        <span class="mark">С</span>
+      </div>
+      <div class="logo-name">
+        Скарбніца
+        <small>Скарб майстроў</small>
+      </div>
+    </a>
+
+    <nav class="nav-rushnik">
+      <a href="Главная.html">Галоўная</a>
+      <a href="Каталог товаров.html" class="active">Каталог</a>
+      <a href="Главная.html#history">Гісторыя</a>
+      <a href="Ярмарка и мастерклассы.html">Кiрмашы i майстар-класы</a>
+    </nav>
+
+    <div class="header-cta">
+      <button class="cart-btn" aria-label="Кошык" onclick="window.location.href='Кабинет покупателя.html'">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-count">3</span>
+      </button>
+      <button class="btn-stitch small" onclick="window.location.href='Регистрация .html'">
+        Увайсці
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ХЛЕБНЫЕ КРОШКИ -->
+<div class="breadcrumbs">
+  <a href="Главная.html">Галоўная</a>
+  <i class="fas fa-chevron-right"></i>
+  <a href="Каталог товаров.html">Каталог</a>
+  <i class="fas fa-chevron-right"></i>
+  <span class="current">Усе вырабы</span>
+</div>
+
+<!-- ОСНОВНАЯ РАСКЛАДКА -->
+<div class="catalog-layout">
+
+  <!-- САЙДБАР -->
+  <aside class="filters">
+    <div class="filters-head">
+      <h3>Фільтры</h3>
+      <button class="reset" id="resetBtn">Скінуць</button>
+    </div>
+
+    <!-- Категории -->
+    <div class="filter-group">
+      <h4>Катэгорыі <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body" id="categoryBody">
+        <label class="check-item"><input type="checkbox" value="Саломкапляценне"><span class="box"></span>Саломкапляценне<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Вышыўка"><span class="box"></span>Вышыўка<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Кераміка"><span class="box"></span>Кераміка<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Разьба па дрэве"><span class="box"></span>Разьба па дрэве<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Ткацтва"><span class="box"></span>Ткацтва<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Кавальства"><span class="box"></span>Кавальства<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Ювелірная справа"><span class="box"></span>Ювелірная справа<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Скураная справа"><span class="box"></span>Скураная справа<span class="count">2</span></label>
+      </div>
+    </div>
+
+    <!-- Цена -->
+    <div class="filter-group">
+      <h4>Цана, BYN <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body">
+        <div class="price-slider">
+          <div class="price-values">
+            <span id="priceMinLabel">0</span>
+            <span id="priceMaxLabel">500+</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+            <input type="range" id="priceMin" min="0" max="500" value="0" step="10" style="width:100%;accent-color:var(--krov);">
+            <input type="range" id="priceMax" min="0" max="500" value="500" step="10" style="width:100%;accent-color:var(--krov);">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Регион -->
+    <div class="filter-group collapsed">
+      <h4>Рэгіён <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body" id="cityBody">
+        <label class="check-item"><input type="checkbox" value="Мінск"><span class="box"></span>Мінск<span class="count">4</span></label>
+        <label class="check-item"><input type="checkbox" value="Гродна"><span class="box"></span>Гродна<span class="count">4</span></label>
+        <label class="check-item"><input type="checkbox" value="Брэст"><span class="box"></span>Брэст<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Віцебск"><span class="box"></span>Віцебск<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Гомель"><span class="box"></span>Гомель<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Магілёў"><span class="box"></span>Магілёў<span class="count">3</span></label>
+      </div>
+    </div>
+
+    <!-- Мастер -->
+    <div class="filter-group collapsed">
+      <h4>Майстар <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body" id="masterBody">
+        <label class="check-item"><input type="checkbox" value="Марыя Кавальчук"><span class="box"></span>Марыя Кавальчук<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Ганна Пашкевіч"><span class="box"></span>Ганна Пашкевіч<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Сяргей Верабей"><span class="box"></span>Сяргей Верабей<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Іван Ляшкевіч"><span class="box"></span>Іван Ляшкевіч<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Алена Мароз"><span class="box"></span>Алена Мароз<span class="count">2</span></label>
+        <label class="check-item"><input type="checkbox" value="Пётр Саковіч"><span class="box"></span>Пётр Саковіч<span class="count">3</span></label>
+        <label class="check-item"><input type="checkbox" value="Алег Краўцоў"><span class="box"></span>Алег Краўцоў<span class="count">2</span></label>
+      </div>
+    </div>
+
+    <!-- Наличие -->
+    <div class="filter-group collapsed">
+      <h4>Даступнасць <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body" id="availBody">
+        <label class="check-item"><input type="checkbox" value="У наяўнасці"><span class="box"></span>У наяўнасці<span class="count">21</span></label>
+        <label class="check-item"><input type="checkbox" value="Зніжка"><span class="box"></span>Зніжка<span class="count">5</span></label>
+        <label class="check-item"><input type="checkbox" value="Новае"><span class="box"></span>Новае<span class="count">6</span></label>
+      </div>
+    </div>
+
+    <!-- Рейтинг -->
+    <div class="filter-group collapsed">
+      <h4>Рэйтынг <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-body">
+        <div class="rating-filter" id="ratingFilter">
+          <div class="rating-option" data-rating="5"><span class="stars">★★★★★</span><span>5.0</span><span class="num">(4)</span></div>
+          <div class="rating-option" data-rating="4.5"><span class="stars">★★★★☆</span><span>4.5+</span><span class="num">(18)</span></div>
+          <div class="rating-option" data-rating="4"><span class="stars">★★★☆☆</span><span>4.0+</span><span class="num">(22)</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ОСНОВНАЯ ЧАСТЬ -->
+  <main class="catalog-main">
+
+    <div class="catalog-toolbar">
+      <div class="toolbar-left">
+        <span class="count">Знойдзена <b id="foundCount">18</b> вырабаў</span>
+      </div>
+      <div class="toolbar-right">
+        <div class="sort-select">
+          <label>Сартаваць:</label>
+          <select id="sortSelect">
+            <option value="popular">Па папулярнасці</option>
+            <option value="price-asc">Па цане (спачатку танныя)</option>
+            <option value="price-desc">Па цане (спачатку дарагія)</option>
+            <option value="new">Па навізне</option>
+            <option value="rating">Па рэйтынгу</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="active" data-view="grid"><i class="fas fa-th-large"></i></button>
+          <button data-view="list"><i class="fas fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="prod-grid" id="prodGrid">
+
+      <!-- 1 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="лялька.jpeg" alt="Саломкавая лялька-абярэг">
+          <span class="prod-tag hit">Хіт</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Саломкапляценне</div>
+          <h3>Лялька-абярэг «Берагіня»</h3>
+          <div class="prod-master">
+            <div class="master-ava">МК</div>
+            <div class="master-info"><div class="n">Марыя Кавальчук</div><div class="c">Гродна</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.9 · 48 водгукаў</span>
+          </div>
+          <p class="prod-desc">Традыцыйная лялька-абярэг з саломы, сплеценая ўручную па старажытнай тэхналогіі.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">75 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="скрынка.jpg" alt="Саломкавая скрынка">
+          <span class="prod-tag new">Новае</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Саломкапляценне</div>
+          <h3>Скрынка-куфэрак «Сонца»</h3>
+          <div class="prod-master">
+            <div class="master-ava">МК</div>
+            <div class="master-info"><div class="n">Марыя Кавальчук</div><div class="c">Гродна</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>5.0 · 27 водгукаў</span>
+          </div>
+          <p class="prod-desc">Дэкаратыўная скрынка з саломы з сімвалам сонца — старажытным беларускім абярэгам.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">135 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1594040226829-7f251ab46d80?w=600&q=80" alt="Вышываны рушнік">
+          <span class="prod-tag hit">Хіт</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Вышыўка</div>
+          <h3>Рушнік «Зорка» з арнаментам</h3>
+          <div class="prod-master">
+            <div class="master-ava">ГП</div>
+            <div class="master-info"><div class="n">Ганна Пашкевіч</div><div class="c">Брэст</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>5.0 · 32 водгукі</span>
+          </div>
+          <p class="prod-desc">Рушнік з традыцыйным палескім арнаментам, вышыты на натуральным лёне.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">120 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="кашуля василек.jpg" alt="Вышываная кашуля">
+          <span class="prod-tag sale">−15%</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Вышыўка</div>
+          <h3>Кашуля «Васілёк» з вышыўкай</h3>
+          <div class="prod-master">
+            <div class="master-ava">ГП</div>
+            <div class="master-info"><div class="n">Ганна Пашкевіч</div><div class="c">Брэст</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.9 · 38 водгукаў</span>
+          </div>
+          <p class="prod-desc">Жаночая кашуля з натуральнага лёну з традыцыйнай вышыўкай сінімі ніткамі.</p>
+          <div class="prod-foot">
+            <div class="price-block">
+              <div class="price-old">210 BYN</div>
+              <div class="price">178 <small>BYN</small></div>
+            </div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="збан.jpg" alt="Гліняны збан">
+          <span class="prod-tag">Handmade</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Кераміка</div>
+          <h3>Збан «Палескі» з гліны</h3>
+          <div class="prod-master">
+            <div class="master-ava">СВ</div>
+            <div class="master-info"><div class="n">Сяргей Верабей</div><div class="c">Віцебск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span>4.7 · 21 водгук</span>
+          </div>
+          <p class="prod-desc">Гліняны збан, зроблены на ганчарным крузе па традыцыйнай тэхналогіі.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">95 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80" alt="Керамічныя міскі">
+          <span class="prod-tag">Handmade</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Кераміка</div>
+          <h3>Набор місак «Раніца» (4 шт.)</h3>
+          <div class="prod-master">
+            <div class="master-ava">СВ</div>
+            <div class="master-info"><div class="n">Сяргей Верабей</div><div class="c">Віцебск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>4.9 · 52 водгукі</span>
+          </div>
+          <p class="prod-desc">Набор з чатырох керамічных місак ручной работы з глазурай натуральных адценняў.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">156 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="свистулька.jpg" alt="Керамічная свістулька">
+          <span class="prod-tag new">Новае</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Кераміка</div>
+          <h3>Свістулька-птушка «Вясна»</h3>
+          <div class="prod-master">
+            <div class="master-ava">СВ</div>
+            <div class="master-info"><div class="n">Сяргей Верабей</div><div class="c">Віцебск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.8 · 41 водгук</span>
+          </div>
+          <p class="prod-desc">Керамічная свістулька ў форме птушкі — традыцыйная беларуская цацка-абярэг.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">38 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="коник.jpg" alt="Драўляная цацка">
+          <span class="prod-tag hit">Хіт</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Разьба па дрэве</div>
+          <h3>Цацка «Конік» з ліпы</h3>
+          <div class="prod-master">
+            <div class="master-ava">ІЛ</div>
+            <div class="master-info"><div class="n">Іван Ляшкевіч</div><div class="c">Мінск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.8 · 56 водгукаў</span>
+          </div>
+          <p class="prod-desc">Драўляная цацка з ліпы, аздобленая традыцыйнымі ўзорамі. Бяспечная для дзяцей.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">45 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="миска.jpg" alt="Драўляная міска">
+          <span class="prod-tag">Handmade</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Разьба па дрэве</div>
+          <h3>Міска «Лясная» з дуба</h3>
+          <div class="prod-master">
+            <div class="master-ava">ІЛ</div>
+            <div class="master-info"><div class="n">Іван Ляшкевіч</div><div class="c">Мінск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span>4.6 · 18 водгукаў</span>
+          </div>
+          <p class="prod-desc">Драўляная міска з дуба, пакрытая натуральным лёнам і воскам.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">68 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="пояс.avif" alt="Тканы пояс">
+          <span class="prod-tag sale">−20%</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Ткацтва</div>
+          <h3>Тканы пояс «Палескі»</h3>
+          <div class="prod-master">
+            <div class="master-ava">АМ</div>
+            <div class="master-info"><div class="n">Алена Мароз</div><div class="c">Гомель</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>4.9 · 41 водгук</span>
+          </div>
+          <p class="prod-desc">Тканы пояс на ручным станку з натуральнай воўны. Кожны ўзор — унікальны.</p>
+          <div class="prod-foot">
+            <div class="price-block">
+              <div class="price-old">180 BYN</div>
+              <div class="price">144 <small>BYN</small></div>
+            </div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="подсвечник.webp" alt="Каваны падсвечнік">
+          <span class="prod-tag new">Новае</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Кавальства</div>
+          <h3>Падсвечнік «Агонь» (каваны)</h3>
+          <div class="prod-master">
+            <div class="master-ava">ПС</div>
+            <div class="master-info"><div class="n">Пётр Саковіч</div><div class="c">Магілёў</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.8 · 29 водгукаў</span>
+          </div>
+          <p class="prod-desc">Каваны падсвечнік з чорнага металу ручной работы. Аздоблены традыцыйным арнаментам.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">210 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+<article class="prod-card" onclick="window.location.href='Карточка товара.html'" style="cursor:none;">
+  <div class="prod-img">
+    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80" alt="Завушніцы з бурштынам">
+    <span class="prod-tag hit">Хіт</span>
+    <button class="prod-fav" onclick="event.stopPropagation();"><i class="far fa-heart"></i></button>
+  </div>
+  <div class="prod-body">
+    <div class="prod-cat">Ювелірная справа</div>
+    <h3>Завушніцы «Бурштын» (срэбра)</h3>
+    <div class="prod-master">
+      <div class="master-ava">АК</div>
+      <div class="master-info"><div class="n">Алег Краўцоў</div><div class="c">Гродна</div></div>
+    </div>
+    <div class="prod-rate">
+      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <span>5.0 · 62 водгукі</span>
+    </div>
+    <p class="prod-desc">Сярэбраныя завушніцы з натуральным беларускім бурштынам. Ручная работа.</p>
+    <div class="prod-foot">
+      <div class="price-block"><div class="price">320 <small>BYN</small></div></div>
+      <div class="prod-actions">
+        <button class="btn-more" onclick="event.stopPropagation(); window.location.href='Карточка товара.html';"><i class="fas fa-eye"></i></button>
+        <button class="btn-cart" onclick="event.stopPropagation();"><i class="fas fa-shopping-basket"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+
+      <!-- 13 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="блокнот.jpg" alt="Скураны нататнік">
+          <span class="prod-tag sale">−10%</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Скураная справа</div>
+          <h3>Нататнік «Спадчына» са скуры</h3>
+          <div class="prod-master">
+            <div class="master-ava">ПС</div>
+            <div class="master-info"><div class="n">Пётр Саковіч</div><div class="c">Магілёў</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>4.9 · 33 водгукі</span>
+          </div>
+          <p class="prod-desc">Нататнік з натуральнай скуры ручной работы з цісненнем беларускага арнаменту.</p>
+          <div class="prod-foot">
+            <div class="price-block">
+              <div class="price-old">95 BYN</div>
+              <div class="price">85 <small>BYN</small></div>
+            </div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="сурвэтка.jpg" alt="Тканыя сурвэткі">
+          <span class="prod-tag new">Новае</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Ткацтва</div>
+          <h3>Сурвэткі «Кветкі» (2 шт.)</h3>
+          <div class="prod-master">
+            <div class="master-ava">АМ</div>
+            <div class="master-info"><div class="n">Алена Мароз</div><div class="c">Гомель</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            <span>4.7 · 24 водгукі</span>
+          </div>
+          <p class="prod-desc">Пара тканых сурвэтак з натуральнага лёну з раслінным арнаментам.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">52 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="ложка.jpg" alt="Драўляная лыжка">
+          <span class="prod-tag hit">Хіт</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Разьба па дрэве</div>
+          <h3>Лыжка «Лясная» з ясеня</h3>
+          <div class="prod-master">
+            <div class="master-ava">ІЛ</div>
+            <div class="master-info"><div class="n">Іван Ляшкевіч</div><div class="c">Мінск</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.8 · 67 водгукаў</span>
+          </div>
+          <p class="prod-desc">Драўляная лыжка ручной работы з ясеня, пакрытая натуральным алеем.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">28 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="подкова.jpg" alt="Каваны абярэг">
+          <span class="prod-tag new">Новае</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Кавальства</div>
+          <h3>Абярэг «Падкова» (каваны)</h3>
+          <div class="prod-master">
+            <div class="master-ava">ПС</div>
+            <div class="master-info"><div class="n">Пётр Саковіч</div><div class="c">Магілёў</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>4.9 · 45 водгукаў</span>
+          </div>
+          <p class="prod-desc">Каваная падкова-абярэг з чорнага металу. Традыцыйны сімвал дабрабыту і ўдачы.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">98 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="брошь.jpg" alt="Брошка-васілёк">
+          <span class="prod-tag">Handmade</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Ювелірная справа</div>
+          <h3>Брошка «Васілёк» (эмаль)</h3>
+          <div class="prod-master">
+            <div class="master-ava">АК</div>
+            <div class="master-info"><div class="n">Алег Краўцоў</div><div class="c">Гродна</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            <span>4.8 · 27 водгукаў</span>
+          </div>
+          <p class="prod-desc">Брошка з срэбра з гарачай эмаллю ў форме васілька — сімвала Беларусі.</p>
+          <div class="prod-foot">
+            <div class="price-block"><div class="price">185 <small>BYN</small></div></div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="ремень.jpg" alt="Скураная папруга">
+          <span class="prod-tag sale">−12%</span>
+          <button class="prod-fav"><i class="far fa-heart"></i></button>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Скураная справа</div>
+          <h3>Папруга «Традыцыя» са скуры</h3>
+          <div class="prod-master">
+            <div class="master-ava">ПС</div>
+            <div class="master-info"><div class="n">Пётр Саковіч</div><div class="c">Магілёў</div></div>
+          </div>
+          <div class="prod-rate">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span>4.9 · 51 водгук</span>
+          </div>
+          <p class="prod-desc">Папруга з натуральнай скуры з латуннай спражкай і цісненым арнаментам.</p>
+          <div class="prod-foot">
+            <div class="price-block">
+              <div class="price-old">150 BYN</div>
+              <div class="price">132 <small>BYN</small></div>
+            </div>
+            <div class="prod-actions">
+              <button class="btn-more"><i class="fas fa-eye"></i></button>
+              <button class="btn-cart"><i class="fas fa-shopping-basket"></i></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ПАГИНАЦИЯ -->
+    <div class="pagination">
+      <button class="page-btn nav"><i class="fas fa-chevron-left"></i></button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <span class="page-dots">…</span>
+      <button class="page-btn">12</button>
+      <button class="page-btn nav"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+  </main>
+</div>
+
+<!-- ФУТЕР -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="color: var(--len);">
+        <div class="logo-rune">
+          <svg viewBox="0 0 48 48">
+            <g fill="none" stroke="#E5B33D" stroke-width="1">
+              <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+              <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+              <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+            </g>
+          </svg>
+          <span class="mark" style="color: var(--saloma);">С</span>
+        </div>
+        <div class="logo-name">
+          Скарбніца
+          <small>Скарб майстроў</small>
+        </div>
+      </div>
+      <p>Маркетплейс беларускіх майстроў. Ручная праца, традыцыі і спадчына ў кожным вырабе.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-vk"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навігацыя</h4>
+      <ul>
+        <li><a href="Главная.html">Галоўная</a></li>
+        <li><a href="Каталог товаров.html">Каталог</a></li>
+        <li><a href="Главная.html#history">Гісторыя</a></li>
+        <li><a href="Ярмарка и мастерклассы.html">Кірмашы і МК</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Карыстальнікам</h4>
+      <ul>
+        <li><a href="Регистрация .html">Увайсці</a></li>
+        <li><a href="Кабинет покупателя.html">Асабісты кабінет</a></li>
+        <li><a href="Кабинет покупателя.html">Мае заказы</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Кантакты</h4>
+      <ul>
+        <li><a href="mailto:info@skarbnica.by">info@skarbnica.by</a></li>
+        <li><a href="tel:+375292886072">+375 29 288 60 72</a></li>
+        <li><a href="#">Гродна, Беларусь</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Скарбніца · Маркетплейс беларускіх майстроў</p>
+    <p class="hand">З любоўю да Беларусі ✶</p>
+  </div>
+</footer>
+
+<script>
+// ===== КУРСОР =====
+const needle = document.getElementById('cursorNeedle');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, nx = 0, ny = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+});
+
+function animateNeedle() {
+  nx += (mx - nx) * 0.15;
+  ny += (my - ny) * 0.15;
+  needle.style.transform = `translate(${nx - 16}px, ${ny - 16}px) rotate(-45deg)`;
+  requestAnimationFrame(animateNeedle);
+}
+animateNeedle();
+
+// ===== ХЕДЕР =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== ИЗБРАННОЕ =====
+document.querySelectorAll('.prod-fav').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    btn.classList.toggle('on');
+    const icon = btn.querySelector('i');
+    if (btn.classList.contains('on')) icon.classList.replace('far', 'fas');
+    else icon.classList.replace('fas', 'far');
+  });
+});
+
+// ===== СВОРАЧИВАНИЕ ФИЛЬТРОВ =====
+document.querySelectorAll('.filter-group h4').forEach(h => {
+  h.addEventListener('click', () => {
+    h.parentElement.classList.toggle('collapsed');
+  });
+});
+
+// ===== ПЕРЕКЛЮЧАТЕЛЬ ВИДА =====
+const prodGrid = document.getElementById('prodGrid');
+document.querySelectorAll('.view-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    prodGrid.classList.toggle('list-view', btn.dataset.view === 'list');
+  });
+});
+
+/* =========================================================
+   РЕАЛЬНАЯ ФИЛЬТРАЦИЯ
+   ========================================================= */
+
+// Собираем данные каждого товара из DOM
+const allProducts = [];
+document.querySelectorAll('.prod-card').forEach(card => {
+  const cat = card.querySelector('.prod-cat')?.textContent.trim() || '';
+  const title = card.querySelector('h3')?.textContent.trim() || '';
+  const masterName = card.querySelector('.master-info .n')?.textContent.trim() || '';
+  const masterCity = card.querySelector('.master-info .c')?.textContent.trim() || '';
+  const priceEl = card.querySelector('.price');
+  const price = parseInt((priceEl?.textContent || '0').replace(/\D/g, ''), 10) || 0;
+  const ratingText = card.querySelector('.prod-rate span')?.textContent.trim() || '0';
+  const rating = parseFloat(ratingText) || 0;
+  const tagEl = card.querySelector('.prod-tag');
+  const tag = tagEl ? tagEl.textContent.trim() : '';
+
+  allProducts.push({
+    el: card,
+    cat, title, master: masterName, city: masterCity,
+    price, rating, tag,
+    searchText: (cat + ' ' + title + ' ' + masterName + ' ' + masterCity).toLowerCase()
+  });
+});
+const allCards = allProducts.map(p => p.el);
+
+// Состояние фильтров
+const filterState = {
+  categories: new Set(),
+  cities: new Set(),
+  masters: new Set(),
+  availability: new Set(),
+  minPrice: 0,
+  maxPrice: 500,
+  minRating: 0,
+  sort: 'popular'
+};
+
+// Привязка чекбоксов
+function bindCheckboxGroup(containerId, stateKey) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (cb.checked) filterState[stateKey].add(cb.value);
+      else filterState[stateKey].delete(cb.value);
+      applyFilters();
+    });
+  });
+}
+bindCheckboxGroup('categoryBody', 'categories');
+bindCheckboxGroup('cityBody', 'cities');
+bindCheckboxGroup('masterBody', 'masters');
+bindCheckboxGroup('availBody', 'availability');
+
+// Цена
+const priceMin = document.getElementById('priceMin');
+const priceMax = document.getElementById('priceMax');
+const priceMinLabel = document.getElementById('priceMinLabel');
+const priceMaxLabel = document.getElementById('priceMaxLabel');
+
+function updatePriceLabels() {
+  let minV = +priceMin.value;
+  let maxV = +priceMax.value;
+  if (minV > maxV) { [minV, maxV] = [maxV, minV]; }
+  priceMinLabel.textContent = minV + ' BYN';
+  priceMaxLabel.textContent = (maxV >= 500 ? '500+' : maxV) + ' BYN';
+}
+[priceMin, priceMax].forEach(el => {
+  el.addEventListener('input', () => {
+    let minV = +priceMin.value;
+    let maxV = +priceMax.value;
+    if (minV > maxV) {
+      if (el === priceMin) priceMax.value = minV;
+      else priceMin.value = maxV;
+    }
+    filterState.minPrice = +priceMin.value;
+    filterState.maxPrice = +priceMax.value;
+    updatePriceLabels();
+    applyFilters();
+  });
+});
+
+// Рейтинг
+document.querySelectorAll('#ratingFilter .rating-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const r = parseFloat(opt.dataset.rating);
+    if (filterState.minRating === r) {
+      filterState.minRating = 0;
+      document.querySelectorAll('#ratingFilter .rating-option').forEach(o => o.style.color = '');
+    } else {
+      filterState.minRating = r;
+      document.querySelectorAll('#ratingFilter .rating-option').forEach(o => o.style.color = '');
+      opt.style.color = 'var(--krov)';
+    }
+    applyFilters();
+  });
+});
+
+// Сортировка
+const sortSelect = document.getElementById('sortSelect');
+sortSelect.addEventListener('change', () => {
+  filterState.sort = sortSelect.value;
+  applyFilters();
+});
+
+// Сброс
+document.getElementById('resetBtn').addEventListener('click', () => {
+  filterState.categories.clear();
+  filterState.cities.clear();
+  filterState.masters.clear();
+  filterState.availability.clear();
+  filterState.minPrice = 0;
+  filterState.maxPrice = 500;
+  filterState.minRating = 0;
+  filterState.sort = 'popular';
+
+  document.querySelectorAll('.filters input[type="checkbox"]').forEach(cb => cb.checked = false);
+  document.querySelectorAll('#ratingFilter .rating-option').forEach(o => o.style.color = '');
+  priceMin.value = 0;
+  priceMax.value = 500;
+  updatePriceLabels();
+  sortSelect.value = 'popular';
+
+  applyFilters();
+});
+
+// Основная функция
+function applyFilters() {
+  let visible = [];
+
+  allProducts.forEach(p => {
+    let show = true;
+
+    if (filterState.categories.size > 0 && !filterState.categories.has(p.cat)) show = false;
+    if (show && filterState.cities.size > 0 && !filterState.cities.has(p.city)) show = false;
+
+    if (show && filterState.masters.size > 0) {
+      let matchMaster = false;
+      filterState.masters.forEach(m => {
+        if (p.master.includes(m) || m.includes(p.master)) matchMaster = true;
+        // сравнение по имени + первой букве фамилии
+        const parts = m.split(' ');
+        if (parts.length === 2) {
+          const firstName = parts[0];
+          const firstLetter = parts[1].charAt(0);
+          if (p.master.includes(firstName) && p.master.includes(firstLetter)) matchMaster = true;
+        }
+      });
+      if (!matchMaster) show = false;
+    }
+
+    if (show && filterState.availability.size > 0) {
+      let matchAvail = false;
+      filterState.availability.forEach(a => {
+        if (a === 'Зніжка' && (p.tag.includes('%') || p.tag === 'Зніжка')) matchAvail = true;
+        if (a === 'Новае' && p.tag === 'Новае') matchAvail = true;
+        if (a === 'У наяўнасці') matchAvail = true;
+      });
+      if (!matchAvail) show = false;
+    }
+
+    if (show) {
+      if (p.price < filterState.minPrice || p.price > filterState.maxPrice) show = false;
+    }
+
+    if (show && filterState.minRating > 0 && p.rating < filterState.minRating) show = false;
+
+    if (show) visible.push(p);
+  });
+
+  // Сортировка
+  if (filterState.sort === 'price-asc') visible.sort((a, b) => a.price - b.price);
+  else if (filterState.sort === 'price-desc') visible.sort((a, b) => b.price - a.price);
+  else if (filterState.sort === 'rating') visible.sort((a, b) => b.rating - a.rating);
+  else if (filterState.sort === 'new') visible.sort((a, b) => (b.tag === 'Новае' ? 1 : 0) - (a.tag === 'Новае' ? 1 : 0));
+
+  // Скрываем все
+  allCards.forEach(c => {
+    c.style.display = 'none';
+    c.style.opacity = '0';
+  });
+
+  // Показываем подходящие + переставляем в нужном порядке
+  visible.forEach((p, i) => {
+    p.el.style.display = '';
+    p.el.style.opacity = '0';
+    p.el.style.transform = 'translateY(30px)';
+    prodGrid.appendChild(p.el);
+    setTimeout(() => {
+      p.el.style.opacity = '1';
+      p.el.style.transform = 'translateY(0)';
+    }, i * 30);
+  });
+
+  // Счётчик
+  document.getElementById('foundCount').textContent = visible.length;
+
+  // Пустое состояние
+  let emptyMsg = document.getElementById('emptyMsg');
+  if (visible.length === 0) {
+    if (!emptyMsg) {
+      emptyMsg = document.createElement('div');
+      emptyMsg.id = 'emptyMsg';
+      emptyMsg.className = 'empty-state';
+      emptyMsg.innerHTML = '<i class="fas fa-search"></i><h3>Нічога не знойдзена</h3><p>Паспрабуйце змяніць фільтры або скінуць іх</p>';
+      prodGrid.appendChild(emptyMsg);
+    }
+    emptyMsg.style.display = '';
+  } else if (emptyMsg) {
+    emptyMsg.style.display = 'none';
+  }
+}
+
+// Инициализация
+updatePriceLabels();
+applyFilters();
+
+// ===== ПАГИНАЦИЯ (визуальная) =====
+document.querySelectorAll('.page-btn:not(.nav)').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.page-btn:not(.nav)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    window.scrollTo({ top: 300, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>

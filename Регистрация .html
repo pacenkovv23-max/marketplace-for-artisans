@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скарбніца — Уваход і рэгістрацыя</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..900;1,300..900&family=Unbounded:wght@200..900&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --krov: #8B1E2D;
+  --krov-bright: #C4303F;
+  --krov-deep: #5A0F1A;
+  --len: #F2E9D8;
+  --len-warm: #EADFC8;
+  --len-dark: #D9C9A8;
+  --saloma: #E5B33D;
+  --saloma-bright: #F5D060;
+  --pushcha: #1F3D2B;
+  --pushcha-light: #355C42;
+  --glina: #B5643A;
+  --glina-dark: #8A4525;
+  --ink: #1A1208;
+  --ash: #6B5D4A;
+  --shadow-deep: 0 30px 80px rgba(31, 61, 43, 0.25);
+  --shadow-soft: 0 12px 40px rgba(31, 61, 43, 0.12);
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-head: 'Unbounded', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--len);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 5%, rgba(229, 179, 61, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(181, 100, 58, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(139, 30, 45, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 5% 85%, rgba(31, 61, 43, 0.10) 0%, transparent 55%),
+    var(--len);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(107, 93, 74, 0.05) 3px 4px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(139, 30, 45, 0.02) 20px 21px),
+    repeating-linear-gradient(-45deg, transparent 0 20px, rgba(31, 61, 43, 0.02) 20px 21px);
+}
+
+.ornament-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='1.5'%3E%3Cpath d='M100 0 L200 100 L100 200 L0 100 Z'/%3E%3Cpath d='M100 30 L170 100 L100 170 L30 100 Z'/%3E%3Cpath d='M100 60 L140 100 L100 140 L60 100 Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D'%3E%3Ccircle cx='100' cy='100' r='6'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='200' cy='0' r='4'/%3E%3Ccircle cx='0' cy='200' r='4'/%3E%3Ccircle cx='200' cy='200' r='4'/%3E%3C/g%3E%3Cg fill='none' stroke='%231F3D2B' stroke-width='1'%3E%3Cpath d='M0 100 L30 70 M0 100 L30 130 M200 100 L170 70 M200 100 L170 130 M100 0 L70 30 M100 0 L130 30 M100 200 L70 170 M100 200 L130 170'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ===== КУРСОР ===== */
+.cursor-needle {
+  position: fixed;
+  width: 32px; height: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+}
+.cursor-needle svg { width: 100%; height: 100%; }
+.cursor-needle::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 80px; height: 2px;
+  background: linear-gradient(90deg, var(--krov), transparent);
+  transform-origin: left center;
+  animation: thread-wave 2s ease-in-out infinite;
+}
+@keyframes thread-wave {
+  0%, 100% { transform: rotate(-3deg) scaleX(1); }
+  50% { transform: rotate(3deg) scaleX(0.85); }
+}
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--krov);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.08s;
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-needle, .cursor-dot { display: none; }
+}
+
+button, a, label,
+.btn-stitch, .cart-btn, .auth-tab, .btn-submit,
+.toggle-pass, .social-btn, .link-mini,
+.checkbox, .role-option label, .modal-btn {
+  cursor: pointer;
+}
+
+/* ===== ХЕДЕР ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 0;
+  transition: all 0.4s;
+  background: linear-gradient(to bottom, rgba(242, 233, 216, 0.95) 0%, rgba(242, 233, 216, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+.header.scrolled {
+  background: rgba(242, 233, 216, 0.98);
+  box-shadow: 0 4px 30px rgba(31, 61, 43, 0.08);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.logo-rune {
+  width: 44px; height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.logo-rune svg { position: absolute; inset: 0; animation: rotate-slow 60s linear infinite reverse; }
+@keyframes rotate-slow { to { transform: rotate(360deg); } }
+.logo-rune .mark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--krov);
+  z-index: 1;
+}
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.logo-name small {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--krov);
+  margin-top: 4px;
+}
+
+.nav-rushnik {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  padding: 6px 18px;
+  background: var(--len-warm);
+  border-radius: 100px;
+  border: 1.5px solid var(--krov);
+  box-shadow: inset 0 0 0 4px var(--len-warm), inset 0 0 0 5px var(--krov);
+}
+.nav-rushnik a {
+  position: relative;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pushcha);
+  transition: color 0.3s;
+  z-index: 1;
+}
+.nav-rushnik a::before {
+  content: '';
+  position: absolute;
+  inset: 4px 8px;
+  background: var(--krov);
+  border-radius: 50px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+.nav-rushnik a:hover { color: var(--len); }
+.nav-rushnik a:hover::before { transform: scaleX(1); }
+
+.header-cta { display: flex; gap: 10px; align-items: center; }
+.cart-btn {
+  position: relative;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--pushcha);
+  color: var(--len);
+  border: none;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+.cart-btn:hover { background: var(--krov); transform: rotate(-8deg) scale(1.08); }
+.cart-count {
+  position: absolute;
+  top: -4px; right: -4px;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: var(--saloma);
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--len);
+}
+
+.btn-stitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  text-decoration: none;
+}
+.btn-stitch::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-stitch:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-stitch:hover::before { border-color: var(--saloma); inset: 3px; }
+.btn-stitch.small { padding: 10px 22px; font-size: 10px; }
+
+/* ===== ОСНОВНОЙ БЛОК ===== */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 130px 24px 60px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 50%, var(--len-warm) 100%);
+  border-radius: 8px;
+  padding: 50px 44px 44px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--pushcha);
+  box-shadow: var(--shadow-deep);
+}
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.auth-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B1E2D' stroke-width='0.8' opacity='0.08'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z'/%3E%3Cpath d='M60 30L90 60L60 90L30 60Z'/%3E%3C/g%3E%3Cg fill='%23E5B33D' opacity='0.08'%3E%3Ccircle cx='60' cy='60' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  pointer-events: none;
+}
+
+.auth-inner { position: relative; z-index: 1; }
+
+.auth-head { text-align: center; margin-bottom: 32px; }
+.auth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 16px;
+}
+.auth-eyebrow::before,
+.auth-eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--glina); }
+
+.auth-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.auth-head h1 em { font-style: italic; color: var(--krov); font-weight: 400; }
+.auth-head p {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--glina-dark);
+  transform: rotate(-0.5deg);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  background: var(--len-warm);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 100px;
+  margin-bottom: 28px;
+  position: relative;
+}
+.auth-tab {
+  padding: 12px 16px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.auth-tab.active {
+  background: var(--krov);
+  color: var(--len);
+  box-shadow: 0 6px 18px rgba(139, 30, 45, 0.35);
+}
+
+.auth-form { display: none; }
+.auth-form.active { display: block; animation: fade-in 0.4s ease both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-group { margin-bottom: 18px; position: relative; }
+.form-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%;
+  padding: 14px 18px 14px 46px;
+  border: 1.5px solid var(--pushcha);
+  background: var(--len);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s;
+  cursor: text;
+}
+.form-input::placeholder { color: var(--ash); font-style: italic; opacity: 0.7; }
+.form-input:focus {
+  border-color: var(--krov);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(139, 30, 45, 0.10);
+}
+.form-icon {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: var(--glina);
+  font-size: 15px;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.form-input:focus ~ .form-icon { color: var(--krov); }
+
+.toggle-pass {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  background: none;
+  border: none;
+  color: var(--ash);
+  font-size: 14px;
+  padding: 4px;
+}
+.toggle-pass:hover { color: var(--krov); }
+
+.role-label {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--glina);
+  margin-bottom: 10px;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.role-option { position: relative; }
+.role-option input { position: absolute; opacity: 0; pointer-events: none; }
+.role-option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 4px;
+  transition: all 0.3s;
+  text-align: center;
+}
+.role-option label i {
+  font-size: 20px;
+  color: var(--pushcha);
+  transition: all 0.3s;
+}
+.role-option label .r-name {
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pushcha);
+  transition: color 0.3s;
+}
+.role-option label .r-desc {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.3;
+}
+.role-option input:checked + label {
+  background: var(--pushcha);
+  border-color: var(--saloma);
+  box-shadow: 0 0 0 3px rgba(229, 179, 61, 0.35);
+}
+.role-option input:checked + label i { color: var(--saloma); }
+.role-option input:checked + label .r-name { color: var(--len); }
+.role-option input:checked + label .r-desc { color: var(--len-dark); }
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ash);
+  user-select: none;
+}
+.checkbox input { display: none; }
+.checkbox .box {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--pushcha);
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: var(--len);
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+.checkbox .box i { font-size: 10px; color: var(--len); opacity: 0; transition: opacity 0.2s; }
+.checkbox input:checked + .box { background: var(--krov); border-color: var(--krov); }
+.checkbox input:checked + .box i { opacity: 1; }
+.checkbox a { color: var(--krov); text-decoration: underline; }
+
+.link-mini {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--krov);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.link-mini:hover { color: var(--krov-deep); text-decoration: underline; }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px 24px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--len);
+  background: var(--krov);
+  border: none;
+  position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  margin-bottom: 18px;
+}
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(242, 233, 216, 0.5);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  pointer-events: none;
+  transition: all 0.35s;
+}
+.btn-submit:hover {
+  background: var(--krov-deep);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(139, 30, 45, 0.35);
+}
+.btn-submit:hover::before { border-color: var(--saloma); inset: 3px; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  font-family: var(--font-head);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--ash), transparent);
+  opacity: 0.4;
+}
+.social-auth {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--len);
+  border: 1.5px solid var(--pushcha);
+  border-radius: 4px;
+  color: var(--pushcha);
+  font-family: var(--font-head);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.social-btn i { font-size: 14px; }
+.social-btn:hover {
+  background: var(--pushcha);
+  color: var(--saloma);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(31, 61, 43, 0.2);
+}
+
+.auth-foot {
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--glina-dark);
+  transform: rotate(-0.5deg);
+}
+.auth-foot a {
+  color: var(--krov);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--krov);
+  padding-bottom: 1px;
+  transition: all 0.3s;
+}
+.auth-foot a:hover { color: var(--krov-deep); border-bottom-style: solid; }
+
+.form-msg {
+  display: none;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-style: italic;
+  margin-bottom: 18px;
+  border: 1.5px solid transparent;
+}
+.form-msg.show { display: block; animation: fade-in 0.3s ease both; }
+.form-msg.error {
+  background: rgba(139, 30, 45, 0.08);
+  border-color: var(--krov);
+  color: var(--krov-deep);
+}
+.form-msg.success {
+  background: rgba(31, 61, 43, 0.10);
+  border-color: var(--pushcha);
+  color: var(--pushcha);
+  font-weight: 500;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(26, 18, 8, 0.55);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(160deg, var(--len-warm) 0%, var(--len) 100%);
+  border: 2px solid var(--pushcha);
+  border-radius: 8px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.modal-overlay.show .modal-box {
+  transform: translateY(0) scale(1);
+}
+.modal-box::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed var(--krov);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.35;
+}
+.modal-icon {
+  width: 70px; height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--pushcha);
+  color: var(--saloma);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  transform: rotate(-45deg);
+  border: 3px solid var(--saloma);
+  box-shadow: 0 10px 24px rgba(31, 61, 43, 0.25);
+  position: relative;
+  z-index: 1;
+}
+.modal-icon i { transform: rotate(45deg); }
+.modal-icon.error {
+  background: var(--krov);
+  color: var(--len);
+  border-color: var(--krov-deep);
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+.modal-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ash);
+  line-height: 1.6;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
+}
+.modal-btn {
+  width: auto;
+  min-width: 160px;
+  padding: 14px 32px;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 1100px) {
+  .nav-rushnik { display: none; }
+}
+@media (max-width: 640px) {
+  .header-inner { padding: 0 16px; }
+  .auth-page { padding: 110px 16px 40px; }
+  .auth-card { padding: 36px 22px 30px; }
+  .auth-card::before { inset: 8px; }
+  .role-grid { grid-template-columns: 1fr; }
+  .social-auth { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="ornament-overlay"></div>
+
+<!-- Курсор -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-needle" id="cursorNeedle">
+  <svg viewBox="0 0 32 32" fill="none">
+    <path d="M4 28 L24 8" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 8 L28 4" stroke="#1F3D2B" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="6" cy="26" r="3" fill="#8B1E2D"/>
+    <path d="M4 28 Q2 30 1 31" stroke="#8B1E2D" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<!-- ХЕДЕР -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="Главная.html" class="logo">
+      <div class="logo-rune">
+        <svg viewBox="0 0 48 48">
+          <g fill="none" stroke="#8B1E2D" stroke-width="1">
+            <path d="M24 2 L46 24 L24 46 L2 24 Z"/>
+            <path d="M24 8 L40 24 L24 40 L8 24 Z"/>
+            <path d="M24 14 L34 24 L24 34 L14 24 Z"/>
+          </g>
+        </svg>
+        <span class="mark">С</span>
+      </div>
+      <div class="logo-name">
+        Скарбніца
+        <small>Скарб майстроў</small>
+      </div>
+    </a>
+
+    <nav class="nav-rushnik">
+      <a href="Главная.html">Галоўная</a>
+      <a href="Каталог товаров.html">Каталог</a>
+      <a href="Главная.html#history">Гісторыя</a>
+      <a href ="Ярмарка и мастерклассы.html">Кiрмашы i майстар-класы</a>
+    </nav>
+
+    <div class="header-cta">
+      <button class="cart-btn" aria-label="Кошык">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-count">3</span>
+      </button>
+      <a href="Главная.html" class="btn-stitch small">
+        <i class="fas fa-arrow-left"></i>
+        Назад
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- СТРАНИЦА ВХОДА -->
+<main class="auth-page">
+  <div class="auth-card">
+    <div class="auth-inner">
+
+      <div class="auth-head">
+        <div class="auth-eyebrow">Скарбніца</div>
+        <h1>Ваш <em>асабісты</em> кабінет</h1>
+        <p>Увайдзіце або стварыце акаўнт — як пакупнік або як майстар</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-target="login" role="tab" type="button">Уваход</button>
+        <button class="auth-tab" data-target="register" role="tab" type="button">Рэгістрацыя</button>
+      </div>
+
+      <!-- ФОРМА ВХОДА -->
+      <form class="auth-form active" id="form-login" novalidate>
+        <div class="form-msg" id="msg-login"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input class="form-input" type="email" id="login-email" placeholder="your@email.by" required>
+          <i class="fas fa-envelope form-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-pass">Пароль</label>
+          <input class="form-input" type="password" id="login-pass" placeholder="••••••••" required>
+          <i class="fas fa-lock form-icon"></i>
+          <button type="button" class="toggle-pass" data-target="login-pass" aria-label="Паказаць пароль">
+            <i class="far fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox">
+            <input type="checkbox" id="remember">
+            <span class="box"><i class="fas fa-check"></i></span>
+            Запомніць мяне
+          </label>
+          <a href="#" class="link-mini">Забыліся пароль?</a>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-sign-in-alt"></i> Увайсці
+        </button>
+
+        <div class="divider">або</div>
+
+        <div class="social-auth">
+          <a href="#" class="social-btn"><i class="fab fa-google"></i> Google</a>
+          <a href="#" class="social-btn"><i class="fab fa-vk"></i> VK</a>
+          <a href="#" class="social-btn"><i class="fab fa-telegram"></i> Telegram</a>
+        </div>
+
+        <p class="auth-foot">
+          Няма акаўнта? <a href="#" data-tab="register">Стварыць</a>
+        </p>
+      </form>
+
+      <!-- ФОРМА РЕГИСТРАЦИИ -->
+      <form class="auth-form" id="form-register" novalidate>
+        <div class="form-msg" id="msg-register"></div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Імя</label>
+          <input class="form-input" type="text" id="reg-name" placeholder="Ваша імя" required>
+          <i class="fas fa-user form-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input class="form-input" type="email" id="reg-email" placeholder="your@email.by" required>
+          <i class="fas fa-envelope form-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-pass">Пароль</label>
+          <input class="form-input" type="password" id="reg-pass" placeholder="••••••••" required>
+          <i class="fas fa-lock form-icon"></i>
+          <button type="button" class="toggle-pass" data-target="reg-pass" aria-label="Паказаць пароль">
+            <i class="far fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-pass2">Паўтарыце пароль</label>
+          <input class="form-input" type="password" id="reg-pass2" placeholder="••••••••" required>
+          <i class="fas fa-lock form-icon"></i>
+          <button type="button" class="toggle-pass" data-target="reg-pass2" aria-label="Паказаць пароль">
+            <i class="far fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="role-label">Я хачу быць</div>
+        <div class="role-grid">
+          <div class="role-option">
+            <input type="radio" name="role" id="role-buyer" value="buyer" checked>
+            <label for="role-buyer">
+              <i class="fas fa-shopping-bag"></i>
+              <span class="r-name">Пакупнік</span>
+              <span class="r-desc">Купляць вырабы ў майстроў</span>
+            </label>
+          </div>
+          <div class="role-option">
+            <input type="radio" name="role" id="role-master" value="master">
+            <label for="role-master">
+              <i class="fas fa-hands"></i>
+              <span class="r-name">Майстар</span>
+              <span class="r-desc">Прадаваць свае вырабы</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="checkbox" style="margin-bottom: 22px;">
+          <input type="checkbox" id="agree">
+          <span class="box"><i class="fas fa-check"></i></span>
+          Я згодны з <a href="#">умовамі</a> і <a href="#">палітыкай</a>
+        </label>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-user-plus"></i> Стварыць акаўнт
+        </button>
+
+        <p class="auth-foot">
+          Ужо маеце акаўнт? <a href="#" data-tab="login">Увайсці</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+</main>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <div class="modal-icon" id="modalIcon">
+      <i class="fas fa-check"></i>
+    </div>
+    <h3 class="modal-title" id="modalTitle">Поспех!</h3>
+    <p class="modal-text" id="modalText">Зараз перанясем вас у асабісты кабінет...</p>
+    <button class="btn-submit modal-btn" id="modalClose" type="button">Добра</button>
+  </div>
+</div>
+
+<script>
+// ===== КУРСОР =====
+const needle = document.getElementById('cursorNeedle');
+const dot = document.getElementById('cursorDot');
+let mx = 0, my = 0, nx = 0, ny = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (dot) dot.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+});
+
+function animateNeedle() {
+  nx += (mx - nx) * 0.15;
+  ny += (my - ny) * 0.15;
+  if (needle) needle.style.transform = `translate(${nx - 16}px, ${ny - 16}px) rotate(-45deg)`;
+  requestAnimationFrame(animateNeedle);
+}
+animateNeedle();
+
+// ===== ХЕДЕР =====
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== МОДАЛЬНОЕ ОКНО =====
+const modalOverlay = document.getElementById('modalOverlay');
+const modalIcon    = document.getElementById('modalIcon');
+const modalTitle   = document.getElementById('modalTitle');
+const modalText    = document.getElementById('modalText');
+const modalClose   = document.getElementById('modalClose');
+
+let redirectTimer = null;
+
+function showModal({ title, text, type = 'success', redirect = null, delay = 1400 }) {
+  modalTitle.textContent = title;
+  modalText.textContent  = text;
+  modalIcon.className = 'modal-icon' + (type === 'error' ? ' error' : '');
+  modalIcon.innerHTML = type === 'error'
+    ? '<i class="fas fa-exclamation"></i>'
+    : '<i class="fas fa-check"></i>';
+  modalOverlay.classList.add('show');
+
+  if (redirect) {
+    clearTimeout(redirectTimer);
+    redirectTimer = setTimeout(() => {
+      window.location.href = redirect;
+    }, delay);
+  }
+}
+
+function closeModal() {
+  modalOverlay.classList.remove('show');
+  clearTimeout(redirectTimer);
+}
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ===== ПРОВЕРКА EMAIL =====
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v.trim());
+}
+
+// ===== СООБЩЕНИЯ =====
+function showMsg(el, text, type = 'error') {
+  el.textContent = text;
+  el.className = 'form-msg show ' + type;
+}
+function hideMsg(el) {
+  el.className = 'form-msg';
+}
+
+// ===== ПЕРЕКЛЮЧАТЕЛЬ =====
+function switchTab(target) {
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  const tab = document.querySelector('.auth-tab[data-target="' + target + '"]');
+  const form = document.getElementById('form-' + target);
+  if (tab) tab.classList.add('active');
+  if (form) form.classList.add('active');
+}
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchTab(tab.dataset.target));
+});
+document.querySelectorAll('.auth-foot a[data-tab]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    switchTab(link.dataset.tab);
+  });
+});
+
+// ===== ПОКАЗ ПАРОЛЯ =====
+document.querySelectorAll('.toggle-pass').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const inp = document.getElementById(btn.dataset.target);
+    const icon = btn.querySelector('i');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.classList.remove('far', 'fa-eye');
+      icon.classList.add('fas', 'fa-eye-slash');
+    } else {
+      inp.type = 'password';
+      icon.classList.remove('fas', 'fa-eye-slash');
+      icon.classList.add('far', 'fa-eye');
+    }
+  });
+});
+
+// ===================================================================
+// ===== БАЗА ЗАРЕГИСТРИРОВАННЫХ ПОЛЬЗОВАТЕЛЕЙ (демо, через localStorage)
+// ===================================================================
+// Здесь хранятся пользователи, которые зарегистрировались на этой странице.
+// Структура: { email, password, name, role } где role = 'buyer' | 'master'
+// -------------------------------------------------------------------
+function getUsers() {
+  try {
+    return JSON.parse(localStorage.getItem('skarbnica_users') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem('skarbnica_users', JSON.stringify(users));
+}
+
+// Демо-пользователи для теста (создаются один раз при первом заходе)
+function seedDemoUsers() {
+  const users = getUsers();
+  if (users.length === 0) {
+    users.push(
+      { email: 'master@mail.by', password: '123456', name: 'Марыя Кавальчук', role: 'master' },
+      { email: 'buyer@mail.by',  password: '123456', name: 'Алена Кавалевіч',  role: 'buyer'  }
+    );
+    saveUsers(users);
+  }
+}
+seedDemoUsers();
+
+// ===== ФОРМА ВХОДА =====
+document.getElementById('form-login').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg  = document.getElementById('msg-login');
+  const mail = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+
+  // Базовая валидация
+  if (!isValidEmail(mail)) {
+    showMsg(msg, 'Калі ласка, увядзіце карэктны email (напрыклад, name@mail.by).');
+    return;
+  }
+  if (pass.length < 6) {
+    showMsg(msg, 'Пароль павінен быць не менш за 6 сімвалаў.');
+    return;
+  }
+
+  // ← ИЗМЕНЕНО: ищем пользователя в "базе"
+  const users = getUsers();
+  const user = users.find(u => u.email.toLowerCase() === mail.toLowerCase() && u.password === pass);
+
+  if (!user) {
+    showMsg(msg, 'Няправільны email або пароль. Паспрабуйце яшчэ раз.');
+    return;
+  }
+
+  hideMsg(msg);
+
+  // ← ИЗМЕНЕНО: сохраняем сессию в localStorage в зависимости от роли
+  if (user.role === 'master') {
+    // Сессия мастера — её читает goToMasterCabinet() на Главной
+    const session = {
+      id: user.email,
+      name: user.name,
+      email: user.email,
+      role: 'master',
+      loginTime: Date.now(),
+      expires: Date.now() + (24 * 60 * 60 * 1000) // 24 часа
+    };
+    localStorage.setItem('masterSession', JSON.stringify(session));
+
+    showMsg(msg, 'Вы паспяхова ўвайшлі як майстар! Перанос у кабінет...', 'success');
+
+    // ← ИЗМЕНЕНО: редирект мастера на «Личный кабинет мастера.html»
+    showModal({
+      title: 'Вітаем, майстар!',
+      text: 'Вы паспяхова ўвайшлі. Зараз адкрыецца ваш асабісты кабінет майстра...',
+      type: 'success',
+      redirect: 'Личный кабинет мастера.html',
+      delay: 1400
+    });
+  } else {
+    // Сессия покупателя
+    const session = {
+      id: user.email,
+      name: user.name,
+      email: user.email,
+      role: 'buyer',
+      loginTime: Date.now(),
+      expires: Date.now() + (24 * 60 * 60 * 1000)
+    };
+    localStorage.setItem('buyerSession', JSON.stringify(session));
+
+    showMsg(msg, 'Вы паспяхова ўвайшлі! Перанос у асабісты кабінет...', 'success');
+
+    // ← ИЗМЕНЕНО: редирект покупателя на «Кабинет покупателя.html»
+    showModal({
+      title: 'Вітаем!',
+      text: 'Вы паспяхова ўвайшлі. Зараз адкрыецца асабісты кабінет...',
+      type: 'success',
+      redirect: 'Кабинет покупателя.html',
+      delay: 1400
+    });
+  }
+});
+
+// ===== ФОРМА РЕГИСТРАЦИИ =====
+document.getElementById('form-register').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg   = document.getElementById('msg-register');
+  const name  = document.getElementById('reg-name').value.trim();
+  const mail  = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  const roleEl = document.querySelector('input[name="role"]:checked');
+
+  if (name.length < 2) {
+    showMsg(msg, 'Калі ласка, увядзіце сваё імя.');
+    return;
+  }
+  if (!isValidEmail(mail)) {
+    showMsg(msg, 'Калі ласка, увядзіце карэктны email (напрыклад, name@mail.by).');
+    return;
+  }
+  if (pass.length < 6) {
+    showMsg(msg, 'Пароль павінен быць не менш за 6 сімвалаў.');
+    return;
+  }
+  if (pass !== pass2) {
+    showMsg(msg, 'Паролі не супадаюць.');
+    return;
+  }
+  if (!roleEl) {
+    showMsg(msg, 'Абярыце ролю: пакупнік або майстар.');
+    return;
+  }
+  if (!document.getElementById('agree').checked) {
+    showMsg(msg, 'Неабходна пагадзіцца з умовамі і палітыкай.');
+    return;
+  }
+
+  // ← ИЗМЕНЕНО: проверяем, что такой email ещё не занят
+  const users = getUsers();
+  const exists = users.some(u => u.email.toLowerCase() === mail.toLowerCase());
+  if (exists) {
+    showMsg(msg, 'Карыстальнік з такім email ужо зарэгістраваны.');
+    return;
+  }
+
+  // ← ИЗМЕНЕНО: сохраняем нового пользователя
+  users.push({
+    email: mail,
+    password: pass,
+    name: name,
+    role: roleEl.value
+  });
+  saveUsers(users);
+
+  hideMsg(msg);
+  const roleText = roleEl.value === 'master' ? 'майстра' : 'пакупніка';
+  showMsg(msg, 'Акаўнт створаны! Перанос у асабісты кабінет...', 'success');
+
+  // ← ИЗМЕНЕНО: редирект в зависимости от выбранной роли
+  let target;
+  if (roleEl.value === 'master') {
+    // Сразу создаём сессию мастера, чтобы он попал в свой кабинет
+    const session = {
+      id: mail,
+      name: name,
+      email: mail,
+      role: 'master',
+      loginTime: Date.now(),
+      expires: Date.now() + (24 * 60 * 60 * 1000)
+    };
+    localStorage.setItem('masterSession', JSON.stringify(session));
+    target = 'Личный кабинет мастера.html';
+  } else {
+    const session = {
+      id: mail,
+      name: name,
+      email: mail,
+      role: 'buyer',
+      loginTime: Date.now(),
+      expires: Date.now() + (24 * 60 * 60 * 1000)
+    };
+    localStorage.setItem('buyerSession', JSON.stringify(session));
+    target = 'Кабинет покупателя.html';
+  }
+
+  showModal({
+    title: 'Акаўнт створаны!',
+    text: 'Вы зарэгістраваны як ' + roleText + '. Зараз адкрыецца асабісты кабінет...',
+    type: 'success',
+    redirect: target,
+    delay: 1400
+  });
+});
+</script>
+</body>
+</html>
